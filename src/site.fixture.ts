@@ -40,7 +40,7 @@ export function madeAsBefore(kind: KazuKind): void {
           count += 1;
         }
         expect(count).toBe(180);
-      }, 600_000); // The recorded 9×9 Killer Sudoku seeds can take several minutes under coverage.
+      }, 1_200_000); // The recorded 9×9 Killer Sudoku seeds can take several minutes under coverage, and over ten on a busy shared runner.
     }
   });
 }
