@@ -284,7 +284,7 @@
     "family:readme": "node scripts/family-readme.mjs",
     "check": "pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm test:package && pnpm check:size",
     "check:size": "node scripts/check-size.mjs",
-    "prepublishOnly": "pnpm check && pnpm build",
+    "prepublishOnly": "pnpm check",
     "site": "pnpm build && node scripts/site.mjs",
     "test:demo": "pnpm site && node scripts/docs-site.mjs build && playwright test",
     "screenshots:readme": "pnpm site && node scripts/readme-pictures.mjs",

@@ -13,7 +13,7 @@ test("Hitori plays, saves public progress, and restores it", async ({ page }) =>
   page.on("pageerror", (error) => errors.push(String(error)));
 
   await serve(page);
-  await page.goto("http://kazu.test/hitori.html");
+  await page.goto("/hitori.html");
   await expect(page.locator(".kh-cell")).toHaveCount(25);
 
   const cell = page.locator('.kh-cell[data-cell="1"]');

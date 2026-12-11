@@ -2,24 +2,24 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 202936,
-      "gzip": 68487
+      "minified": 204159,
+      "gzip": 68906
     },
     "./draw": {
       "minified": 42260,
       "gzip": 12731
     },
     "./play": {
-      "minified": 86387,
-      "gzip": 27977
+      "minified": 87218,
+      "gzip": 28251
     },
     "./element": {
-      "minified": 89815,
-      "gzip": 28451
+      "minified": 90646,
+      "gzip": 28722
     },
     "./element/define": {
-      "minified": 89820,
-      "gzip": 28452
+      "minified": 90651,
+      "gzip": 28722
     },
     "./shikaku": {
       "minified": 13239,
@@ -58,12 +58,12 @@
       "gzip": 847
     },
     "./akari": {
-      "minified": 23450,
-      "gzip": 9161
+      "minified": 23823,
+      "gzip": 9276
     },
     "./akari/play": {
-      "minified": 18742,
-      "gzip": 7260
+      "minified": 19110,
+      "gzip": 7375
     },
     "./akari/draw": {
       "minified": 5060,

@@ -6,6 +6,7 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Development checks use the shared Biome configuration, enforce Vitest coverage, and verify Playwright screenshots and axe accessibility. The demo has stronger text contrast, and the Akari grid exposes its rows and cells to screen readers.
 - The board session that `mountKazu` shares with its handle is typed (no `any`), so Biome reports no warnings; nothing a user of the package sees has changed.
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
 

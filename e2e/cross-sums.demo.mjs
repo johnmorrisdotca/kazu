@@ -7,7 +7,7 @@ test("Cross Sums totals, keyboard entry, pencil, undo, hint, appearance, languag
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
-  await page.goto("http://kazu.test/cross-sums.html?seed=42");
+  await page.goto("/cross-sums.html?seed=42");
   await expect(page.locator(".kk-cell")).toHaveCount(100);
   const active = page.locator(".kk-cell:not(:disabled)").first();
   await active.focus();
@@ -31,7 +31,7 @@ test("Cross Sums totals, keyboard entry, pencil, undo, hint, appearance, languag
   await page.getByRole("button", { name: "日本語", exact: true }).click();
   await expect(page.getByRole("button", { name: "戻す", exact: true })).toBeVisible();
   await noSidewaysScroll(page);
-  await page.goto("http://kazu.test/cross-sums.html");
+  await page.goto("/cross-sums.html");
   await expect(page.locator(".kk-cell:not(:disabled)").filter({ has: page.locator("text=1") })).toHaveCount(0);
   await expect(page.locator(".kk-board svg text")).not.toHaveCount(0);
   expect(errors).toEqual([]);

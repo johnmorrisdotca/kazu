@@ -6,7 +6,7 @@ test("Akari bulbs, undo, hints, language, materials and restore", async ({ page 
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await serve(page);
-  await page.goto("http://kazu.test/akari.html?seed=42");
+  await page.goto("/akari.html?seed=42");
   const puzzle = generateAkari(7, 7, 42);
   const whiteCells = puzzle.cells.filter((cell) => cell === null).length;
   await expect(page.locator(".ka-cell:not(:disabled)")).toHaveCount(whiteCells);
@@ -26,7 +26,7 @@ test("Akari bulbs, undo, hints, language, materials and restore", async ({ page 
   await page.getByRole("button", { name: "日本語", exact: true }).click();
   await expect(page.getByRole("button", { name: "戻す", exact: true })).toBeVisible();
   await noSidewaysScroll(page);
-  await page.goto("http://kazu.test/akari.html");
+  await page.goto("/akari.html");
   await expect(page.locator('.ka-cell[aria-label*="照明あり"], .ka-cell[aria-label*="lit"]')).not.toHaveCount(0);
   expect(errors).toEqual([]);
 });

@@ -5,7 +5,7 @@ test("Juosan training board, play, undo, hints, language and saved progress", as
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await serve(page);
-  await page.goto("http://kazu.test/juosan.html?seed=42");
+  await page.goto("/juosan.html?seed=42");
   await expect(page.locator(".js-cell")).toHaveCount(6);
   await page.locator('.js-cell[data-cell="0"]').click();
   await expect(page.locator("svg")).toContainText("—");
