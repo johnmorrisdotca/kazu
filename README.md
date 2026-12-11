@@ -918,7 +918,7 @@ Kazu is one of thirty-two packages, each made for the same site, each at
 <!-- family:end -->
 ## Development
 
-Biome checks the code and Vitest runs the unit tests with a V8 coverage floor. Playwright exercises the demo in Chromium and WebKit, compares desktop screenshots and runs axe in both themes.
+Biome checks the code and Vitest runs the unit tests with a V8 coverage floor. Playwright exercises the demo in Chromium and WebKit, compares desktop screenshots and runs axe in both themes. Use an official Node 22 or 24 build to reproduce CI's gzip bundle measurements.
 
 ```sh
 pnpm install
