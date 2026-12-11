@@ -5,7 +5,7 @@ test("Regions accepts entries, undo and hints, and restores assisted progress", 
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
-  await page.goto("http://kazu.test/regions.html?width=4&height=4&level=easy&seed=17");
+  await page.goto("/regions.html?width=4&height=4&level=easy&seed=17");
   await expect(page.locator(".regions-cell")).toHaveCount(16);
   const editable = page.locator('.regions-cell[aria-label*="empty"]').first();
   await editable.click();
@@ -23,7 +23,7 @@ test("Regions accepts entries, undo and hints, and restores assisted progress", 
   await page.locator("#material").selectOption("slate");
   await page.locator("#pieces").selectOption("tiles");
   await noSidewaysScroll(page);
-  await page.goto("http://kazu.test/regions.html");
+  await page.goto("/regions.html");
   await expect(page.locator('.regions-cell[aria-label*="入力済み"]')).not.toHaveCount(0);
   expect(errors).toEqual([]);
 });

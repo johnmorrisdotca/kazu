@@ -12,7 +12,8 @@ export const REGIONS_PLAY_STYLE = `
 .regions-status{min-height:1.5em;text-align:center;font-weight:600}
 .regions-board{width:min(100%,42rem);margin:1rem auto}
 .regions-drawing{position:relative}
-.regions-cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--regions-width),1fr);grid-template-rows:repeat(var(--regions-height),1fr)}
+.regions-cells{position:absolute;inset:0;display:grid;grid-template-rows:repeat(var(--regions-height),1fr)}
+.regions-cells>[role="row"]{display:grid;grid-template-columns:repeat(var(--regions-width),1fr);min-height:0}
 .regions-cell{min-width:0;min-height:0;border:0;background:transparent;color:transparent;cursor:pointer}
 .regions-cell:focus-visible{outline:3px solid #b5963d;outline-offset:-3px}
 .regions-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;margin:1rem auto}

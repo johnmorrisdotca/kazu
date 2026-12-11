@@ -5,7 +5,7 @@ test("Heyawake marks, undo, proved hint, language and saved progress", async ({ 
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
-  await page.goto("http://kazu.test/heyawake.html?seed=17");
+  await page.goto("/heyawake.html?seed=17");
   await expect(page.locator(".kh-cell")).toHaveCount(20);
   await page.locator('.kh-cell[data-cell="0"]').click();
   await expect(page.locator('.kh-cell[data-cell="0"]')).toHaveAttribute("aria-pressed", "true");
@@ -19,7 +19,7 @@ test("Heyawake marks, undo, proved hint, language and saved progress", async ({ 
   await page.getByRole("button", { name: "日本語", exact: true }).click();
   await expect(page.getByRole("button", { name: "元に戻す", exact: true })).toBeVisible();
   await noSidewaysScroll(page);
-  await page.goto("http://kazu.test/heyawake.html");
+  await page.goto("/heyawake.html");
   await expect(page.locator(".kh-cell[aria-label*='行']")).toHaveCount(20);
   expect(errors).toEqual([]);
 });

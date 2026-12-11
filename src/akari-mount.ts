@@ -111,27 +111,36 @@ export function mountAkari(host: HTMLElement, initial: AkariMountOptions): Akari
     const cells = doc.createElement("div");
     cells.className = "ka-cells";
     cells.setAttribute("role", "grid");
-    cells.style.gridTemplateColumns = `repeat(${current.width},1fr)`;
+    cells.setAttribute("aria-label", w.title);
+    cells.style.gridTemplateRows = `repeat(${current.height},1fr)`;
+    cells.style.setProperty("--ka-columns", `repeat(${current.width},1fr)`);
 
-    for (let cellIndex = 0; cellIndex < current.cells.length; cellIndex += 1) {
-      const white = current.cells[cellIndex] === null;
-      const bulb = game!.bulbs.includes(cellIndex);
-      const lit = white && game!.bulbs.some((on) => akariVisible(current, on).includes(cellIndex));
-      const control = doc.createElement("button");
-      const row = Math.floor(cellIndex / current.width) + 1;
-      const column = (cellIndex % current.width) + 1;
+    for (let row = 0; row < current.height; row += 1) {
+      const line = doc.createElement("div");
+      line.setAttribute("role", "row");
+      cells.append(line);
+      for (let column = 0; column < current.width; column += 1) {
+        const cellIndex = row * current.width + column;
+        const value = current.cells[cellIndex]!;
+        const white = value === null;
+        const bulb = game!.bulbs.includes(cellIndex);
+        const lit = white && game!.bulbs.some((on) => akariVisible(current, on).includes(cellIndex));
+        const cell = doc.createElement("div");
+        cell.setAttribute("role", "gridcell");
 
-      control.type = "button";
-      control.className = "ka-cell";
-      control.dataset.cell = String(cellIndex);
-      control.tabIndex = white && cellIndex === selected ? 0 : -1;
-      control.disabled = !white;
-      control.setAttribute("role", "gridcell");
-      control.setAttribute("aria-pressed", String(bulb));
-      control.setAttribute("aria-label", cellLabel(w, current.cells[cellIndex]!, row, column, lit, bulb, white));
-      control.onclick = () => toggle(cellIndex);
-      control.onkeydown = (event) => handleKey(event, cellIndex, current.width, current.cells);
-      cells.append(control);
+        const control = doc.createElement("button");
+        control.type = "button";
+        control.className = "ka-cell";
+        control.dataset.cell = String(cellIndex);
+        control.tabIndex = white && cellIndex === selected ? 0 : -1;
+        control.disabled = !white;
+        if (white) control.setAttribute("aria-pressed", String(bulb));
+        control.setAttribute("aria-label", cellLabel(w, value, row + 1, column + 1, lit, bulb, white));
+        control.onclick = () => toggle(cellIndex);
+        control.onkeydown = (event) => handleKey(event, cellIndex, current.width, current.cells);
+        cell.append(control);
+        line.append(cell);
+      }
     }
 
     board.append(cells);

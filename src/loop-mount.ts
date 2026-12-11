@@ -113,7 +113,7 @@ export function mountLoop(host: HTMLElement, initial: LoopMountOptions): LoopMou
     }[material];
     board.style.setProperty("--sl-ink", palette[0]!);
     board.style.setProperty("--kz-grid", palette[1]!);
-    board.setAttribute("role", "grid");
+    board.setAttribute("role", "group");
     board.setAttribute("aria-label", w.title);
     board.style.gridTemplateColumns = `repeat(${current.width * 2 + 1}, 1fr)`;
     board.style.gridTemplateRows = `repeat(${current.height * 2 + 1}, 1fr)`;

@@ -18,7 +18,7 @@ import { KAZU_STYLE } from "./style.ts";
  */
 export const KAZU_PLAY_STYLE = `${KAZU_STYLE}
 .kazu-play {
-  --kzp-ink: #1f2320; --kzp-muted: #6b6f68; --kzp-rule: #ddd6c6; --kzp-surface: #fbf8f1; --kzp-accent: #b5452c; --kzp-good: #2f7a4f;
+  --kzp-ink: #1f2320; --kzp-muted: #646860; --kzp-rule: #ddd6c6; --kzp-surface: #fbf8f1; --kzp-accent: #b5452c; --kzp-good: #2f7a4f;
   display: block; max-width: 100%; box-sizing: border-box; color: var(--kzp-ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
 }
@@ -43,7 +43,7 @@ export const KAZU_PLAY_STYLE = `${KAZU_STYLE}
 .kazu-play .kzp-button { border-radius: 999px; font-size: .85rem; font-weight: 600; }
 .kazu-play .kzp-key:hover:not(:disabled), .kazu-play .kzp-button:hover:not(:disabled) { border-color: var(--kzp-ink); }
 .kazu-play .kzp-key:disabled, .kazu-play .kzp-button:disabled { opacity: .32; cursor: default; }
-.kazu-play .kzp-key[data-done="true"] { opacity: .4; }
+.kazu-play .kzp-key[data-done="true"] { color: var(--kzp-muted); }
 .kazu-play .kzp-key[data-erase="true"] { color: var(--kzp-muted); }
 .kazu-play .kzp-button[aria-pressed="true"] { background: var(--kzp-ink); color: var(--kzp-surface); border-color: var(--kzp-ink); }
 .kazu-play .kzp-key:focus-visible, .kazu-play .kzp-button:focus-visible { outline: 3px solid var(--kzp-accent); outline-offset: 2px; }

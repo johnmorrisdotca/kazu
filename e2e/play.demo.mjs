@@ -274,7 +274,7 @@ test("New puzzle makes another from a new seed and puts it in the address; the s
   await tap(page, page.locator(at("new")), testInfo);
   await expect(page.locator(at("seed"))).not.toHaveText("Seed 11");
   expect(await grid(page).innerHTML()).not.toBe(before);
-  await page.goto("http://kazu.test/?kind=jigsaw&size=6&level=easy&seed=11");
+  await page.goto("/?kind=jigsaw&size=6&level=easy&seed=11");
   await page.waitForSelector(`${at("board")}[data-ready="true"] svg.kazu`);
   expect(await grid(page).innerHTML()).toBe(before);
 });

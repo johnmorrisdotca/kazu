@@ -5,7 +5,7 @@ test("Ripple Effect rooms, pencil notes, undo, hints, restore and appearance", a
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
-  await page.goto("http://kazu.test/ripple.html?seed=42");
+  await page.goto("/ripple.html?seed=42");
   await expect(page.locator(".rp-cell")).toHaveCount(81);
   await expect(page.locator(".rp-cell[aria-disabled=true]")).toHaveCount(46);
   await page.getByRole("button", { name: "Hint", exact: true }).click();
@@ -25,7 +25,7 @@ test("Ripple Effect rooms, pencil notes, undo, hints, restore and appearance", a
   await page.getByRole("button", { name: "日本語", exact: true }).click();
   await expect(page.getByRole("button", { name: "戻す", exact: true })).toBeVisible();
   await noSidewaysScroll(page);
-  await page.goto("http://kazu.test/ripple.html");
+  await page.goto("/ripple.html");
   await expect(page.locator(`[data-cell="${cell}"] .rp-notes`)).toContainText("3");
   expect(errors).toEqual([]);
 });

@@ -19,7 +19,7 @@ for (const { page: name, size, cells, count } of PAGES) {
     const errors = [];
     page.on("pageerror", (error) => errors.push(String(error)));
     await serve(page);
-    await page.goto(`http://kazu.test/${name}.html?seed=11`);
+    await page.goto(`/${name}.html?seed=11`);
     await expect(page.locator(cells).first()).toBeVisible();
     await expect(page.locator("#level option")).toHaveCount(4);
     await expect(page.locator("#level")).toHaveValue("medium");

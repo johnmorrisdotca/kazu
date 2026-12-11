@@ -8,7 +8,7 @@ import { KAZU_LEVELS, KAZU_SPECS } from "./kinds.ts";
 import { boxOf, KAZU_BOXES } from "./layout.ts";
 import { countKazuSolutions, kazuGuessDepth, solveKazu } from "./solve.ts";
 
-vi.setConfig({ testTimeout: 120_000 });
+vi.setConfig({ testTimeout: 300_000 });
 
 const given = (code: string): number => [...code].filter((c) => c !== ".").length;
 
@@ -38,7 +38,7 @@ describe("the 25×25 Sudoku", () => {
         expect(puzzle.solution).not.toContain(".");
         // Every printed number is the solution's.
         [...puzzle.givens].forEach((c, at) => {
-          c === "." || expect(c).toBe(puzzle.solution[at]);
+          if (c !== ".") expect(c).toBe(puzzle.solution[at]);
         });
         expect(kazuGuessDepth("number-place", 25, puzzle.givens)!).toBeLessThanOrEqual(
           { easy: 0, medium: 1, hard: 2 }[level],

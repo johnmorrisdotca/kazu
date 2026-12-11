@@ -5,7 +5,7 @@ test("Loop edges, undo, hints, language and materials", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
-  await page.goto("http://kazu.test/loop.html?seed=42");
+  await page.goto("/loop.html?seed=42");
   await expect(page.locator(".sl-edge")).toHaveCount(112);
   const edge = page.locator(".sl-edge").first();
   await edge.click();
@@ -13,7 +13,7 @@ test("Loop edges, undo, hints, language and materials", async ({ page }) => {
   await page.getByRole("button", { name: "Undo", exact: true }).click();
   await expect(page.locator(".sl-edge").first()).toHaveAttribute("aria-pressed", "false");
   await edge.click();
-  await page.goto("http://kazu.test/loop.html");
+  await page.goto("/loop.html");
   await expect(page.locator(".sl-edge.on")).toHaveCount(1);
   await page.getByRole("button", { name: "Hint", exact: true }).click();
   await page.locator("#material").selectOption("slate");

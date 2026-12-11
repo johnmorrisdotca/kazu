@@ -7,7 +7,7 @@ test("the shared number-puzzle builder covers options, adjusts incompatible grid
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
-  await page.goto("http://kazu.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage kazu-board svg")).toBeVisible();
   for (const format of ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
     await page.locator(`#bld-formats [data-format="${format}"]`).click();
@@ -30,7 +30,7 @@ test("the shared number-puzzle builder covers options, adjusts incompatible grid
 
 test("a UTC daily date repeats its puzzle and old numeric sizes still select a grid", async ({ page }) => {
   await serve(page);
-  await page.goto("http://kazu.test/embed/?kind=number-place&grid=4&daily=2026-10-09&size=small&clock=off");
+  await page.goto("/embed/?kind=number-place&grid=4&daily=2026-10-09&size=small&clock=off");
   const board = page.locator("kazu-board");
   await expect(board.locator("svg")).toBeVisible();
   await expect(board).toHaveAttribute("data-day", "2026-10-09");
@@ -43,7 +43,7 @@ test("a UTC daily date repeats its puzzle and old numeric sizes still select a g
   await page.reload();
   await expect(board.locator("svg")).toBeVisible();
   expect(await board.evaluate((element) => element.game.givens)).toBe(before.givens);
-  await page.goto("http://kazu.test/embed/?kind=towers&size=5&seed=7");
+  await page.goto("/embed/?kind=towers&size=5&seed=7");
   await expect(board.locator("svg")).toBeVisible();
   expect(await board.evaluate((element) => element.game.size)).toBe(5);
 });
@@ -52,7 +52,7 @@ test("off aliases and reflected properties preserve methods and callbacks", asyn
   await serve(page);
   const label = '<img src=x onerror="bad">';
   await page.goto(
-    `http://kazu.test/embed/?grid=4&seed=7&controls=false&clock=no&hints=0&check=false&theme=dark&label=${encodeURIComponent(label)}`,
+    `/embed/?grid=4&seed=7&controls=false&clock=no&hints=0&check=false&theme=dark&label=${encodeURIComponent(label)}`,
   );
   const board = page.locator("kazu-board");
   await expect(board.locator("svg")).toBeVisible();
@@ -91,15 +91,17 @@ test("off aliases and reflected properties preserve methods and callbacks", asyn
   expect(await page.evaluate(() => window.heardChange)).toBe(true);
 });
 
-test("native changes cross shadow boundaries and iframe messages match JSON-safe detail", async ({ page }) => {
+test("native changes cross shadow boundaries and iframe messages match JSON-safe detail", async ({ page, baseURL }) => {
   await serve(page);
-  await page.route("http://host.test/", (route) =>
+  const host = new URL(baseURL);
+  host.hostname = "host.test";
+  await page.route(host.href, (route) =>
     route.fulfill({
       contentType: "text/html",
-      body: '<script>window.messages=[];addEventListener("message",event=>{if(event.origin==="http://kazu.test")messages.push(event.data);});</script><iframe src="http://kazu.test/embed/?grid=4&seed=7&clock=off" width="360" height="1000"></iframe>',
+      body: `<script>window.messages=[];addEventListener("message",event=>{if(event.origin===${JSON.stringify(baseURL)})messages.push(event.data);});</script><iframe src="${baseURL}/embed/?grid=4&seed=7&clock=off" width="360" height="1000"></iframe>`,
     }),
   );
-  await page.goto("http://host.test/");
+  await page.goto(host.href);
   const board = page.frameLocator("iframe").locator("kazu-board");
   await expect(board.locator("svg")).toBeVisible();
   await board.evaluate((element) => {
@@ -113,7 +115,7 @@ test("native changes cross shadow boundaries and iframe messages match JSON-safe
   const message = await page.evaluate(() => window.messages.find((made) => made.type === "kazu-change"));
   expect(message.detail).toMatchObject({ kind: "number-place", size: 4, seed: 7 });
   expect(JSON.parse(JSON.stringify(message))).toEqual(message);
-  const child = page.frames().find((frame) => frame.url().startsWith("http://kazu.test/embed/"));
+  const child = page.frames().find((frame) => frame.url().startsWith(`${baseURL}/embed/`));
   await child.evaluate(() => {
     const host = document.createElement("div");
     document.body.replaceChildren(host);
@@ -137,20 +139,22 @@ test("native changes cross shadow boundaries and iframe messages match JSON-safe
   await expect.poll(() => child.evaluate(() => window.changeCrossed)).toBe(true);
 });
 
-test("copied iframe code fits a narrow article and invalid parameters are ignored", async ({ page }) => {
+test("copied iframe code fits a narrow article and invalid parameters are ignored", async ({ page, baseURL }) => {
   await serve(page);
-  await page.goto("http://kazu.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage kazu-board svg")).toBeVisible();
   await page.locator('#bld-formats [data-format="iframe"]').click();
   const code = (await page.locator("#bld-code").textContent())
-    .replaceAll("https://johnmorrisdotca.github.io/kazu/", "http://kazu.test/")
+    .replaceAll("https://johnmorrisdotca.github.io/kazu/", `${baseURL}/`)
     .replace('loading="lazy"', "");
-  await page.route("http://article.test/", (route) =>
+  const article = new URL(baseURL);
+  article.hostname = "article.test";
+  await page.route(article.href, (route) =>
     route.fulfill({ contentType: "text/html", body: `<style>body{margin:0;width:320px}</style>${code}` }),
   );
-  await page.goto("http://article.test/");
+  await page.goto(article.href);
   await expect(page.frameLocator("iframe").locator("kazu-board svg")).toBeVisible();
-  const child = page.frames().find((frame) => frame.url().startsWith("http://kazu.test/embed/"));
+  const child = page.frames().find((frame) => frame.url().startsWith(`${baseURL}/embed/`));
   expect(
     await child.evaluate(
       () =>
@@ -159,7 +163,7 @@ test("copied iframe code fits a narrow article and invalid parameters are ignore
         window.localStorage.length === 0,
     ),
   ).toBe(true);
-  await page.goto("http://kazu.test/embed/?kind=invalid&grid=999&seed=Infinity&daily=2026-02-30&width=Infinity");
+  await page.goto("/embed/?kind=invalid&grid=999&seed=Infinity&daily=2026-02-30&width=Infinity");
   const board = page.locator("kazu-board");
   await expect(board.locator("svg")).toBeVisible();
   await expect(board).toHaveAttribute("grid", "9");
@@ -169,7 +173,7 @@ test("copied iframe code fits a narrow article and invalid parameters are ignore
 
 test("a copied setup keeps a cleared starter seed and a disabled control", async ({ page }) => {
   await serve(page);
-  await page.goto("http://kazu.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage kazu-board svg")).toBeVisible();
   await page
     .locator("#bld-groups details")
@@ -188,7 +192,7 @@ test("a copied setup keeps a cleared starter seed and a disabled control", async
 
 test("Copy uses the latest typed choices before the preview debounce finishes", async ({ page }) => {
   await serve(page);
-  await page.goto("http://kazu.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage kazu-board svg")).toBeVisible();
   await page.evaluate(() => {
     Object.defineProperty(window.navigator, "clipboard", {

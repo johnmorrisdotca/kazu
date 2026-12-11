@@ -11,7 +11,7 @@ Sudoku (4×4 to a 25×25 Colossus), Jigsaw, Diagonal and Killer Sudoku, Futoshik
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/kazu/docs/api/main/index.html"><img alt="68.5 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-68.5%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/kazu/docs/api/main/index.html"><img alt="69.1 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-69.1%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kazu#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -771,7 +771,7 @@ Nothing here is branded. The drawing and the playable board are coloured by cust
 | Property | What it colours | Light | Dark |
 | --- | --- | --- | --- |
 | `--kzp-ink` | text, the number pad's numbers, and a pressed button | `#1f2320` | `#ece8dc` |
-| `--kzp-muted` | the progress count, the erase key and the words under the board | `#6b6f68` | `#a09d93` |
+| `--kzp-muted` | the progress count, the erase key and the words under the board | `#646860` | `#a09d93` |
 | `--kzp-rule` | borders | `#ddd6c6` | `#3a3d38` |
 | `--kzp-surface` | the number pad and the buttons | `#fbf8f1` | `#1d201e` |
 | `--kzp-accent` | the focus ring, and a warning in the words under the board | `#b5452c` | `#ff8a6b` |
@@ -918,15 +918,20 @@ Kazu is one of thirty-two packages, each made for the same site, each at
 <!-- family:end -->
 ## Development
 
+Biome checks the code and Vitest runs the unit tests with a V8 coverage floor. Playwright exercises the demo in Chromium and WebKit, compares desktop screenshots and runs axe in both themes. Use an official Node 22 or 24 build to reproduce CI's gzip bundle measurements.
+
 ```sh
 pnpm install
-pnpm check                # lint, types and every test, every puzzle the site made made again
+pnpm check                # Biome, strict TypeScript, coverage, build, packed-package and source size checks
+pnpm test:coverage        # run Vitest and write the coverage report to coverage/
 pnpm test:package        # pack it, install it, and use it as published
-pnpm test:demo           # build the demo and play it in a real browser, at a phone's width and a desk's
+KAZU_TEST_PORT=8676 pnpm test:demo --update-snapshots=none
 pnpm test:readme         # run every example in this README against the built package
 pnpm site                # build the demo into site/, as the Pages workflow publishes it
 pnpm screenshots:readme  # take the README's pictures from the built demo, in light and dark
 ```
+
+Install local browsers with `pnpm exec playwright install chromium webkit`. The tests serve the built files through Playwright routes. Use the Linux ARM64 image from the CI workflow to regenerate the screenshot baselines.
 
 ## Contributing
 

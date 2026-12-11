@@ -5,7 +5,7 @@ test("Shikaku rectangles, undo, hints, language, materials and restore", async (
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await serve(page);
-  await page.goto("http://kazu.test/shikaku.html?seed=42");
+  await page.goto("/shikaku.html?seed=42");
   await expect(page.locator(".ks-cell")).toHaveCount(49);
   await page.locator('.ks-cell[data-cell="0"]').click();
   await expect(page.getByRole("status").last()).toHaveText("Choose the opposite corner.");
@@ -25,7 +25,7 @@ test("Shikaku rectangles, undo, hints, language, materials and restore", async (
   await page.getByRole("button", { name: "日本語", exact: true }).click();
   await expect(page.getByRole("button", { name: "戻す", exact: true })).toBeVisible();
   await noSidewaysScroll(page);
-  await page.goto("http://kazu.test/shikaku.html");
+  await page.goto("/shikaku.html");
   await expect(
     page.locator('.ks-cell[aria-label*="長方形の中"], .ks-cell[aria-label*="in a rectangle"]'),
   ).not.toHaveCount(0);
@@ -34,7 +34,7 @@ test("Shikaku rectangles, undo, hints, language, materials and restore", async (
 
 test("the named challenge selector starts square, wide and tall pack puzzles", async ({ page }) => {
   await serve(page);
-  await page.goto("http://kazu.test/shikaku.html");
+  await page.goto("/shikaku.html");
   await page.locator("#pack").selectOption("wide");
   await page.locator("#challenge").selectOption("2");
   await page.getByRole("button", { name: "Play challenge", exact: true }).click();

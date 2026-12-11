@@ -6,7 +6,7 @@ test("Yajilin shades a playable cell, saves it, and restores the mark", async ({
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
-  await page.goto("http://kazu.test/yajilin.html?seed=17");
+  await page.goto("/yajilin.html?seed=17");
   const cells = page.locator(".ky-cell");
   await expect(cells).toHaveCount(25);
   await page.getByRole("button", { name: "Shade", exact: true }).click();
@@ -29,7 +29,7 @@ test("Yajilin shades a playable cell, saves it, and restores the mark", async ({
 test("Yajilin joins neighbouring cells from the keyboard", async ({ page }, testInfo) => {
   test.skip(testInfo.project.use.hasTouch === true, "keyboard input");
   await serve(page);
-  await page.goto("http://kazu.test/yajilin.html?seed=4");
+  await page.goto("/yajilin.html?seed=4");
   await page.locator('.ky-cell[data-cell="0"]').focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");

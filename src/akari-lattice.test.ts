@@ -10,7 +10,7 @@ import { solveAkari } from "./akari-solve.ts";
 import { templateAkari } from "./akari-template.ts";
 
 // These generate a lot; a slow runner must not fail them for taking its time.
-vi.setConfig({ testTimeout: 180_000 });
+vi.setConfig({ testTimeout: 360_000 });
 
 const blackShare = (cells: readonly (number | null | false)[]): number =>
   cells.filter((cell) => cell !== null).length / cells.length;

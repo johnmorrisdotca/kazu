@@ -1,4 +1,4 @@
-import { checkHeyawake, isHeyawakeBoard } from "./heyawake-board.ts";
+import { checkHeyawake } from "./heyawake-board.ts";
 import { drawHeyawake } from "./heyawake-draw.ts";
 import {
   decodeHeyawake,
@@ -34,11 +34,11 @@ import { KAZU_STYLE } from "./style.ts";
  * ```
  */
 export function mountHeyawake(host: HTMLElement, initial: HeyawakeMountOptions): HeyawakeMount {
-  if (!isHeyawakeBoard(initial.board)) throw new RangeError("Invalid Heyawake board");
+  const empty = newHeyawake(initial.board);
   const doc = host.ownerDocument;
   let options = { ...initial };
-  let game = initial.progress ? decodeHeyawake(initial.progress) : null;
-  if (!game || JSON.stringify(game.board) !== JSON.stringify(initial.board)) game = newHeyawake(initial.board);
+  const saved = initial.progress ? decodeHeyawake(initial.progress) : null;
+  let game = saved && JSON.stringify(saved.board) === JSON.stringify(empty.board) ? saved : empty;
   let selected = 0;
   let errors: readonly number[] = [];
   let message = "";

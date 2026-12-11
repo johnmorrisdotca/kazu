@@ -93,9 +93,10 @@ Bug reports and ideas go in the [issues](https://github.com/johnmorrisdotca/kazu
 ### Commands and rules
 
 ```sh
-pnpm check          # lint, types and tests
+pnpm check          # Biome, strict types, coverage, build and package checks
+pnpm test:coverage  # run Vitest with the coverage floor
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry
-pnpm test:demo      # build the demo and play it in a real browser
+KAZU_TEST_PORT=8676 pnpm test:demo --update-snapshots=none  # Playwright, screenshots and axe
 pnpm docs:make      # rewrite docs/strings-ja.md after changing a word of the board
 node scripts/measure-levels.mjs   # after pnpm build: how hard each level of the six grid puzzles is, and how long each generator takes
 ```
