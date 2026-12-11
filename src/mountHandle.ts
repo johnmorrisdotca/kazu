@@ -99,7 +99,7 @@ export function mountHandle(s: MountSession): KazuMount {
       const empty = s.game.entries.filter((value, index) => !isPrinted(s.game, index) && value === 0).length;
       if (answer !== null)
         s.game.entries.forEach((value, index) => {
-          !isPrinted(s.game, index) && value !== 0 && value !== answer[index] ? wrong.push(index) : undefined;
+          if (!isPrinted(s.game, index) && value !== 0 && value !== answer[index]) wrong.push(index);
         });
       else wrong.push(...gameConflicts(s.game).filter((index) => !isPrinted(s.game, index)));
       s.wrongCells = s.settings.check === "show" ? wrong : [];
