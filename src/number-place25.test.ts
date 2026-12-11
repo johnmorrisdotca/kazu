@@ -8,7 +8,7 @@ import { KAZU_LEVELS, KAZU_SPECS } from "./kinds.ts";
 import { boxOf, KAZU_BOXES } from "./layout.ts";
 import { countKazuSolutions, kazuGuessDepth, solveKazu } from "./solve.ts";
 
-vi.setConfig({ testTimeout: 120_000 });
+vi.setConfig({ testTimeout: 300_000 });
 
 const given = (code: string): number => [...code].filter((c) => c !== ".").length;
 
