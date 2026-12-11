@@ -2,8 +2,8 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 204159,
-      "gzip": 68906
+      "minified": 204218,
+      "gzip": 69101
     },
     "./draw": {
       "minified": 42260,
@@ -82,12 +82,12 @@
       "gzip": 2036
     },
     "./loop": {
-      "minified": 29476,
-      "gzip": 11315
+      "minified": 29477,
+      "gzip": 11318
     },
     "./loop/play": {
-      "minified": 22010,
-      "gzip": 8368
+      "minified": 22011,
+      "gzip": 8371
     },
     "./loop/draw": {
       "minified": 4923,
@@ -98,68 +98,68 @@
       "gzip": 2554
     },
     "./masyu/play": {
-      "minified": 10515,
-      "gzip": 4516
+      "minified": 10498,
+      "gzip": 4523
     },
     "./masyu/draw": {
-      "minified": 3393,
-      "gzip": 1635
+      "minified": 3402,
+      "gzip": 1650
     },
     "./yajilin": {
       "minified": 8670,
       "gzip": 3241
     },
     "./yajilin/play": {
-      "minified": 12507,
-      "gzip": 5109
+      "minified": 12451,
+      "gzip": 5101
     },
     "./yajilin/draw": {
       "minified": 3887,
       "gzip": 1839
     },
     "./ripple": {
-      "minified": 21298,
-      "gzip": 8189
+      "minified": 21494,
+      "gzip": 8248
     },
     "./ripple/play": {
-      "minified": 17631,
-      "gzip": 6636
+      "minified": 17826,
+      "gzip": 6697
     },
     "./ripple/draw": {
       "minified": 1930,
       "gzip": 982
     },
     "./cross-sums": {
-      "minified": 26744,
-      "gzip": 10475
+      "minified": 26676,
+      "gzip": 10462
     },
     "./cross-sums/play": {
-      "minified": 16526,
-      "gzip": 6795
+      "minified": 16458,
+      "gzip": 6779
     },
     "./cross-sums/draw": {
-      "minified": 3321,
-      "gzip": 1514
+      "minified": 3253,
+      "gzip": 1496
     },
     "./regions": {
       "minified": 15435,
       "gzip": 6479
     },
     "./regions/play": {
-      "minified": 15882,
-      "gzip": 6540
+      "minified": 16070,
+      "gzip": 6584
     },
     "./regions/draw": {
       "minified": 4309,
       "gzip": 2028
     },
     "./heyawake": {
-      "minified": 18153,
-      "gzip": 7082
+      "minified": 18093,
+      "gzip": 7073
     },
     "./heyawake/play": {
-      "minified": 14993,
-      "gzip": 5792
+      "minified": 14929,
+      "gzip": 5795
     },
     "./heyawake/draw": {
       "minified": 3928,

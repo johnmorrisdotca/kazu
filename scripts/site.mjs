@@ -110,7 +110,13 @@ const page = `<!doctype html>
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
-appendFileSync("site/family.css", "\n:root { --muted: #646860; }\n");
+appendFileSync(
+  "site/family.css",
+  `
+:root { --muted: #646860; }
+:where(aside, .masyu-intro, .yajilin-intro) :is(button, input, select) { background-color: var(--surface); }
+`,
+);
 cpSync("dist", "site/dist", { recursive: true });
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.

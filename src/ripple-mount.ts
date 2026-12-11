@@ -111,6 +111,12 @@ export function mountRipple(host: HTMLElement, initial: RippleMountOptions): Rip
     root.style.setProperty("--rp-width", String(current.width));
     board.setAttribute("aria-label", w.title);
     board.replaceChildren();
+    const rows = Array.from({ length: current.height }, () => {
+      const row = doc.createElement("div");
+      row.setAttribute("role", "row");
+      board.append(row);
+      return row;
+    });
     for (let cell = 0; cell < current.rooms.length; cell += 1) {
       const x = cell % current.width;
       const y = Math.floor(cell / current.width);
@@ -128,6 +134,7 @@ export function mountRipple(host: HTMLElement, initial: RippleMountOptions): Rip
       control.dataset.error = String(errors.includes(cell));
       control.dataset.selected = String(cell === selected);
       control.setAttribute("aria-disabled", String(clue));
+      control.setAttribute("aria-selected", String(cell === selected));
       control.tabIndex = cell === selected ? 0 : -1;
       control.setAttribute("role", "gridcell");
       control.setAttribute(
@@ -166,7 +173,7 @@ export function mountRipple(host: HTMLElement, initial: RippleMountOptions): Rip
           render();
         }
       };
-      board.append(control);
+      rows[y]!.append(control);
     }
     if (focused) board.querySelector<HTMLElement>(`[data-cell="${selected}"]`)?.focus({ preventScroll: true });
     numpad.replaceChildren();

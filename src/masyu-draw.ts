@@ -52,7 +52,7 @@ export function drawMasyu(board: MasyuBoard, options: MasyuDrawOptions = {}): st
     const y = pad + Math.floor(cell / board.width) * step;
     const radius = options.pieces === "tiles" ? 12 : 10;
     parts.push(
-      `<circle cx="${x}" cy="${y}" r="${radius}" fill="${pearl === 1 ? paper : ink}" stroke="${ink}" stroke-width="3" aria-label="${words.pearl[pearl]}"/>`,
+      `<circle cx="${x}" cy="${y}" r="${radius}" fill="${pearl === 1 ? paper : ink}" stroke="${ink}" stroke-width="3"><title>${words.pearl[pearl]}</title></circle>`,
     );
   }
   for (let y = 0; y < board.height; y += 1)

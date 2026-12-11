@@ -4,9 +4,23 @@ import { afterEach, expect, it, vi } from "vitest";
 import { mountAkari } from "./akari-play-entry.ts";
 import { generateCrossSums } from "./cross-sums-entry.ts";
 import { mountCrossSums } from "./cross-sums-play-entry.ts";
+import { generateHeyawake } from "./heyawake-entry.ts";
+import { mountHeyawake } from "./heyawake-play-entry.ts";
+import { generateHitori } from "./hitori-entry.ts";
+import { mountHitori } from "./hitori-play-entry.ts";
+import { generateJuosan } from "./juosan-entry.ts";
+import { mountJuosan } from "./juosan-play-entry.ts";
 import { mountLoop } from "./loop-play-entry.ts";
+import { generateMasyu } from "./masyu-entry.ts";
+import { mountMasyu } from "./masyu-play-entry.ts";
+import { generateNurikabe } from "./nurikabe-entry.ts";
+import { mountNurikabe } from "./nurikabe-play-entry.ts";
 import { mountRegions } from "./regions-play-entry.ts";
+import { generateRipple } from "./ripple-entry.ts";
+import { mountRipple } from "./ripple-play-entry.ts";
 import { mountShikaku } from "./shikaku-play-entry.ts";
+import { generateYajilin } from "./yajilin-entry.ts";
+import { mountYajilin } from "./yajilin-play-entry.ts";
 
 function makeHost(): HTMLElement {
   const host = document.createElement("div");
@@ -18,6 +32,10 @@ function clickButton(host: HTMLElement, text: string): void {
   const button = [...host.querySelectorAll("button")].find((item) => item.textContent === text);
   expect(button, text).toBeDefined();
   button!.click();
+}
+
+function cellAt(host: HTMLElement, index: number): HTMLButtonElement {
+  return host.querySelector<HTMLButtonElement>(`button[data-cell="${index}"]`)!;
 }
 
 afterEach(() => document.body.replaceChildren());
@@ -139,4 +157,138 @@ it("places Shikaku rectangles from two corners and clears them by keyboard", () 
   expect(player.game().rectangles).toHaveLength(1);
   player.restart();
   expect(player.game().rectangles).toEqual([]);
+});
+
+it("cycles Heyawake through three distinct marks and preserves an explicit white mark on restore", () => {
+  const host = makeHost();
+  const board = generateHeyawake(5, 4, "easy", 17);
+  const initial = mountHeyawake(host, { board });
+
+  for (const state of [true, false, null]) {
+    cellAt(host, 0).click();
+    expect(initial.game().entries[0]).toBe(state);
+  }
+  clickButton(host, "Undo");
+  expect(initial.game().entries[0]).toBe(false);
+  const progress = initial.progress();
+  initial.destroy();
+
+  const restored = mountHeyawake(host, { board, progress });
+  expect(restored.game().entries[0]).toBe(false);
+  expect(restored.game().entries[1]).toBeNull();
+  restored.restart();
+  expect(restored.game().entries.every((entry) => entry === null)).toBe(true);
+  restored.destroy();
+  const other = generateHeyawake(4, 4, "easy", 17);
+  expect(mountHeyawake(host, { board: other, progress }).game().entries[0]).toBeNull();
+});
+
+it("finishes Hitori only after the solved shading is on the board and preserves the player's result", () => {
+  const host = makeHost();
+  const board = generateHitori(5, 7, "easy");
+  const onFinish = vi.fn();
+  const player = mountHitori(host, { board, onFinish });
+  expect(onFinish).not.toHaveBeenCalled();
+
+  board.solution.forEach((shaded, index) => {
+    if (shaded) cellAt(host, index).click();
+  });
+  expect(onFinish).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ shaded: board.solution, helped: false }));
+  const progress = player.progress();
+  player.destroy();
+  const restored = mountHitori(host, { board, progress });
+  expect(restored.game().shaded).toEqual(board.solution);
+});
+
+it("enters and erases Juosan strokes from the keyboard and restores the erased mark on undo", () => {
+  const host = makeHost();
+  const board = generateJuosan(3, 2, "easy", 42);
+  const player = mountJuosan(host, { board });
+  const key = (value: string) => cellAt(host, 0).dispatchEvent(new KeyboardEvent("keydown", { key: value }));
+
+  key("h");
+  expect(player.game().marks[0]).toBe(1);
+  key("v");
+  expect(player.game().marks[0]).toBe(2);
+  key("Delete");
+  expect(player.game().marks[0]).toBe(0);
+  clickButton(host, "Undo");
+  expect(player.game().marks[0]).toBe(2);
+  const progress = player.progress();
+  player.destroy();
+  expect(mountJuosan(host, { board, progress }).game().marks[0]).toBe(2);
+});
+
+it("draws a Masyu edge between neighbouring cells, retains the pearl labels and can undo the edge", () => {
+  const host = makeHost();
+  const board = generateMasyu(5, 7);
+  const player = mountMasyu(host, { board });
+  expect(host.querySelector("svg circle title")?.textContent).toMatch(/ pearl$/);
+
+  cellAt(host, 0).click();
+  cellAt(host, 2).click();
+  expect(player.game().edges).toEqual([]);
+  cellAt(host, 1).click();
+  expect(player.game().edges).toHaveLength(1);
+  expect(host.querySelectorAll("svg line")).toHaveLength(1);
+  clickButton(host, "Undo");
+  expect(player.game().edges).toEqual([]);
+});
+
+it("keeps Nurikabe clues above water while saving a mark on an unnumbered cell", () => {
+  const host = makeHost();
+  const board = generateNurikabe(42);
+  const player = mountNurikabe(host, { board });
+  const clue = board.clues.findIndex((value) => value > 0);
+  const open = board.clues.indexOf(0);
+
+  cellAt(host, clue).click();
+  cellAt(host, open).click();
+  expect(player.game().sea[clue]).toBe(false);
+  expect(player.game().sea[open]).toBe(true);
+  const progress = player.progress();
+  player.destroy();
+  const restored = mountNurikabe(host, { board, progress });
+  expect(restored.game().sea[open]).toBe(true);
+  restored.restart();
+  expect(restored.game().sea[open]).toBe(false);
+});
+
+it("protects printed Ripple clues and restores notes in the accessible row and cell grid", () => {
+  const host = makeHost();
+  const board = generateRipple(9, 9, 42);
+  const player = mountRipple(host, { board });
+  const clue = board.clues.findIndex((value) => value !== null);
+  const open = board.clues.indexOf(null);
+
+  cellAt(host, clue).click();
+  cellAt(host, clue).dispatchEvent(new KeyboardEvent("keydown", { key: "1" }));
+  expect(player.game().values[clue]).toBe(board.clues[clue]);
+  cellAt(host, open).click();
+  cellAt(host, open).dispatchEvent(new KeyboardEvent("keydown", { key: "p" }));
+  cellAt(host, open).dispatchEvent(new KeyboardEvent("keydown", { key: "2" }));
+  expect(player.game().notes[open]).toEqual([2]);
+  const progress = player.progress();
+  player.destroy();
+  const restored = mountRipple(host, { board, progress });
+  expect(restored.game().notes[open]).toEqual([2]);
+  expect(cellAt(host, open).closest('[role="row"]')?.children).toHaveLength(board.width);
+});
+
+it("switches Yajilin to shading with the space key and restores the mark without drawing an edge", () => {
+  const host = makeHost();
+  const board = generateYajilin(5, 17);
+  const open = board.clues.indexOf(null);
+  const player = mountYajilin(host, { board });
+
+  cellAt(host, open).dispatchEvent(new KeyboardEvent("keydown", { key: " " }));
+  expect(player.game().shaded[open]).toBe(true);
+  expect(player.game().edges).toEqual([]);
+  expect(cellAt(host, open).getAttribute("aria-label")).toMatch(/shaded$/);
+  const progress = player.progress();
+  player.destroy();
+  const restored = mountYajilin(host, { board, progress });
+  expect(restored.game().shaded[open]).toBe(true);
+  restored.restart();
+  expect(restored.game().shaded[open]).toBe(false);
 });

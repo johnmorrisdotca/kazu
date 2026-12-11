@@ -97,7 +97,6 @@ export function mountMasyu(element: HTMLElement, initial: MasyuMountOptions): Ma
       button.type = "button";
       button.className = "km-cell";
       button.dataset.cell = String(cell);
-      button.textContent = String(cell + 1);
       button.setAttribute(
         "aria-label",
         `${w.pearl[pearl]}, row ${Math.floor(cell / game!.board.width) + 1}, column ${(cell % game!.board.width) + 1}`,

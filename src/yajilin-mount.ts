@@ -108,7 +108,6 @@ export function mountYajilin(element: HTMLElement, initial: YajilinMountOptions)
       button.className = "ky-cell";
       button.dataset.cell = String(cell);
       if (clue) button.dataset.clue = "true";
-      button.textContent = clue ? `${clue.direction} ${clue.count}` : String(cell + 1);
       button.setAttribute(
         "aria-label",
         clue

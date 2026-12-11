@@ -108,6 +108,12 @@ export function mountRegions(host: HTMLElement, initial: RegionsMountOptions): R
     cells.className = "regions-cells";
     cells.setAttribute("role", "grid");
     cells.setAttribute("aria-label", words.title);
+    const rows = Array.from({ length: game.board.height }, () => {
+      const row = document.createElement("div");
+      row.setAttribute("role", "row");
+      cells.append(row);
+      return row;
+    });
     for (let cell = 0; cell < game.entries.length; cell += 1) {
       const x = cell % game.board.width;
       const y = Math.floor(cell / game.board.width);
@@ -122,7 +128,7 @@ export function mountRegions(host: HTMLElement, initial: RegionsMountOptions): R
         "aria-label",
         `${words.row} ${y + 1}, ${words.column} ${x + 1}, ${value || words.empty}${value ? `, ${words.filled}` : ""}${given ? `, ${words.clue}` : ""}`,
       );
-      control.setAttribute("aria-pressed", String(selected === cell));
+      control.setAttribute("aria-selected", String(selected === cell));
       control.tabIndex = selected === cell || (selected === null && cell === 0) ? 0 : -1;
       control.addEventListener("click", () => {
         selected = cell;
@@ -130,7 +136,7 @@ export function mountRegions(host: HTMLElement, initial: RegionsMountOptions): R
         update();
       });
       control.addEventListener("keydown", (event) => moveByKeyboard(event, cell));
-      cells.append(control);
+      rows[y]!.append(control);
     }
     drawing.append(cells);
     board.append(drawing);

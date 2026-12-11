@@ -13,6 +13,19 @@ const views = [
   { name: "builder", path: "/builder.html?lang=en", ready: "#bld-stage kazu-board svg" },
   { name: "documentation", path: "/docs/index.html", ready: "main h1" },
 ];
+const standalone = [
+  "cross-sums",
+  "heyawake",
+  "hitori",
+  "juosan",
+  "loop",
+  "masyu",
+  "nurikabe",
+  "regions",
+  "ripple",
+  "shikaku",
+  "yajilin",
+];
 
 for (const { name, path, ready } of views) {
   test(`${name} matches its reference on desktop`, async ({ page }, { project }) => {
@@ -36,6 +49,7 @@ for (const { name, path, ready } of views) {
 
 for (const { name, path, ready } of [
   ...views,
+  ...standalone.map((name) => ({ name, path: `/${name}.html?seed=42`, ready: "#board button" })),
   { name: "native embed", path: "/embed/?grid=4&seed=42&clock=off", ready: "kazu-board svg" },
 ]) {
   for (const colorScheme of ["light", "dark"]) {
@@ -44,7 +58,7 @@ for (const { name, path, ready } of [
       await serve(page);
       await page.emulateMedia({ colorScheme });
       await page.goto(path);
-      await expect(page.locator(ready)).toBeVisible();
+      await expect(page.locator(ready).first()).toBeVisible();
       const { violations } = await new AxeBuilder({ page }).analyze();
       const findings = violations.map(({ id, nodes }) => ({
         id,
