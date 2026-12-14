@@ -1,5 +1,5 @@
 import type { RippleLanguage } from "./ripple.types.ts";
-/** Native English and Japanese labels and announcements for Ripple.
+/** Native English, Japanese and French labels and announcements for Ripple.
  *
  * @example
  * ```ts
@@ -50,6 +50,27 @@ export const RIPPLE_STRINGS = {
     empty: "空き",
     entry: "{value}",
     note: "メモ {values}",
+  },
+  fr: {
+    title: "Ripple Effect",
+    help: "Remplissez chaque pièce avec les nombres de 1 jusqu'à sa taille. Deux nombres égaux dans une même ligne ou colonne doivent être séparés par au moins ce nombre de cases.",
+    undo: "Annuler",
+    check: "Vérifier",
+    hint: "Indice",
+    restart: "Recommencer",
+    pencil: "Notes",
+    won: "Toutes les pièces et toutes les règles d'espacement sont respectées.",
+    wrong: "Certaines entrées enfreignent une règle de pièce ou d'espacement.",
+    checked: "Remplissez les pièces et vérifiez l'espacement.",
+    noHint: "Aucune réponse unique démontrée n'est encore disponible.",
+    hintWhy: "Cette valeur découle des règles de pièce et d'espacement.",
+    view: "Grille seulement",
+    close: "Fermer",
+    cell: "Ligne {row}, colonne {column}",
+    clue: "indice {value}",
+    empty: "vide",
+    entry: "{value}",
+    note: "notes {values}",
   },
 } as const;
 export function rippleWords(language: RippleLanguage = "en") {

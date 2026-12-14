@@ -470,7 +470,7 @@ export class KazuBoard extends ElementBase {
       tapToStep: !isOff(this.getAttribute("tap-to-step")),
       clock: !isOff(this.getAttribute("clock")),
       controls: !isOff(this.getAttribute("controls")),
-      language: oneOf(this.getAttribute("lang"), ["en", "ja"] as const),
+      language: oneOf(this.getAttribute("lang"), ["en", "ja", "fr"] as const),
     };
     const key = JSON.stringify([
       kind,

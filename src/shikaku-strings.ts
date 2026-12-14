@@ -1,5 +1,5 @@
 import type { ShikakuLanguage } from "./shikaku-play.types.ts";
-/** Native English and Japanese labels and announcements for Shikaku.
+/** Native English, Japanese and French labels and announcements for Shikaku.
  *
  * @example
  * ```ts
@@ -58,6 +58,31 @@ export const SHIKAKU_STRINGS = {
     clue: "面積",
     blank: "数字なし",
     covered: "長方形の中",
+  },
+  fr: {
+    title: "Shikaku",
+    help: "Choisissez deux coins opposés pour tracer un rectangle. Chaque rectangle doit contenir un seul nombre égal à son aire. Couvrez toute la grille. Les flèches déplacent la sélection, Entrée choisit un coin, Suppr retire un rectangle et Échap annule.",
+    undo: "Annuler",
+    hint: "Indice",
+    check: "Vérifier",
+    restart: "Recommencer",
+    cancel: "Abandonner",
+    expand: "Grille seulement",
+    close: "Fermer",
+    ready: "Choisissez le premier coin.",
+    corner: "Choisissez le coin opposé.",
+    won: "Chaque rectangle convient. Résolu!",
+    helped: "Chaque rectangle convient. Résolu avec de l'aide.",
+    hintWhy: "Ce rectangle fait partie de l'unique découpage complet restant.",
+    noHint: "Aucun indice démontré\u00a0: annulez un rectangle en conflit ou continuez à tracer.",
+    checked: "Tous les rectangles tracés respectent les règles. Continuez à remplir la grille.",
+    wrong: "Certains rectangles doivent être modifiés\u00a0: chacun doit contenir un seul nombre égal à son aire.",
+    remove: "Retirer le rectangle sélectionné",
+    row: "Ligne",
+    column: "colonne",
+    clue: "aire",
+    blank: "aucun indice",
+    covered: "dans un rectangle",
   },
 } as const;
 export function shikakuWords(language: ShikakuLanguage = "en") {

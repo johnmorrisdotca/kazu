@@ -1,4 +1,4 @@
-/** Native English and Japanese labels and announcements for Masyu.
+/** Native English, Japanese and French labels and announcements for Masyu.
  *
  * @example
  * ```ts
@@ -33,5 +33,18 @@ export const MASYU_STRINGS = {
     good: "輪はまだ閉じていません。続けましょう。",
     bad: "線の端や真珠の周りを確認してください。",
     pearl: ["なし", "白真珠", "黒真珠"],
+  },
+  fr: {
+    title: "Masyu",
+    help: "Tracez une seule boucle qui passe par chaque perle. Sur une perle blanche, la boucle va tout droit et tourne dans une case voisine. Sur une perle noire, elle tourne, puis va tout droit dans la case voisine de chaque côté.",
+    undo: "Annuler",
+    hint: "Indice",
+    check: "Vérifier",
+    restart: "Recommencer",
+    won: "Résolu!",
+    helped: "Résolu avec de l'aide.",
+    good: "La boucle est encore ouverte. Continuez.",
+    bad: "Vérifiez les extrémités de trait marquées et les perles.",
+    pearl: ["vide", "perle blanche", "perle noire"],
   },
 } as const;

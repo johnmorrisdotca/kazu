@@ -1,5 +1,5 @@
 import type { NurikabeLanguage } from "./nurikabe-play.types.ts";
-/** Native English and Japanese labels and announcements for Nurikabe.
+/** Native English, Japanese and French labels and announcements for Nurikabe.
  *
  * @example
  * ```ts
@@ -42,6 +42,23 @@ export const NURIKABE_STRINGS = {
     column: "列",
     sea: "海",
     white: "島",
+  },
+  fr: {
+    title: "Nurikabe",
+    help: "Ombrez des cases pour former un seul mur continu. Les cases noires ne peuvent pas former un carré de 2×2. Chaque région blanche restante contient un seul nombre et compte exactement ce nombre de cases. Touchez ou appuyez sur Espace pour ombrer. Les flèches déplacent la sélection.",
+    undo: "Annuler",
+    hint: "Indice",
+    check: "Vérifier",
+    restart: "Recommencer",
+    won: "Résolu!",
+    helped: "Résolu avec de l'aide.",
+    wrong: "Certaines règles sont enfreintes.",
+    good: "Aucune erreur de règle jusqu'ici. Continuez.",
+    noHint: "Aucun indice démontré n'est disponible.",
+    row: "Ligne",
+    column: "colonne",
+    sea: "mer",
+    white: "île",
   },
 } as const;
 export function nurikabeWords(language: NurikabeLanguage = "en") {

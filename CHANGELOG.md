@@ -6,6 +6,7 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- French: the board's words (`KAZU_STRINGS.fr`, in `src/strings-fr.data.ts`), each puzzle's names, rules and sizes (`KAZU_NAMES`, `KAZU_SIZE_NAMES`) and the words of the Akari, Cross Sums, Heyawake, Hitori, Juosan, Loop, Masyu, Nurikabe, Regions, Ripple, Shikaku and Yajilin players, chosen by `language: "fr"`, `lang="fr"` on the element, or a page in any `fr-*` language. `KazuLanguage` and the other puzzles' language types (`AkariLanguage`, `CrossSumsLanguage` and the rest) are now `"en" | "ja" | "fr"`, and `kazuLanguageOf` reads `fr` tags as French where it gave English. The builder and embed page offer French. Every French string of the board is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
 - Development checks use the shared Biome configuration, enforce Vitest coverage, and verify Playwright screenshots and axe accessibility. The demo has stronger text contrast, and the Akari grid exposes its rows and cells to screen readers.
 - Heyawake restores saved marks when a host passes the generated puzzle directly to the player.
 - The board session that `mountKazu` shares with its handle is typed (no `any`), so Biome reports no warnings; nothing a user of the package sees has changed.

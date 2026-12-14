@@ -228,8 +228,9 @@ src/
 ├── progress.ts         runs, pencil marks and step logs as strings
 ├── game.ts             a game in play as pure functions: entries, notes, Undo
 ├── clock.ts            a time as a clock shows it
-├── names.ts            each puzzle's names, rules and origin, in English and Japanese
-├── strings.ts          the words a board says, in English and Japanese
+├── names.ts            each puzzle's names, rules and origin, in English, Japanese and French
+├── strings.ts          the words a board says, in English, Japanese and French
+├── strings-fr.data.ts  the board's words in French
 ├── geometry.ts         where every cell is in the drawing, and which cell a point is over
 ├── style.ts            the drawing's style: its colours as custom properties
 ├── draw.ts             a puzzle as SVG text

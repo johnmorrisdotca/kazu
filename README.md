@@ -11,7 +11,7 @@ Sudoku (4×4 to a 25×25 Colossus), Jigsaw, Diagonal and Killer Sudoku, Futoshik
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/kazu/docs/api/main/index.html"><img alt="69.1 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-69.1%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/kazu/docs/api/main/index.html"><img alt="71.4 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-71.4%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kazu#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -72,8 +72,8 @@ And in a page, a puzzle to play, by touch, mouse and keyboard, with nothing else
   every puzzle has exactly one, and the layout of groups (rows, columns, boxes, regions, diagonals, cages)
   one solver reads for four of the six.
 - **Pages that just want the grid**: it draws itself as SVG text, and plays itself in an element or one
-  function call, with a number pad, pencil marks, Undo, Hint, Check and a clock, and its words in English and
-  Japanese.
+  function call, with a number pad, pencil marks, Undo, Hint, Check and a clock, and its words in English,
+  Japanese and French.
 ## Features
 
 - **Six number puzzles, three levels.** Sudoku (4×4, 6×6, 9×9, a 16×16 Giant and a 25×25 Colossus), Jigsaw, Diagonal and Killer Sudoku, Futoshiki and Skyscrapers, each at `easy`, `medium` and `hard`, named by kebab-case keys. Shikaku and Juosan use dedicated rectangle and territory models.
@@ -84,7 +84,7 @@ And in a page, a puzzle to play, by touch, mouse and keyboard, with nothing else
 - **Puzzles and runs as short strings**, so a game half done, its pencil marks and its steps can be kept in a database column.
 - **Drawn as SVG text**, in an entry of its own: a server that only checks answers never loads the drawing.
 - **Played in any page** by touch, mouse and keyboard, with pencil marks, Undo, Hint, Check and a clock, as one function call (`mountKazu`) or one tag (`<kazu-board>`).
-- **English and Japanese**, in the board's words, the puzzles' names and rules, and the demo.
+- **English, Japanese and French** in the words, names and rules; the demo in English and Japanese.
 - **No dependencies**, no network requests, no sound, no animation, and nothing stored outside the page it is in.
 ### What's in it
 
@@ -455,7 +455,7 @@ console.log(run, "->", decodeRun(run, 4)!.join(""), "| puzzle", kazuHash(small.g
 
 ### Draw a puzzle as SVG text, on a server
 
-`drawKazu` returns a string: put it in a page, a file or an email, with nothing to load. The puzzle's names and rules come in English and Japanese from the same entry.
+`drawKazu` returns a string: put it in a page, a file or an email, with nothing to load. Its names and rules come in all three languages from the same entry.
 
 ```ts
 import { KAZU_NAMES, drawKazu } from "@johnmorrisdotca/kazu/draw";
@@ -553,7 +553,7 @@ fewer of them.
 
 *Sudoku* 数独 is Nikoli's mark in Japan, so its Japanese name here is ナンプレ (Number Place, the puzzle's
 own original name and the word Japanese publishers use); the English names are the ones players search
-for. `KAZU_NAMES` has each puzzle's names, its rules in English and Japanese, and where it comes from.
+for. `KAZU_NAMES` has each puzzle's names, its rules in all three languages, and where it comes from.
 ## Making, solving and checking
 
 ```ts
@@ -711,7 +711,7 @@ The [API reference](https://johnmorrisdotca.github.io/kazu/api.html) lists every
 | `boxedLayout`, `regionsAreSound`, `cageOutline`, `lineFrom`, `towersSeen`, `cluesOf` | the groups a puzzle is made of, a cage's outline, and what a clue sees |
 | `seededRandom(seed)`, `freshKazuSeed`, `isKazuSeed` | the mulberry32 stream every puzzle is made from, and seeds |
 | `KAZU_KINDS`, `KAZU_LEVELS`, `KAZU_SPECS`, `KAZU_KIND_OF_SITE_KIND` | the six keys, the three levels, what each offers, and the names itsutsu.com's code used |
-| `KAZU_NAMES`, `KAZU_SIZE_NAMES`, `KAZU_STRINGS`, `kazuSay` | names, rules and words in English and Japanese |
+| `KAZU_NAMES`, `KAZU_SIZE_NAMES`, `KAZU_STRINGS`, `kazuSay` | names, rules and words in all three languages |
 
 Every function is pure: it returns new values and never changes what it was given.
 
@@ -816,7 +816,7 @@ A generator never runs on a server unless you ask it to. The check never searche
 Any browser with ES2020 modules, custom elements and CSS `aspect-ratio`: Chrome and Edge 88, Safari 15, Firefox 89, all from 2021 on. The element draws in the page's own DOM, with no shadow DOM and no CSS the page cannot reach. The demo is played in a real Chromium at a phone's width (with touch) and a desk's, and in WebKit, Safari's engine, at a phone's width; Firefox is not in that run. The package itself (everything but the drawing and the page) needs no DOM: it runs in Node 22 or later (CI tests 22 and 24). Deno and Bun are not tested.
 ## Languages
 
-English and Japanese, chosen by the `language` option, the host's `lang` or the page's, and followed when the page's `lang` changes. The demo has a chooser of its own and takes the browser's language on a first visit. The board's words (`KAZU_STRINGS`), each puzzle's names and rules (`KAZU_NAMES`) and the sizes' names are in both. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every string of the board is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), and there is an [issue template](https://github.com/johnmorrisdotca/kazu/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own, passed beside these two.
+English, Japanese and French, chosen by the `language` option, the host's `lang` or the page's, and followed when the page's `lang` changes. The demo's chooser has English and Japanese and follows the browser on a first visit; its builder and embed page also offer French. The words (`KAZU_STRINGS`), names and rules (`KAZU_NAMES`) and size names are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every board string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), with an [issue template](https://github.com/johnmorrisdotca/kazu/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own, passed beside these.
 ## Roadmap
 
 Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/kazu/issues):

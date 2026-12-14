@@ -1,6 +1,6 @@
 import type { RegionsBoard, RegionsGame } from "./regions.types.ts";
 
-/** The native English or Japanese display language for Regions.
+/** The native English, Japanese or French display language for Regions.
  *
  * @example
  * ```ts
@@ -10,7 +10,7 @@ import type { RegionsBoard, RegionsGame } from "./regions.types.ts";
  * console.log(value);
  * ```
  */
-export type RegionsLanguage = "en" | "ja";
+export type RegionsLanguage = "en" | "ja" | "fr";
 /** A supported material of the native Regions board.
  *
  * @example

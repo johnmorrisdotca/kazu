@@ -21,7 +21,7 @@ export type AkariMaterial = "ivory" | "wood" | "slate";
  * ```
  */
 export type AkariPieces = "ink" | "tiles";
-/** The native English or Japanese display language for Akari.
+/** The native English, Japanese or French display language for Akari.
  *
  * @example
  * ```ts
@@ -31,7 +31,7 @@ export type AkariPieces = "ink" | "tiles";
  * console.log(value);
  * ```
  */
-export type AkariLanguage = "en" | "ja";
+export type AkariLanguage = "en" | "ja" | "fr";
 /** Current Akari marks or entries, selection, errors and native SVG appearance choices.
  *
  * @example

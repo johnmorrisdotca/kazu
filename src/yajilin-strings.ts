@@ -1,4 +1,4 @@
-/** Native English and Japanese labels and announcements for Yajilin.
+/** Native English, Japanese and French labels and announcements for Yajilin.
  *
  * @example
  * ```ts
@@ -37,5 +37,20 @@ export const YAJILIN_STRINGS = {
     good: "輪はまだ完成していません。続けましょう。",
     bad: "印のついたマス、矢印、線を確認してください。",
     cell: "マス",
+  },
+  fr: {
+    title: "Yajilin",
+    help: "Ombrez, dans la direction de chaque flèche, le nombre de cases qu'elle indique. Les cases ombrées ne peuvent pas se toucher. Toutes les autres cases vides font partie d'une seule boucle.",
+    line: "Trait",
+    shade: "Ombrer",
+    undo: "Annuler",
+    hint: "Indice",
+    check: "Vérifier",
+    restart: "Recommencer",
+    won: "Résolu!",
+    helped: "Résolu avec de l'aide.",
+    good: "Continuez, la boucle n'est pas encore terminée.",
+    bad: "Vérifiez les cases marquées, les flèches et le tracé.",
+    cell: "case",
   },
 } as const;

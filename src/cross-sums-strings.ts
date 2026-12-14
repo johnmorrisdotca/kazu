@@ -1,5 +1,5 @@
-export type CrossSumsLanguage = "en" | "ja";
-/** Native English and Japanese labels and announcements for CrossSums.
+export type CrossSumsLanguage = "en" | "ja" | "fr";
+/** Native English, Japanese and French labels and announcements for CrossSums.
  *
  * @example
  * ```ts
@@ -48,6 +48,26 @@ export const CROSS_SUMS_STRINGS = {
     column: "列",
     blank: "空白",
     clear: "消す",
+  },
+  fr: {
+    title: "Cross Sums",
+    help: "Remplissez chaque case blanche avec un chiffre de 1 à 9. Les chiffres de chaque suite horizontale ou verticale s'additionnent pour donner son indice et ne peuvent pas se répéter. Les flèches déplacent la sélection. Tapez un chiffre ou utilisez le pavé numérique, et P active ou désactive les notes.",
+    undo: "Annuler",
+    hint: "Indice",
+    check: "Vérifier",
+    restart: "Recommencer",
+    ready: "Choisissez une case blanche.",
+    won: "Toutes les suites sont justes. Résolu!",
+    helped: "Résolu avec de l'aide.",
+    checked: "Aucune erreur de suite jusqu'ici. Continuez à remplir.",
+    wrong: "Certaines suites ont un chiffre répété ou un total impossible.",
+    across: "Horizontal",
+    down: "Vertical",
+    pencil: "Notes",
+    row: "Ligne",
+    column: "colonne",
+    blank: "vide",
+    clear: "Effacer",
   },
 } as const;
 export function crossSumsWords(language: CrossSumsLanguage = "en") {

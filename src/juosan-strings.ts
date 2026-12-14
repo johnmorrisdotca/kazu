@@ -1,4 +1,4 @@
-/** Native English and Japanese labels and announcements for Juosan.
+/** Native English, Japanese and French labels and announcements for Juosan.
  *
  * @example
  * ```ts
@@ -46,8 +46,27 @@ export const JUOSAN_STRINGS = {
     column: "列",
     hintWhy: "この線は、陣地の数字と線のルールに合います。",
   },
+  fr: {
+    title: "Juosan",
+    ready: "Remplissez chaque case d'un trait horizontal ou vertical.",
+    won: "Résolu.",
+    assisted: "Résolu avec un indice.",
+    help: "Cliquez sur une case pour alterner entre horizontal, vertical et vide. Appuyez sur H / V pour tracer. Les flèches déplacent la sélection et Suppr efface.",
+    undo: "Annuler",
+    hint: "Indice",
+    restart: "Recommencer",
+    check: "Vérifier",
+    checked: "Les traits respectent les règles.",
+    wrong: "Certains traits enfreignent un indice de territoire ou une règle de ligne.",
+    horizontal: "horizontal",
+    vertical: "vertical",
+    blank: "vide",
+    row: "ligne",
+    column: "colonne",
+    hintWhy: "Ce trait respecte l'indice de territoire imprimé et les règles de ligne.",
+  },
 } as const;
 
-export function juosanWords(language: "en" | "ja" = "en") {
+export function juosanWords(language: "en" | "ja" | "fr" = "en") {
   return JUOSAN_STRINGS[language];
 }

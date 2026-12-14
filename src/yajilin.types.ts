@@ -123,7 +123,7 @@ export type YajilinDrawOptions = {
   errors?: readonly number[];
   material?: "ivory" | "wood" | "slate";
   pieces?: "plain" | "tiles";
-  language?: "en" | "ja";
+  language?: "en" | "ja" | "fr";
 };
 /** The initial Yajilin board, native progress, appearance and host event callbacks.
  *

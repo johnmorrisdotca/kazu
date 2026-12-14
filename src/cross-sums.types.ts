@@ -131,7 +131,7 @@ export type CrossSumsGame = {
   history: readonly { values: readonly number[]; notes: readonly (readonly number[])[] }[];
   helped: boolean;
 };
-/** The native English or Japanese display language for CrossSums.
+/** The native English, Japanese or French display language for CrossSums.
  *
  * @example
  * ```ts
@@ -141,7 +141,7 @@ export type CrossSumsGame = {
  * console.log(value);
  * ```
  */
-export type CrossSumsLanguage = "en" | "ja";
+export type CrossSumsLanguage = "en" | "ja" | "fr";
 /** A supported material of the native CrossSums board.
  *
  * @example

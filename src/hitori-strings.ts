@@ -1,6 +1,6 @@
 import type { HitoriLanguage } from "./hitori-play.types.ts";
 
-/** Native English and Japanese labels and announcements for Hitori.
+/** Native English, Japanese and French labels and announcements for Hitori.
  *
  * @example
  * ```ts
@@ -43,6 +43,23 @@ export const HITORI_STRINGS = {
     column: "列",
     shaded: "黒",
     white: "白",
+  },
+  fr: {
+    title: "Hitori",
+    help: "Touchez une case ou appuyez sur Espace pour l'ombrer. Les cases ombrées ne peuvent pas se toucher. Les nombres restants doivent être uniques dans chaque ligne et chaque colonne, et les cases non ombrées doivent rester reliées. Les flèches déplacent la sélection.",
+    undo: "Annuler",
+    hint: "Indice",
+    check: "Vérifier",
+    restart: "Recommencer",
+    won: "Résolu!",
+    helped: "Résolu avec de l'aide.",
+    bad: "Certaines règles sont enfreintes.",
+    good: "Aucune erreur de règle jusqu'ici. Continuez.",
+    noHint: "Aucun indice démontré n'est disponible.",
+    cell: "Ligne",
+    column: "colonne",
+    shaded: "ombrée",
+    white: "non ombrée",
   },
 } as const;
 

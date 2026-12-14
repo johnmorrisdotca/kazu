@@ -13,7 +13,7 @@ const asked=Number(query.get("grid")??query.get("size"));const grid=isKazuSize(k
 board.setAttribute("kind",kind);board.setAttribute("grid",String(grid));
 board.setAttribute("level",KAZU_LEVELS.includes(query.get("level"))?query.get("level"):"medium");
 if(isKazuSeed(Number(query.get("seed"))))board.setAttribute("seed",query.get("seed"));
-for(const[name,values]of Object.entries({size:["small","medium","large"],theme:["auto","light","dark"],lang:["en","ja"],hints:["place","show","off","false","no","0"],check:["count","show","off","false","no","0"]}))if(values.includes(query.get(name)))board.setAttribute(name,query.get(name));
+for(const[name,values]of Object.entries({size:["small","medium","large"],theme:["auto","light","dark"],lang:["en","ja","fr"],hints:["place","show","off","false","no","0"],check:["count","show","off","false","no","0"]}))if(values.includes(query.get(name)))board.setAttribute(name,query.get(name));
 try {
   if (embedDay(query.get("daily")) !== null) board.setAttribute("daily", query.get("daily"));
 } catch {
@@ -25,6 +25,9 @@ if(query.has("label")&&query.get("label").length<=200)board.setAttribute("label"
 if (query.get("lang") === "ja") {
   document.documentElement.lang = "ja";
   document.getElementById("embed-title").textContent = "数のパズル";
+} else if (query.get("lang") === "fr") {
+  document.documentElement.lang = "fr";
+  document.getElementById("embed-title").textContent = "Casse-tête de nombres";
 }
 const givens=query.get("givens");if(givens&&givens.length<=KAZU_SPECS[kind].mostCells&&readGivens(kind,grid,givens)!==null){board.setAttribute("givens",givens);const solution=query.get("solution");if(solution&&decodeCells(solution,grid)!==null&&checkKazu(kind,grid,givens,solution).ok)board.setAttribute("solution",solution);}
 const run=query.get("run");if(run&&decodeRun(run,grid)!==null)board.setAttribute("run",run);

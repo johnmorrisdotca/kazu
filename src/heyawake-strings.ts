@@ -1,7 +1,7 @@
-/** Read the native English or Japanese Heyawake labels.
+/** Read the native English, Japanese or French Heyawake labels.
  *
- * @param language - The native English or Japanese display language.
- * @returns Read the native English or Japanese Heyawake labels.
+ * @param language - The native English, Japanese or French display language.
+ * @returns Read the native English, Japanese or French Heyawake labels.
  * @example
  * ```ts
  * import { heyawakeWords } from "@johnmorrisdotca/kazu/heyawake";
@@ -9,7 +9,27 @@
  * console.log(heyawakeWords("ja").title);
  * ```
  */
-export function heyawakeWords(language: "en" | "ja" = "en") {
+export function heyawakeWords(language: "en" | "ja" | "fr" = "en") {
+  if (language === "fr")
+    return {
+      title: "Heyawake",
+      ready: "Sélectionnez une case pour alterner entre blanche, noire et vide",
+      wrong: "Certaines cases enfreignent une règle",
+      checked: "Aucune contradiction trouvée jusqu'ici",
+      won: "Casse-tête terminé",
+      helped: "Résolu avec un indice",
+      undo: "Annuler",
+      check: "Vérifier",
+      hint: "Indice",
+      restart: "Recommencer",
+      help: "Les cases noires ne se touchent pas, et les cases blanches restent reliées. Une ligne droite de cases blanches ne peut pas traverser plus de deux pièces.",
+      black: "noire",
+      white: "blanche",
+      blank: "vide",
+      row: "ligne",
+      column: "colonne",
+      noHint: "Aucun indice démontré n'est disponible",
+    };
   return language === "ja"
     ? {
         title: "へやわけ",

@@ -1,6 +1,6 @@
 import type { RegionsLanguage } from "./regions-play.types.ts";
 
-/** Native English and Japanese labels and announcements for Regions.
+/** Native English, Japanese and French labels and announcements for Regions.
  *
  * @example
  * ```ts
@@ -59,6 +59,31 @@ export const REGIONS_STRINGS = {
     hintWhy: "唯一の完成形から、このマスが決まります。",
     noHint: "現在の入力から確かなヒントを出せません。",
     restored: "続きから再開しました。",
+  },
+  fr: {
+    title: "Regions",
+    help: "Remplissez chaque case avec un nombre. Les régions de nombres égaux formées de cases contiguës doivent compter exactement ce nombre de cases. Les régions de même taille ne peuvent pas se toucher. Les flèches déplacent la sélection, et vous tapez un nombre pour remplir une case. Effacer retire votre entrée.",
+    undo: "Annuler",
+    hint: "Indice",
+    check: "Vérifier",
+    restart: "Recommencer",
+    selectNumber: "Nombre",
+    fill: "Saisir",
+    clear: "Effacer",
+    selected: "Sélectionnée",
+    row: "Ligne",
+    column: "colonne",
+    empty: "vide",
+    clue: "donnée",
+    filled: "remplie",
+    checked: "Les régions remplies respectent les règles jusqu'ici.",
+    wrong: "Certaines régions sont trop grandes, ou un indice a été modifié.",
+    remaining: "Continuez à remplir les cases vides.",
+    solved: "Toutes les régions ont la bonne taille. Résolu!",
+    helped: "Résolu avec un indice.",
+    hintWhy: "Cette case découle de l'unique solution complète.",
+    noHint: "Aucun indice démontré n'est disponible à partir des saisies actuelles.",
+    restored: "Progression restaurée.",
   },
 } as const;
 

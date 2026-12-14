@@ -21,7 +21,7 @@ export type ShikakuMaterial = "ivory" | "wood" | "slate";
  * ```
  */
 export type ShikakuPieces = "ink" | "tiles";
-/** The native English or Japanese display language for Shikaku.
+/** The native English, Japanese or French display language for Shikaku.
  *
  * @example
  * ```ts
@@ -31,7 +31,7 @@ export type ShikakuPieces = "ink" | "tiles";
  * console.log(value);
  * ```
  */
-export type ShikakuLanguage = "en" | "ja";
+export type ShikakuLanguage = "en" | "ja" | "fr";
 /** Current Shikaku marks or entries, selection, errors and native SVG appearance choices.
  *
  * @example

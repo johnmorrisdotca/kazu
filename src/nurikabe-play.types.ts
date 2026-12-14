@@ -1,6 +1,6 @@
 import type { NurikabeBoard, NurikabeGame } from "./nurikabe.types.ts";
 
-/** The native English or Japanese display language for Nurikabe.
+/** The native English, Japanese or French display language for Nurikabe.
  *
  * @example
  * ```ts
@@ -10,7 +10,7 @@ import type { NurikabeBoard, NurikabeGame } from "./nurikabe.types.ts";
  * console.log(value);
  * ```
  */
-export type NurikabeLanguage = "en" | "ja";
+export type NurikabeLanguage = "en" | "ja" | "fr";
 /** A supported material of the native Nurikabe board.
  *
  * @example

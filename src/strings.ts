@@ -1,10 +1,11 @@
 import type { KazuKind } from "./kinds.ts";
 import { KAZU_NAMES } from "./names.ts";
+import { FR } from "./strings-fr.data.ts";
 
 /**
- * THE WORDS A KAZU BOARD SAYS, in English and Japanese: what a screen reader hears of the drawing, the
+ * THE WORDS A KAZU BOARD SAYS, in English, Japanese and French: what a screen reader hears of the drawing, the
  * buttons and lines under a playable board, and what a hint says. Plain data, so a page can read them,
- * replace a few or add a language of its own beside these two.
+ * replace a few or add a language of its own beside these three.
  *
  * `{name}` in a line is a value filled in; a line `foo` that has a `fooOne` beside it is said as
  * `fooOne` when its `{n}` is 1.
@@ -17,9 +18,9 @@ import { KAZU_NAMES } from "./names.ts";
  * console.log(value);
  * ```
  */
-export type KazuLanguage = "en" | "ja";
+export type KazuLanguage = "en" | "ja" | "fr";
 
-/** Native English and Japanese labels, announcements and interpolation templates for the number grid.
+/** Native English, Japanese and French labels, announcements and interpolation templates for the number grid.
  *
  * @example
  * ```ts
@@ -157,11 +158,12 @@ export const KAZU_STRINGS: Record<KazuLanguage, Record<string, string>> = {
     groupDiagonalOther: "右上から左下への対角線",
     paused: "一時停止中",
   },
+  fr: FR,
 };
 
 /** A line in a language, with its values filled in; the line itself if there is none by that name.
  *
- * @param language - The native English or Japanese display language.
+ * @param language - The native English, Japanese or French display language.
  * @param key - The native localized label identifier.
  * @param values - Replacement text/numbers or row-major entries specified by this signature.
  * @returns A line in a language, with its values filled in; the line itself if there is none by that name.
@@ -179,10 +181,10 @@ export function kazuSay(language: KazuLanguage, key: string, values: Record<stri
   return line.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
 }
 
-/** The language a piece of text is in: Japanese for anything starting `ja`, English for everything else.
+/** The language a piece of text is in: Japanese for anything starting `ja`, French for `fr`, English for everything else.
  *
  * @param tag - An optional language tag, such as ja-JP.
- * @returns The language a piece of text is in: Japanese for anything starting `ja`, English for everything else.
+ * @returns The language a piece of text is in: Japanese for anything starting `ja`, French for `fr`, English for everything else.
  * @example
  * ```ts
  * import { kazuLanguageOf } from "@johnmorrisdotca/kazu/draw";
@@ -191,17 +193,14 @@ export function kazuSay(language: KazuLanguage, key: string, values: Record<stri
  * ```
  */
 export function kazuLanguageOf(tag: string | null | undefined): KazuLanguage {
-  return String(tag ?? "")
-    .toLowerCase()
-    .startsWith("ja")
-    ? "ja"
-    : "en";
+  const lower = String(tag ?? "").toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }
 
 /** What a puzzle is called in a language, as a screen reader says it.
  *
  * @param kind - The native number-grid puzzle key.
- * @param language - The native English or Japanese display language.
+ * @param language - The native English, Japanese or French display language.
  * @returns What a puzzle is called in a language, as a screen reader says it.
  * @example
  * ```ts

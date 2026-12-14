@@ -11,7 +11,7 @@ import type { HeyawakeBoard, HeyawakeGame } from "./heyawake.types.ts";
  * ```
  */
 export type HeyawakeAppearance = {
-  language?: "en" | "ja";
+  language?: "en" | "ja" | "fr";
   material?: "ivory" | "wood" | "slate";
   pieces?: "ink" | "tiles";
 };

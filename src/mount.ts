@@ -41,7 +41,7 @@ import { type KazuLanguage, kazuLanguageOf, kazuSay } from "./strings.ts";
  * once, with the answer ready for `checkKazu`. Every button is also a method of the returned handle.
  * The rules it plays by are `game.ts`'s, and the drawing is `drawKazu`'s: both are usable alone.
  *
- * Needs a page. Its words are English and Japanese and follow the page's `lang`.
+ * Needs a page. Its words are English, Japanese and French and follow the page's `lang`.
  */
 
 /** What every event tells of the board.

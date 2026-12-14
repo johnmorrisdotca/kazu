@@ -74,7 +74,7 @@ export type RippleGame = {
   history: readonly { values: readonly number[]; notes: readonly (readonly number[])[] }[];
   helped: boolean;
 };
-/** The native English or Japanese display language for Ripple.
+/** The native English, Japanese or French display language for Ripple.
  *
  * @example
  * ```ts
@@ -84,7 +84,7 @@ export type RippleGame = {
  * console.log(value);
  * ```
  */
-export type RippleLanguage = "en" | "ja";
+export type RippleLanguage = "en" | "ja" | "fr";
 /** A supported material of the native Ripple board.
  *
  * @example

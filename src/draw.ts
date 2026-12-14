@@ -63,7 +63,7 @@ const WHERE_KEY: Record<KazuKind, string> = {
 /** The words for the groups a number is ruled out by, for a hint's line: "its row, column and box".
  *
  * @param kind - The native number-grid puzzle key.
- * @param language - The native English or Japanese display language.
+ * @param language - The native English, Japanese or French display language.
  * @returns The words for the groups a number is ruled out by, for a hint's line: "its row, column and box".
  * @example
  * ```ts
@@ -80,7 +80,7 @@ export function kazuWhere(kind: KazuKind, language: KazuLanguage): string {
  *
  * @param size - The supported square grid side length.
  * @param index - The zero-based row-major cell index.
- * @param language - The native English or Japanese display language.
+ * @param language - The native English, Japanese or French display language.
  * @returns A cell as a screen reader names it: "row 3, column 5".
  * @example
  * ```ts

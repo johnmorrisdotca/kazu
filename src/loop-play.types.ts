@@ -1,6 +1,6 @@
 import type { LoopBoard, LoopGame } from "./loop.types.ts";
 
-/** The native English or Japanese display language for Loop.
+/** The native English, Japanese or French display language for Loop.
  *
  * @example
  * ```ts
@@ -10,7 +10,7 @@ import type { LoopBoard, LoopGame } from "./loop.types.ts";
  * console.log(value);
  * ```
  */
-export type LoopLanguage = "en" | "ja";
+export type LoopLanguage = "en" | "ja" | "fr";
 /** A supported material of the native Loop board.
  *
  * @example

@@ -21,7 +21,7 @@ export type JuosanMaterial = "ivory" | "wood" | "slate";
  * ```
  */
 export type JuosanPieces = "ink" | "tiles";
-/** The native English or Japanese display language for Juosan.
+/** The native English, Japanese or French display language for Juosan.
  *
  * @example
  * ```ts
@@ -31,7 +31,7 @@ export type JuosanPieces = "ink" | "tiles";
  * console.log(value);
  * ```
  */
-export type JuosanLanguage = "en" | "ja";
+export type JuosanLanguage = "en" | "ja" | "fr";
 /** Current Juosan marks or entries, selection, errors and native SVG appearance choices.
  *
  * @example

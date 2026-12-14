@@ -84,7 +84,7 @@ export type MasyuDrawOptions = {
   errors?: readonly number[];
   material?: "ivory" | "wood" | "slate";
   pieces?: "plain" | "tiles";
-  language?: "en" | "ja";
+  language?: "en" | "ja" | "fr";
 };
 /** The initial Masyu board, native progress, appearance and host event callbacks.
  *

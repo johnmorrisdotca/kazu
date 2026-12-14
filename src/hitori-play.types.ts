@@ -1,6 +1,6 @@
 import type { HitoriBoard, HitoriGame } from "./hitori.types.ts";
 
-/** The native English or Japanese display language for Hitori.
+/** The native English, Japanese or French display language for Hitori.
  *
  * @example
  * ```ts
@@ -10,7 +10,7 @@ import type { HitoriBoard, HitoriGame } from "./hitori.types.ts";
  * console.log(value);
  * ```
  */
-export type HitoriLanguage = "en" | "ja";
+export type HitoriLanguage = "en" | "ja" | "fr";
 /** A supported material of the native Hitori board.
  *
  * @example

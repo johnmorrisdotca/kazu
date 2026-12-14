@@ -1,6 +1,6 @@
 import type { LoopLanguage } from "./loop-play.types.ts";
 
-/** Native English and Japanese labels and announcements for Loop.
+/** Native English, Japanese and French labels and announcements for Loop.
  *
  * @example
  * ```ts
@@ -51,6 +51,27 @@ export const LOOP_STRINGS = {
     clue: "数字",
     blank: "数字なし",
     edge: "辺",
+  },
+  fr: {
+    title: "Loop",
+    help: "Reliez des points voisins par des segments horizontaux et verticaux pour former une seule boucle fermée. Chaque nombre indique combien de ses quatre côtés font partie de la boucle. Les cases vides peuvent avoir n'importe quel nombre de côtés. La boucle ne peut ni bifurquer ni se séparer en plusieurs boucles. Cliquez ou touchez un segment, ou sélectionnez-le au clavier et appuyez sur Entrée ou Espace. Les flèches passent d'un segment à l'autre.",
+    undo: "Annuler",
+    hint: "Indice",
+    check: "Vérifier",
+    restart: "Recommencer",
+    expand: "Grille seulement",
+    close: "Fermer",
+    won: "Une seule boucle fermée. Résolu!",
+    helped: "Résolu avec de l'aide.",
+    checked: "Aucun conflit avec les règles jusqu'ici. Continuez à tracer la boucle.",
+    wrong: "Vérifiez les cases numérotées, les embranchements et les raccords de la boucle.",
+    hintWhy: "Ce segment fait partie de l'unique boucle démontrée.",
+    noHint: "Aucun indice démontré n'est disponible.",
+    row: "Ligne",
+    column: "colonne",
+    clue: "nombre",
+    blank: "aucun nombre",
+    edge: "segment",
   },
 } as const;
 
