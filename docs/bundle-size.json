@@ -2,168 +2,168 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 210443,
-      "gzip": 71361
+      "minified": 210484,
+      "gzip": 71664
     },
     "./draw": {
-      "minified": 52327,
-      "gzip": 15738
+      "minified": 52576,
+      "gzip": 15891
     },
     "./play": {
-      "minified": 97013,
-      "gzip": 31183
+      "minified": 97262,
+      "gzip": 31411
     },
     "./element": {
-      "minified": 99299,
-      "gzip": 31201
+      "minified": 99548,
+      "gzip": 31398
     },
     "./element/define": {
-      "minified": 99304,
-      "gzip": 31204
+      "minified": 99553,
+      "gzip": 31404
     },
     "./shikaku": {
       "minified": 13239,
-      "gzip": 5278
+      "gzip": 5320
     },
     "./shikaku/play": {
       "minified": 20302,
-      "gzip": 7741
+      "gzip": 7822
     },
     "./shikaku/draw": {
       "minified": 6304,
-      "gzip": 2665
+      "gzip": 2695
     },
     "./hitori": {
       "minified": 10925,
-      "gzip": 4444
+      "gzip": 4476
     },
     "./hitori/play": {
       "minified": 16615,
-      "gzip": 6616
+      "gzip": 6685
     },
     "./hitori/draw": {
       "minified": 1377,
-      "gzip": 839
+      "gzip": 847
     },
     "./nurikabe": {
       "minified": 5348,
-      "gzip": 2228
+      "gzip": 2239
     },
     "./nurikabe/play": {
       "minified": 13635,
-      "gzip": 5591
+      "gzip": 5655
     },
     "./nurikabe/draw": {
       "minified": 1390,
-      "gzip": 839
+      "gzip": 847
     },
     "./akari": {
       "minified": 24945,
-      "gzip": 9639
+      "gzip": 9758
     },
     "./akari/play": {
       "minified": 20232,
-      "gzip": 7759
+      "gzip": 7856
     },
     "./akari/draw": {
       "minified": 6182,
-      "gzip": 2775
+      "gzip": 2819
     },
     "./juosan": {
-      "minified": 16218,
-      "gzip": 6353
+      "minified": 16208,
+      "gzip": 6388
     },
     "./juosan/play": {
-      "minified": 14991,
-      "gzip": 5833
+      "minified": 14981,
+      "gzip": 5871
     },
     "./juosan/draw": {
-      "minified": 5037,
-      "gzip": 2288
+      "minified": 5027,
+      "gzip": 2316
     },
     "./loop": {
       "minified": 30559,
-      "gzip": 11689
+      "gzip": 11832
     },
     "./loop/play": {
       "minified": 23093,
-      "gzip": 8750
+      "gzip": 8880
     },
     "./loop/draw": {
       "minified": 6005,
-      "gzip": 2688
+      "gzip": 2723
     },
     "./masyu": {
       "minified": 5967,
-      "gzip": 2544
+      "gzip": 2554
     },
     "./masyu/play": {
       "minified": 11043,
-      "gzip": 4737
+      "gzip": 4776
     },
     "./masyu/draw": {
       "minified": 3947,
-      "gzip": 1882
+      "gzip": 1897
     },
     "./yajilin": {
       "minified": 8670,
-      "gzip": 3226
+      "gzip": 3241
     },
     "./yajilin/play": {
       "minified": 12965,
-      "gzip": 5300
+      "gzip": 5354
     },
     "./yajilin/draw": {
       "minified": 4401,
-      "gzip": 2066
+      "gzip": 2093
     },
     "./ripple": {
-      "minified": 22319,
-      "gzip": 8515
+      "minified": 22336,
+      "gzip": 8615
     },
     "./ripple/play": {
-      "minified": 18651,
-      "gzip": 6981
+      "minified": 18668,
+      "gzip": 7063
     },
     "./ripple/draw": {
       "minified": 1930,
-      "gzip": 969
+      "gzip": 982
     },
     "./cross-sums": {
       "minified": 27481,
-      "gzip": 10747
+      "gzip": 10843
     },
     "./cross-sums/play": {
       "minified": 17263,
-      "gzip": 7073
+      "gzip": 7158
     },
     "./cross-sums/draw": {
       "minified": 3253,
-      "gzip": 1478
+      "gzip": 1496
     },
     "./regions": {
-      "minified": 16511,
-      "gzip": 6861
+      "minified": 16527,
+      "gzip": 6958
     },
     "./regions/play": {
-      "minified": 17146,
-      "gzip": 6968
+      "minified": 17162,
+      "gzip": 7057
     },
     "./regions/draw": {
-      "minified": 5385,
-      "gzip": 2447
+      "minified": 5401,
+      "gzip": 2495
     },
     "./heyawake": {
-      "minified": 18709,
-      "gzip": 7310
+      "minified": 18727,
+      "gzip": 7398
     },
     "./heyawake/play": {
-      "minified": 15545,
-      "gzip": 6027
+      "minified": 15563,
+      "gzip": 6110
     },
     "./heyawake/draw": {
-      "minified": 4544,
-      "gzip": 2168
+      "minified": 4562,
+      "gzip": 2216
     }
   }
 }
