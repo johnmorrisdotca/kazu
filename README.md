@@ -11,7 +11,7 @@ Sudoku (4×4 to a 25×25 Colossus), Jigsaw, Diagonal and Killer Sudoku, Futoshik
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/kazu/docs/api/main/index.html"><img alt="71.7 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-71.7%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/kazu/docs/api/main/index.html"><img alt="78.6 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-78.6%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kazu#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -736,6 +736,20 @@ Every function is pure: it returns new values and never changes what it was give
 | `drawKazu(kind, size, givens, options)` | The puzzle as SVG text |
 | `mountKazu(element, options)` | The puzzle, played |
 | `generate<Puzzle>`, `check<Puzzle>`, `solve<Puzzle>` | The same three for each of the other puzzles |
+
+### Find puzzles by mechanic
+
+`KAZU_PUZZLE_KINDS` lists all 18 kinds with their names and sorted tag IDs, including parents.
+`TAGS` gives the labels and search words in English, Japanese and French. The demo's **Find puzzles**
+section uses the same search.
+
+```ts
+import { findKazuPuzzles, kazuPuzzleFacets } from "@johnmorrisdotca/kazu";
+
+findKazuPuzzles("single loop");                  // Loop, Masyu and Yajilin
+findKazuPuzzles({ text: "loop", tag: "shading" }); // Yajilin
+kazuPuzzleFacets("Latin square").tags;            // includes six kinds under "number-placement"
+```
 
 ## Theming
 

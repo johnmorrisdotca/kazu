@@ -133,7 +133,11 @@ export const TAGS = [
     ja: "となり合うマス",
     reading: "となりあうます",
     fr: "Voisinage",
-    search: { en: ["adjacent cells", "neighboring cells", "neighbouring cells"], ja: ["隣接"], fr: ["cases voisines"] },
+    search: {
+      en: ["adjacent cells", "neighboring cells", "neighbouring cells"],
+      ja: ["隣接"],
+      fr: ["cases voisines"],
+    },
   },
   {
     id: "line-marks",

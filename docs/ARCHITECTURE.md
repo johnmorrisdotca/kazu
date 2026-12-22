@@ -203,7 +203,9 @@ the page's part (the mount and the element) is another.
 ├── heyawake-worker.ts
 src/
 ├── index.ts            the main entry: everything but the drawing and the page
+├── catalogue.ts        the puzzle kinds, their assigned tags, search and counts
 ├── kinds.ts            the six puzzles' keys, sizes and levels, and the shape of a puzzle
+├── tags.ts             the translated vocabulary for puzzle mechanics
 ├── random.ts           the seeded random numbers every puzzle is made from
 ├── csp.ts              the one small engine under the six grid kinds: counting answers, and reasoning with and without supposing
 ├── cells.ts            a grid of numbers as a string, 1 to 9 and A to P

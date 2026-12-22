@@ -13,6 +13,7 @@ import { KAZU_STEPS_KEPT } from "./progress.ts";
 import { KAZU_SEED_MOST } from "./random.ts";
 import { KAZU_STRINGS } from "./strings.ts";
 import { KAZU_STYLE } from "./style.ts";
+import { TAGS } from "./tags.ts";
 import { VERSION } from "./version.ts";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
@@ -211,7 +212,7 @@ describe("the README's promises", () => {
       const lines = [
         `# Kazu's words, in English and ${name}`,
         "",
-        "Made from `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+        "Made from `src/strings.ts` and `src/tags.ts` by `pnpm docs:make`.",
         "",
         `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
         `open a *Fix a translation* issue with the string's name. \`{name}\` and the other braces are filled in when shown. A line\nwith \`One\` at the end of its name is the singular, said in English${code === "fr" ? " and French" : ""} when the count is 1.`,
@@ -221,6 +222,11 @@ describe("the README's promises", () => {
       ];
       for (const key of Object.keys(KAZU_STRINGS.en).filter((line) => code === "fr" || !/One$/.test(line)))
         lines.push(`| \`${key}\` | ${cell(KAZU_STRINGS.en[key])} | ${cell(KAZU_STRINGS[code][key] ?? "")} |`);
+      lines.push("", "## Puzzle mechanics", "", `| Tag | English | ${name} |`, "| --- | --- | --- |");
+      for (const tag of TAGS) {
+        const translated = code === "ja" ? [tag.ja, tag.reading, ...tag.search.ja] : [tag.fr, ...tag.search.fr];
+        lines.push(`| \`${tag.id}\` | ${cell([tag.en, ...tag.search.en].join(" / "))} | ${cell(translated.join(" / "))} |`);
+      }
       const made = `${lines.join("\n")}\n`;
       if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
       expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);

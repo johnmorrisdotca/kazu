@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- Browse all 18 puzzle kinds by mechanic in English, Japanese and French with `findKazuPuzzles`, `TAGS` and `kazuPuzzleFacets`, or use **Find puzzles** in the demo.
+
 ## [2.3.0] - 2026-12-15
 
 - French: the board's words (`KAZU_STRINGS.fr`, in `src/strings-fr.data.ts`), each puzzle's names, rules and sizes (`KAZU_NAMES`, `KAZU_SIZE_NAMES`) and the words of the Akari, Cross Sums, Heyawake, Hitori, Juosan, Loop, Masyu, Nurikabe, Regions, Ripple, Shikaku and Yajilin players, chosen by `language: "fr"`, `lang="fr"` on the element, or a page in any `fr-*` language. `KazuLanguage` and the other puzzles' language types (`AkariLanguage`, `CrossSumsLanguage` and the rest) are now `"en" | "ja" | "fr"`, and `kazuLanguageOf` reads `fr` tags as French where it gave English. The builder and embed page offer French. Every French string of the board is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
