@@ -9,6 +9,7 @@ All notable changes to this project are written here. The format follows
 ## [2.4.0] - 2026-12-22
 
 - Browse all 18 puzzle kinds by mechanic in English, Japanese and French with `findKazuPuzzles`, `TAGS` and `kazuPuzzleFacets`, or use **Find puzzles** in the demo.
+- The README is in English and Japanese, and its longer reference sections are in guides under `docs/`.
 
 ## [2.3.0] - 2026-12-15
 

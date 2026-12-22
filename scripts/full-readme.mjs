@@ -8,6 +8,8 @@
 import { readFileSync } from "node:fs";
 import { posix } from "node:path";
 
+import { englishHeading } from "./readme-lint.mjs";
+
 const MOVED = /<!-- moved: (docs\/[\w./-]+) -->/;
 
 /** The text split at its `## ` headings, outside code fences: [{ heading, text }], the first with no heading. */
@@ -52,7 +54,12 @@ export function fullReadme(read = (file) => readFileSync(file, "utf8")) {
     .map((part) => {
       const file = MOVED.exec(part.text)?.[1];
       if (file === undefined || part.heading === null) return part.text;
-      const found = pages.get(file).find((candidate) => candidate.heading === part.heading);
+      const found = pages
+        .get(file)
+        .find(
+          (candidate) =>
+            candidate.heading !== null && englishHeading(candidate.heading) === englishHeading(part.heading),
+        );
       if (found === undefined)
         throw new Error(`${file} has no “## ${part.heading}”, which the README says moved there`);
       return fromDocs(found.text, moved).replace(/\n+$/, "\n");

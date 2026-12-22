@@ -38,7 +38,11 @@
     "typescript",
     "web-component",
     "yajilin",
-    "zero-dependencies"
+    "zero-dependencies",
+    "ナンプレ",
+    "パズル",
+    "数字パズル",
+    "論理パズル"
   ],
   "homepage": "https://johnmorrisdotca.github.io/kazu/",
   "repository": {
