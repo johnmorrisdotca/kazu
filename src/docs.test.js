@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { FAMILY, familyRepo } from "../scripts/family-template.mjs";
 // The documents and the demo, held to the source. Plain JavaScript, so that reading files needs no Node types.
 import { fullReadme } from "../scripts/full-readme.mjs";
+import { englishHeading } from "../scripts/readme-lint.mjs";
 
 import { KazuBoard } from "./element.ts";
 import { KAZU_KINDS, KAZU_LEVELS, KAZU_SPECS } from "./kinds.ts";
@@ -22,8 +23,8 @@ const readme = fullReadme();
 
 /** A README section's text, from its heading to the next heading of the same level. */
 const section = (heading) => {
-  const from = readme.indexOf(`\n## ${heading}\n`);
-  if (from < 0) throw new Error(`no “## ${heading}” in the README`);
+  const from = [...readme.matchAll(/\n## (.+)/g)].find((match) => englishHeading(match[1]) === heading)?.index;
+  if (from === undefined) throw new Error(`no “## ${heading}” in the README`);
   const next = readme.indexOf("\n## ", from + 5);
   return readme.slice(from, next < 0 ? undefined : next);
 };
@@ -56,7 +57,8 @@ describe("the documents", () => {
     const exported = Object.keys(pkg.exports)
       .filter((key) => key !== ".")
       .map((key) => `${pkg.name}/${key.slice(2)}`);
-    for (const entry of exported) expect(readme, entry).toContain(`\`${entry}\``);
+    const named = `${readme}\n${readFileSync("docs/PUZZLES.md", "utf8")}`;
+    for (const entry of exported) expect(named, entry).toContain(`\`${entry}\``);
   });
 
   it("name in the README every puzzle, with its sizes and its levels, and every attribute of the element", () => {
