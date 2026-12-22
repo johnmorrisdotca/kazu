@@ -35,7 +35,10 @@ test("the puzzle finder opens standalone and number puzzle kinds by mechanic", a
   await query.fill("latin square");
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(links).toHaveCount(6);
-  await expect(results.getByRole("link", { name: "Sudoku", exact: true })).toHaveAttribute("href", "?kind=number-place");
+  await expect(results.getByRole("link", { name: "Sudoku", exact: true })).toHaveAttribute(
+    "href",
+    "?kind=number-place",
+  );
 
   await query.fill("snorfleplonk");
   await query.press("Enter");

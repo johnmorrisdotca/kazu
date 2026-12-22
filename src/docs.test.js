@@ -225,7 +225,9 @@ describe("the README's promises", () => {
       lines.push("", "## Puzzle mechanics", "", `| Tag | English | ${name} |`, "| --- | --- | --- |");
       for (const tag of TAGS) {
         const translated = code === "ja" ? [tag.ja, tag.reading, ...tag.search.ja] : [tag.fr, ...tag.search.fr];
-        lines.push(`| \`${tag.id}\` | ${cell([tag.en, ...tag.search.en].join(" / "))} | ${cell(translated.join(" / "))} |`);
+        lines.push(
+          `| \`${tag.id}\` | ${cell([tag.en, ...tag.search.en].join(" / "))} | ${cell(translated.join(" / "))} |`,
+        );
       }
       const made = `${lines.join("\n")}\n`;
       if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
