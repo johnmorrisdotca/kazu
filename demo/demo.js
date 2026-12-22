@@ -5,6 +5,7 @@
 
 import { KAZU_NAMES, KAZU_SIZE_NAMES } from "./dist/draw-entry.js";
 import {
+  findKazuPuzzles,
   freshKazuSeed,
   generateKazu,
   isKazuLevel,
@@ -48,6 +49,10 @@ const WORDS = {
     tagTitle: "As a tag",
     tagText:
       "The same board in one element, with no framework: a Killer Sudoku made from a seed, asked to point at the hint instead of filling it in.",
+    findPuzzles: "Find puzzles",
+    puzzleQuery: "Name or mechanic",
+    searchPuzzles: "Search",
+    puzzleMatches: (count) => `${count} ${count === 1 ? "puzzle kind" : "puzzle kinds"}`,
     foot: "Every puzzle is made in your browser from a seed, and is proved to have exactly one answer. Nothing leaves this page.",
   },
   ja: {
@@ -81,6 +86,10 @@ const WORDS = {
     tagTitle: "タグとして",
     tagText:
       "同じ盤面を、フレームワークなしの一つの要素で。シードから作ったサムナンプレで、ヒントは数字を入れず、指すだけにしています。",
+    findPuzzles: "パズルを探す",
+    puzzleQuery: "パズルの名前や遊び方",
+    searchPuzzles: "検索",
+    puzzleMatches: (count) => `${count}種類のパズル`,
     foot: "どの問題も、あなたのブラウザーでシードから作られ、答えがちょうど一つであることが確かめられています。このページの外には何も送られません。",
   },
 };
@@ -140,6 +149,22 @@ const keep = () => write({ kind, sizes, level, seed, size, play, progress });
 const puzzleKey = () => `${kind}/${size}/${level}/${seed}`;
 
 const host = document.getElementById("board");
+const puzzleQuery = document.getElementById("puzzle-query");
+
+function renderPuzzleMatches() {
+  const matches = findKazuPuzzles(puzzleQuery.value);
+  document.getElementById("puzzle-match-count").textContent = say("puzzleMatches", matches.length);
+  document.getElementById("puzzle-matches").replaceChildren(
+    ...matches.map(({ id, ...puzzle }) => {
+      const link = document.createElement("a");
+      link.href = KAZU_KINDS.includes(id) ? `?kind=${id}` : `${id}.html`;
+      link.textContent = puzzle[language.lang];
+      const item = document.createElement("li");
+      item.append(link);
+      return item;
+    }),
+  );
+}
 
 function seg(parent, items, chosen, choose, labelOf, extra) {
   parent.replaceChildren(
@@ -241,6 +266,7 @@ function render() {
   language.say();
   settings();
   rules();
+  renderPuzzleMatches();
 }
 
 function changePlay(next) {
@@ -328,6 +354,10 @@ document.getElementById("restart").addEventListener("click", () => {
   mount?.restart();
   progress = null;
   keep();
+});
+document.getElementById("puzzle-search").addEventListener("submit", (event) => {
+  event.preventDefault();
+  renderPuzzleMatches();
 });
 
 remember();

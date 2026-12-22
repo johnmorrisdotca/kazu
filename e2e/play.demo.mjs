@@ -21,6 +21,28 @@ const made = (kind, size, level, seed) => {
 };
 const emptyCells = (m) => m.printed.flatMap((value, index) => (value === 0 ? [index] : []));
 
+test("the puzzle finder opens standalone and number puzzle kinds by mechanic", async ({ page }) => {
+  const errors = await open(page, "?lang=en");
+  await page.getByText("Find puzzles", { exact: true }).click();
+  const query = page.getByLabel("Name or mechanic");
+  const results = page.locator("#puzzle-matches");
+  const links = results.getByRole("link");
+  await query.fill("single loop");
+  await query.press("Enter");
+  await expect(links).toHaveText(["Loop", "Masyu", "Yajilin"]);
+  await expect(results.getByRole("link", { name: "Masyu", exact: true })).toHaveAttribute("href", "masyu.html");
+
+  await query.fill("latin square");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(links).toHaveCount(6);
+  await expect(results.getByRole("link", { name: "Sudoku", exact: true })).toHaveAttribute("href", "?kind=number-place");
+
+  await query.fill("snorfleplonk");
+  await query.press("Enter");
+  await expect(links).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("a first visit draws the puzzle its address names, with the numbers the package printed", async ({ page }) => {
   const errors = await open(page, "?kind=number-place&size=9&level=easy&seed=3");
   const m = made("number-place", 9, "easy", 3);

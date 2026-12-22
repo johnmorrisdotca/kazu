@@ -98,6 +98,16 @@ const page = `<!doctype html>
         <p data-say="tagText"></p>
         <kazu-board id="tag" data-testid="tag" kind="sum-cages" size="6" level="easy" seed="42" hints="show"></kazu-board>
       </section>
+      <details class="more">
+        <summary data-say="findPuzzles">Find puzzles</summary>
+        <form id="puzzle-search" role="search">
+          <label for="puzzle-query" data-say="puzzleQuery">Name or mechanic</label>
+          <input class="fam-field" id="puzzle-query" type="search" />
+          <button class="fam-button" type="submit" data-say="searchPuzzles">Search</button>
+        </form>
+        <p id="puzzle-match-count" role="status"></p>
+        <ul id="puzzle-matches"></ul>
+      </details>
       ${familyFooter({ id })}
     </main>
     <script>${FAMILY_SCRIPT}</script>
