@@ -270,3 +270,17 @@ solveNurikabe(puzzle);                 // count: 1, complete: true
 A clue gives the exact size of its white island; each island has one clue, the remaining black sea is connected, and no 2×2 square is entirely black. `newNurikabe`, `markNurikabeSea`, `undoNurikabe`, `hintNurikabe`, `encodeNurikabe` and `decodeNurikabe` keep the player's state separate from the answer. The demo stores progress locally. The implementation follows [Nikoli's Nurikabe rules](https://www.nikoli.co.jp/en/puzzles/nurikabe/) and uses its own puzzle layouts.
 
 Use `@johnmorrisdotca/kazu/nurikabe`, `@johnmorrisdotca/kazu/nurikabe/play`, or `@johnmorrisdotca/kazu/nurikabe/draw`.
+
+## Find puzzles by mechanic
+
+`KAZU_PUZZLE_KINDS` lists all 18 kinds with their names and sorted tag IDs, including parents.
+`TAGS` gives the labels and search words in English, Japanese and French. The demo's **Find puzzles**
+section uses the same search.
+
+```ts
+import { findKazuPuzzles, kazuPuzzleFacets } from "@johnmorrisdotca/kazu";
+
+findKazuPuzzles("single loop");                  // Loop, Masyu and Yajilin
+findKazuPuzzles({ text: "loop", tag: "shading" }); // Yajilin
+kazuPuzzleFacets("Latin square").tags;            // includes six kinds under "number-placement"
+```

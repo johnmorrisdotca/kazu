@@ -69,7 +69,7 @@ const kindTags = {
   ripple: ["number-placement", "adjacency"],
   "cross-sums": ["number-placement", "arithmetic"],
   regions: ["number-placement", "region-partition", "adjacency"],
-  heyawake: ["shading", "path", "adjacency"],
+  heyawake: ["shading", "adjacency"],
 } as const satisfies Record<KazuPuzzleKind["id"], readonly TagId[]>;
 
 const gridAliases: Partial<Record<keyof typeof gridNames, readonly string[]>> = {

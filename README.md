@@ -691,7 +691,7 @@ Original 5×5 puzzles from seeded symmetric layouts, each proved to have exactly
 
 ## API
 
-The [documentation](https://johnmorrisdotca.github.io/kazu/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/kazu/api.html) retains export anchors.
+The [documentation](https://johnmorrisdotca.github.io/kazu/docs/) provides paired guides, local search and checked examples.
 
 The [API reference](https://johnmorrisdotca.github.io/kazu/api.html) lists every export of every entry point with its signature and its doc comment. It is made from the source by `pnpm site`, so it cannot fall behind the code.
 
@@ -737,19 +737,7 @@ Every function is pure: it returns new values and never changes what it was give
 | `mountKazu(element, options)` | The puzzle, played |
 | `generate<Puzzle>`, `check<Puzzle>`, `solve<Puzzle>` | The same three for each of the other puzzles |
 
-### Find puzzles by mechanic
-
-`KAZU_PUZZLE_KINDS` lists all 18 kinds with their names and sorted tag IDs, including parents.
-`TAGS` gives the labels and search words in English, Japanese and French. The demo's **Find puzzles**
-section uses the same search.
-
-```ts
-import { findKazuPuzzles, kazuPuzzleFacets } from "@johnmorrisdotca/kazu";
-
-findKazuPuzzles("single loop");                  // Loop, Masyu and Yajilin
-findKazuPuzzles({ text: "loop", tag: "shading" }); // Yajilin
-kazuPuzzleFacets("Latin square").tags;            // includes six kinds under "number-placement"
-```
+[Find puzzles by mechanic](docs/PUZZLES.md#find-puzzles-by-mechanic) with `findKazuPuzzles` and `TAGS`.
 
 ## Theming
 
