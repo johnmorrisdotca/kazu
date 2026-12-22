@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/kazu",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Kazu 数 — Sudoku and grid number puzzles: Sudoku and its variants, Futoshiki, Skyscrapers, Cross Sums, Loop, Nurikabe and more. Typed engines, checked seeded puzzles, SVG boards and bilingual players. Zero runtime dependencies.",
   "keywords": [
     "akari",
@@ -38,7 +38,11 @@
     "typescript",
     "web-component",
     "yajilin",
-    "zero-dependencies"
+    "zero-dependencies",
+    "ナンプレ",
+    "パズル",
+    "数字パズル",
+    "論理パズル"
   ],
   "homepage": "https://johnmorrisdotca.github.io/kazu/",
   "repository": {

@@ -8,6 +8,7 @@
  */
 
 export * from "./akari-entry.ts";
+export * from "./catalogue.ts";
 export * from "./cells.ts";
 export * from "./check.ts";
 export * from "./check-reasons.ts";
@@ -41,6 +42,7 @@ export * from "./shikaku-entry.ts";
 export * from "./solve.ts";
 export type { Cage, Segment } from "./sum-cages.ts";
 export { CAGE_LETTERS, cageOutline, decodeKiller, encodeKiller, generateSumCages } from "./sum-cages.ts";
+export { type KazuTag, TAGS } from "./tags.ts";
 export { generateTowers } from "./towers.ts";
 export type { TowerClues, TowerSide } from "./towers-code.ts";
 export { cluesOf, decodeTowers, encodeTowers, lineFrom, noClues, TOWER_SIDES, towersSeen } from "./towers-code.ts";

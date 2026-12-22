@@ -1,6 +1,6 @@
 # Drawing a puzzle
 
-`drawKazu`, what it draws and its options. Back to the [README](../README.md#drawing-a-puzzle).
+`drawKazu`, what it draws and its options. Back to the [README](../README.md#drawing-a-puzzle--パズルを描く).
 
 ## Drawing a puzzle
 

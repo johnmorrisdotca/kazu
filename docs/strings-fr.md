@@ -1,6 +1,6 @@
 # Kazu's words, in English and French
 
-Made from `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from `src/strings.ts` and `src/tags.ts` by `pnpm docs:make`.
 
 **The French has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown. A line
@@ -71,3 +71,22 @@ with `One` at the end of its name is the singular, said in English and French wh
 | `groupDiagonal` | the diagonal from the top left | la diagonale partant du haut à gauche |
 | `groupDiagonalOther` | the diagonal from the top right | la diagonale partant du haut à droite |
 | `paused` | Paused | En pause |
+
+## Puzzle mechanics
+
+| Tag | English | French |
+| --- | --- | --- |
+| `number-placement` | Number placement / fill in numbers / digit placement | Placement de nombres / placer des nombres |
+| `latin-square` | Latin square / latin squares | Carré latin / carrés latins |
+| `arithmetic` | Arithmetic / calculation | Calcul / arithmétique |
+| `sum-cages` | Sum cages / sum cage / cage sums | Sommes en cages / cages de somme |
+| `inequality` | Inequality / inequalities / greater than / less than | Inégalité / inégalités |
+| `visibility` | Visibility / sight lines / line of sight | Visibilité / ligne de vue |
+| `path` | Path / paths / connected path | Chemin / chemins / tracé |
+| `loop` | Loop / single loop / closed loop / loops | Boucle / boucle unique |
+| `region-partition` | Region partition / divide into regions / partition the grid | Découpage en régions / division en régions |
+| `rectangles` | Rectangles / rectangle / rectangle tiling | Rectangles / découpage en rectangles |
+| `shading` | Shading / shade cells / black squares | Cases à noircir / cases noires |
+| `lighting` | Lighting / light bulbs / illumination | Éclairage / ampoules |
+| `adjacency` | Adjacency / adjacent cells / neighboring cells / neighbouring cells | Voisinage / cases voisines |
+| `line-marks` | Line marks / horizontal and vertical marks | Traits verticaux et horizontaux / orientation des traits |

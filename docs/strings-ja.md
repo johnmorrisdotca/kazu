@@ -1,6 +1,6 @@
 # Kazu's words, in English and Japanese
 
-Made from `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from `src/strings.ts` and `src/tags.ts` by `pnpm docs:make`.
 
 **The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown. A line
@@ -68,3 +68,22 @@ with `One` at the end of its name is the singular, said in English when the coun
 | `groupDiagonal` | the diagonal from the top left | 左上から右下への対角線 |
 | `groupDiagonalOther` | the diagonal from the top right | 右上から左下への対角線 |
 | `paused` | Paused | 一時停止中 |
+
+## Puzzle mechanics
+
+| Tag | English | Japanese |
+| --- | --- | --- |
+| `number-placement` | Number placement / fill in numbers / digit placement | 数字入れ / すうじいれ / 数字を入れる |
+| `latin-square` | Latin square / latin squares | ラテン方格 / らてんほうかく / ラテン方陣 / ラテンほうかく |
+| `arithmetic` | Arithmetic / calculation | 計算 / けいさん / 算数 |
+| `sum-cages` | Sum cages / sum cage / cage sums | 囲みの合計 / かこみのごうけい / ケージの合計 |
+| `inequality` | Inequality / inequalities / greater than / less than | 大小くらべ / だいしょうくらべ / 不等号 |
+| `visibility` | Visibility / sight lines / line of sight | 見える数 / みえるかず / 見通し |
+| `path` | Path / paths / connected path | 道つなぎ / みちつなぎ / 道をつなぐ |
+| `loop` | Loop / single loop / closed loop / loops | 輪づくり / わづくり / 一つの輪 / ループ |
+| `region-partition` | Region partition / divide into regions / partition the grid | 領域分割 / りょういきぶんかつ / 区切り |
+| `rectangles` | Rectangles / rectangle / rectangle tiling | 長方形 / ちょうほうけい / 四角形 |
+| `shading` | Shading / shade cells / black squares | マスぬり / ますぬり / 黒マス |
+| `lighting` | Lighting / light bulbs / illumination | 明かり / あかり / 電球 |
+| `adjacency` | Adjacency / adjacent cells / neighboring cells / neighbouring cells | となり合うマス / となりあうます / 隣接 |
+| `line-marks` | Line marks / horizontal and vertical marks | 縦線と横線 / たてせんとよこせん / 線の向き |

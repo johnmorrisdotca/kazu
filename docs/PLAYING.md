@@ -1,6 +1,6 @@
 # Playing it in a page
 
-`mountKazu`, its options and keys, and the `<kazu-board>` element. Back to the [README](../README.md#playing-it-in-a-page).
+`mountKazu`, its options and keys, and the `<kazu-board>` element. Back to the [README](../README.md#playing-it-in-a-page--ページで遊ぶ).
 
 ## Playing it in a page
 
