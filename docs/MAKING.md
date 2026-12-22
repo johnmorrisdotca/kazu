@@ -25,7 +25,7 @@ are printed. Easy yields to singles alone (a cell with one number left, a number
 group); medium needs one guess; hard whatever it takes. Sum Cages' levels are the size of its cages, and
 fewer of them.
 
-どれも `easy`、`medium`、`hard` の3段階で、ソルバーに必要だったことで決まります。やさしい問題は1つに決まる手（候補が1つのマスや、グループ内で入る場所が1つの数字）だけで解けます。ふつうは仮定が1回必要で、難しい問題は制限なしです。サムナンプレの難しさは囲みの大きさで、難しいほど囲みは少なくなります。
+どれも `easy`、`medium`、`hard` の3段階です。難しさは、印刷された数字の数ではなく、ソルバーに何が必要だったかで決まります。やさしい問題は1つに決まる手（候補が1つのマスや、グループ内で入る場所が1つの数字）だけで解けます。ふつうは仮定が1回必要で、難しい問題は必要なだけ何回でも仮定します。サムナンプレの難しさは囲みの大きさで、難しいほど囲みは少なくなります。
 
 *Sudoku* 数独 is Nikoli's mark in Japan, so its Japanese name here is ナンプレ (Number Place, the puzzle's
 own original name and the word Japanese publishers use); the English names are the ones players search
@@ -61,7 +61,7 @@ values: { n: 4, sum: 17 } }` is `"cage 4 does not add to 17"`, and `KAZU_CHECK_R
 its English clause (`"cage {n} does not add to {sum}"`) and what its gaps are, for a site to say each in its own words. It restates the rules rather than reading the solver's mind, so a server can trust it.
 A solver and a generator never run on a server unless you ask them to.
 
-`checkKazu(kind, size, givens, answer)` は埋めた盤を探索なしの O(cells) で読みます。全グループが正しいか、印刷された数字がそのままか、囲み、不等号、ヒントが正しいかを確かめます。`{ ok: false, reason, code, values }` は最初の誤りを、サイトがこれまで使ってきた言葉で返します。`code` と `values` は別の言語のサイト向けに同じ内容を表し、`KAZU_CHECK_REASONS` はすべてのコードと英語の文、その空欄の一覧です。ソルバーの内部に頼らずルールを読み直すので、サーバーで信頼できます。ソルバーと生成器は、呼び出さない限りサーバーで動きません。
+`checkKazu(kind, size, givens, answer)` は埋めた盤を探索なしの O(cells) で読みます。全グループが正しいか、印刷された数字がそのままか、囲み、不等号、ヒントが正しいかを確かめます。`{ ok: false, reason, code, values }` は最初の誤りを、サイトがこれまで使ってきた言葉で返します。`code` と `values` は別の言語のサイト向けに同じ内容を表し、`KAZU_CHECK_REASONS` はすべてのコードと英語の文、その空欄の一覧です。各サイトは自分の言葉で表示できます。ソルバーの内部に頼らずルールを読み直すので、サーバーで信頼できます。ソルバーと生成器は、呼び出さない限りサーバーで動きません。
 
 A run is kept as short strings the site's own stored runs decode as they are: `encodeRun(entries)` and
 `decodeRun(code, size)` (one character a cell, `.` for empty, A to P past nine), `encodeSteps` and

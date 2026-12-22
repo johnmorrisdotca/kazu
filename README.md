@@ -5,8 +5,8 @@
 <p align="center"><strong>Grid number and logic puzzles for JavaScript and TypeScript.</strong><br>
 Sudoku (4×4 to a 25×25 Colossus), Jigsaw, Diagonal and Killer Sudoku, Futoshiki, Skyscrapers, Shikaku, Hitori, Nurikabe, Akari, Juosan, Loop, Masyu, Yajilin, Ripple Effect, Cross Sums, Regions and Heyawake. Dedicated typed engines, independently checked puzzles, SVG drawing, saved progress, and English and Japanese players for touch, mouse and keyboard. No runtime dependencies.</p>
 
-<p align="center"><strong>JavaScript と TypeScript で使える、盤の数字パズルと論理パズルです。</strong><br>
-数独（4×4 から 25×25 のコロッサスまで）、変形ナンプレ、対角ナンプレ、サムナンプレ、不等式、摩天楼、四角に切れ、ひとりにしてくれ、ぬりかべ、美術館、じゅうさん、スリザーリンク、ましゅ、やじりん、波及効果、カックロ、フィロミノ、へやわけ。パズルごとの型付きエンジン、独立に確かめた問題、SVG の描画、進み具合の保存に加え、タッチ、マウス、キーボードで遊べる英語と日本語のプレイヤーがあります。実行時の依存関係はありません。</p>
+<p align="center"><strong>JavaScript と TypeScript で使える、マス目を使う数字パズルと論理パズルです。</strong><br>
+ナンプレ（4×4 から 25×25 のコロッサスまで）、変形ナンプレ、対角ナンプレ、サムナンプレ、不等式、摩天楼、四角に切れ、ひとりにしてくれ、ぬりかべ、美術館、じゅうさん、スリザーリンク、ましゅ、やじりん、波及効果、カックロ、フィロミノ、へやわけ。パズルごとの型付きエンジン、独立に確かめた問題、SVG の描画、進み具合の保存に加え、タッチ、マウス、キーボードで遊べる英語と日本語のプレイヤーがあります。実行時の依存関係はありません。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/kazu/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/kazu/actions/workflows/ci.yml/badge.svg"></a>
@@ -45,7 +45,7 @@ Kazu is a family of grid puzzles: number placement, regions, shading, lights and
 played at [itsutsu.com](https://itsutsu.com), which this package was taken out of, and in
 [the demo](https://johnmorrisdotca.github.io/kazu/), with nothing to install.
 
-Kazu は盤のパズルのシリーズです。数字を入れる、領域に分ける、マスを塗る、明かりを置く、輪を作るパズルがあります。パズルごとにルールとエンジンが分かれています。もとの数字パズルは、このパッケージを切り出した元の [itsutsu.com](https://itsutsu.com) と、インストール不要の[デモ](https://johnmorrisdotca.github.io/kazu/)で遊べます。
+Kazu はマス目のパズルのシリーズです。数字を入れる、領域に分ける、マスを塗る、明かりを置く、輪を作るパズルがあります。パズルごとにルールとエンジンが分かれています。元になった数字パズルは、切り出し元の [itsutsu.com](https://itsutsu.com) と、インストール不要の[デモ](https://johnmorrisdotca.github.io/kazu/)で遊べます。
 
 ## In 30 seconds / 30秒で試す
 
@@ -80,18 +80,18 @@ And in a page, a puzzle to play, by touch, mouse and keyboard, with nothing else
 
 Puzzle sites, puzzle makers and pages that just want a grid: [who it is for](docs/PROJECT.md#who-it-is-for--こんな方に).
 
-パズルのサイト、パズルを作る方、盤だけがほしいページに向いています。[こんな方に](docs/PROJECT.md#who-it-is-for--こんな方に)をご覧ください。
+パズルのサイト、パズルを作る方、パズルの盤だけを置きたいページに向いています。[こんな方に](docs/PROJECT.md#who-it-is-for--こんな方に)をご覧ください。
 
 ## Features / 特長
 
 - **Six number puzzles, three levels.** Sudoku (4×4, 6×6, 9×9, a 16×16 Giant and a 25×25 Colossus), Jigsaw, Diagonal and Killer Sudoku, Futoshiki and Skyscrapers, each at `easy`, `medium` and `hard`, named by kebab-case keys. Shikaku and Juosan use dedicated rectangle and territory models.
-  **6種類の数字パズル、3段階の難しさ。** 数独、変形ナンプレ、対角ナンプレ、サムナンプレ、不等式、摩天楼を、それぞれ `easy`、`medium`、`hard` で作れます。四角に切れとじゅうさんには専用のモデルがあります。
+  **6種類の数字パズル、3段階の難しさ。** ナンプレ、変形ナンプレ、対角ナンプレ、サムナンプレ、不等式、摩天楼を、それぞれ `easy`、`medium`、`hard` で作れます。四角に切れには長方形の、じゅうさんには領域の専用モデルがあります。
 - **Four levels on the grid puzzles.** Shikaku, Akari, Loop, Hitori, Regions and Cross Sums each make `easy`, `medium`, `hard` and `extra-hard` boards, at three or more sizes each, every one with exactly one answer and rated by what a person must do to solve it: [Levels of the grid puzzles](docs/PUZZLES.md#levels-of-the-grid-puzzles).
-  **盤のパズルは4段階。** 四角に切れ、美術館、スリザーリンク、ひとりにしてくれ、フィロミノ、カックロは、3つ以上の大きさで4段階の問題を作ります。どれも解は1つで、人が解くのに必要な手順で難しさを決めます。
+  **マス目のパズルは4段階。** 四角に切れ、美術館、スリザーリンク、ひとりにしてくれ、フィロミノ、カックロは、3つ以上の大きさで4段階の問題を作ります。どれも解は1つで、人が解くのに必要な手順で難しさを決めます。詳しくは[マス目のパズルの難しさ](docs/PUZZLES.md#levels-of-the-grid-puzzles)をご覧ください。
 - **Exactly one answer.** A generator makes puzzles from a seed, and a solver that counts answers confirms there is one. The same kind, size, level and seed make the same puzzle in every browser and every Node, for ever.
   **解は必ず1つ。** 生成器はシードから問題を作り、解を数えるソルバーが1つであることを確かめます。種類、大きさ、難しさ、シードが同じなら、どのブラウザーや Node でもずっと同じ問題です。
 - **A check a server can trust.** `checkKazu` reads a finished grid in O(cells), with no search, and says the first thing wrong in words.
-  **サーバーが信頼できる確認。** `checkKazu` は埋めた盤を探索なしの O(cells) で読み、最初の誤りを言葉で返します。
+  **サーバーでも信頼できる答え合わせ。** `checkKazu` は埋めた盤を探索せずに O(cells) で読み、最初の誤りを言葉で返します。
 - **A hint that is a reason.** Which cell to fill next, with the rule that says so (a cell with one number left, a number with one place left), never built on a wrong entry.
   **理由のあるヒント。** 次に埋めるマスを、根拠のルールと一緒に示します。誤った入力を土台にすることはありません。
 - **Puzzles and runs as short strings**, so a game half done, its pencil marks and its steps can be kept in a database column.
@@ -119,7 +119,7 @@ Each picture is the real puzzle, drawn and played by the package and taken from 
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kazu/main/docs/images/sudoku-desk-light.webp" alt="Sudoku, 9×9, on a desk part filled in: the 3×3 boxes marked by heavy lines, printed numbers in black, the player's numbers in blue, the chosen cell washed in yellow and its row, column and box in beige, the number pad 1 to 9 and the Undo, Pencil, Hint and Check buttons" width="300">
 </picture>
 <br><em><strong>Sudoku.</strong> 4×4 to a 25×25 Colossus, three levels, exactly one answer.</em>
-<br><em><strong>数独。</strong> 4×4 から 25×25 のコロッサスまで、3段階で、解は1つです。</em>
+<br><em><strong>ナンプレ。</strong> 4×4 から 25×25 のコロッサスまで、3段階で、解は1つです。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -217,7 +217,7 @@ Each picture is the real puzzle, drawn and played by the package and taken from 
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kazu/main/docs/images/loop-desk-light.webp" alt="A 7×7 Loop board on a desk: a grid of dots with numbers 1, 2 and 3 in some squares and lines laid along some edges, and the buttons Undo, Check, Hint, Restart and Just the board" width="300">
 </picture>
 <br><em><strong>Loop.</strong> One closed loop along the edges, each number counting the edges of its square the loop uses.</em>
-<br><em><strong>スリザーリンク。</strong> 辺に沿って輪を1つ作ります。数字は、そのマスの辺を輪が使う本数です。</em>
+<br><em><strong>スリザーリンク。</strong> 辺に沿って輪を1つ作ります。数字は、そのマスの辺のうち輪が通る本数です。</em>
 </td>
 </tr>
 <tr>
@@ -227,7 +227,7 @@ Each picture is the real puzzle, drawn and played by the package and taken from 
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kazu/main/docs/images/masyu-desk-light.webp" alt="A 5×5 Masyu board on a desk: a grid of dots with white and black pearls placed on some of them, and the buttons Undo, Hint, Check and Restart under it" width="300">
 </picture>
 <br><em><strong>Masyu.</strong> One loop through every pearl: straight through a white one, turning at a black one.</em>
-<br><em><strong>ましゅ。</strong> すべての玉を通る輪を1つ作ります。白玉は直進し、黒玉で曲がります。</em>
+<br><em><strong>ましゅ。</strong> すべての玉を通る輪を1つ作ります。白玉ではまっすぐ通り、黒玉では曲がります。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -235,7 +235,7 @@ Each picture is the real puzzle, drawn and played by the package and taken from 
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kazu/main/docs/images/yajilin-desk-light.webp" alt="A 5×5 Yajilin board on a desk: arrows with counts in some cells, a Line and Shade choice above the grid, and the buttons Undo, Hint, Check and Restart under it" width="300">
 </picture>
 <br><em><strong>Yajilin.</strong> Arrow counts, black cells that never touch, and one loop through every other empty cell.</em>
-<br><em><strong>やじりん。</strong> 矢印の数に合わせ、隣り合わない黒マスと、残りの空きマスをすべて通る輪を作ります。</em>
+<br><em><strong>やじりん。</strong> 矢印の数に合わせて、黒マスが隣り合わないように塗り、残りの空きマスをすべて通る輪を作ります。</em>
 </td>
 </tr>
 <tr>
@@ -245,7 +245,7 @@ Each picture is the real puzzle, drawn and played by the package and taken from 
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kazu/main/docs/images/ripple-desk-light.webp" alt="A 9×9 Ripple Effect board on a desk: rooms outlined by heavy lines holding printed numbers, a row of number buttons 1 to 9 and the buttons Undo, Check, Hint, Restart and Just the board" width="300">
 </picture>
 <br><em><strong>Ripple Effect.</strong> Each room holds 1 to its size once, and equal numbers in a line are further apart than the number.</em>
-<br><em><strong>波及効果。</strong> 各部屋に1から部屋の広さまでを1回ずつ入れ、一直線上の同じ数字は、その数字より離します。</em>
+<br><em><strong>波及効果。</strong> 各部屋に1から部屋のマス数までの数字を1回ずつ入れます。同じ行や列の同じ数字は、間をその数字以上のマスだけ空けます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -263,7 +263,7 @@ Each picture is the real puzzle, drawn and played by the package and taken from 
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kazu/main/docs/images/regions-desk-light.webp" alt="A 6×6 Regions board on a desk: a grid with faint numbers 1 to 6 in some cells and a row of number buttons under it with the line Keep filling the empty cells" width="300">
 </picture>
 <br><em><strong>Regions.</strong> Each connected group of one number is exactly that many cells, and equal groups never touch.</em>
-<br><em><strong>フィロミノ。</strong> 同じ数字のひとつながりは、その数のマスになります。同じ大きさの領域は接しません。</em>
+<br><em><strong>フィロミノ。</strong> つながった同じ数字は、ちょうどその数だけのマスになります。同じ大きさの領域は接しません。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -393,7 +393,7 @@ Save this as a file and open it: a Killer Sudoku for touch, mouse and keyboard, 
 
 A kind, a size, a level and a seed make the same puzzle in every browser and every Node, for ever. The solver counts the answers, so a generated puzzle has exactly one, and `checkKazu` reads a finished grid in O(cells), with no search, and says the first thing wrong in words.
 
-種類、大きさ、難しさ、シードが同じなら、どこでもずっと同じ問題になります。ソルバーが解を数えるので、生成した問題の解は1つです。`checkKazu` は埋めた盤を探索なしで読み、最初の誤りを言葉で返します。
+種類、大きさ、難しさ、シードが同じなら、どのブラウザーや Node でもずっと同じ問題になります。ソルバーが解を数えるので、生成した問題の解は1つです。`checkKazu` は埋めた盤を探索なしで読み、最初の誤りを言葉で返します。
 
 ```ts
 import { checkKazu, countKazuSolutions, generateKazu } from "@johnmorrisdotca/kazu";
@@ -569,7 +569,7 @@ The rules are plain functions over strings with no DOM; the drawing is a separat
 
 *Kazu* (数) is Japanese for "number": [more about the name](docs/PROJECT.md#the-name--名前の由来).
 
-*Kazu*（数）は日本語の「かず」です。[名前の由来](docs/PROJECT.md#the-name--名前の由来)をご覧ください。
+*Kazu*（かず）は、日本語で「数」のことです。[名前の由来](docs/PROJECT.md#the-name--名前の由来)をご覧ください。
 
 ## Where it comes from, and where it is used / 由来と利用例
 
@@ -583,7 +583,7 @@ Kazu は [Itsutsu](https://itsutsu.com) のために作りました。ボード�
 ### Used by / 利用例
 
 - [Itsutsu](https://itsutsu.com), for its Numbers puzzles: Sudoku, Jigsaw Sudoku, Diagonal Sudoku, Killer Sudoku, Futoshiki and Skyscrapers.
-  [Itsutsu](https://itsutsu.com) の数字パズル（数独、変形ナンプレ、対角ナンプレ、サムナンプレ、不等式、摩天楼）で使っています。
+  [Itsutsu](https://itsutsu.com) の数字パズル（ナンプレ、変形ナンプレ、対角ナンプレ、サムナンプレ、不等式、摩天楼）で使っています。
 
 Using Kazu in something? Open an *Add my project* issue and we will add you.
 
@@ -683,4 +683,4 @@ See [CHANGELOG.md](./CHANGELOG.md). The latest release, 2.4.0, adds mechanic tag
 
 MIT, © John Morris. The puzzles are made in code and the drawing is SVG; there is no sound and no data file but the record of what the site made.
 
-ライセンスは MIT です。著作権は上の表記のとおりです。パズルはコードで作り、描画は SVG です。音はなく、データファイルはサイトが過去に作った問題の記録だけです。
+ライセンスは MIT です（© John Morris）。パズルはコードで作り、描画は SVG です。音はなく、データファイルはサイトが過去に作った問題の記録だけです。

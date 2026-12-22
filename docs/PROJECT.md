@@ -17,13 +17,13 @@ Back to the [README](../README.md).
 - **Pages that just want the grid**: it draws itself as SVG text, and plays itself in an element or one
   function call, with a number pad, pencil marks, Undo, Hint, Check and a clock, and its words in English,
   Japanese and French.
-  **盤だけがほしいページ**向けです。SVG の文字列として描け、要素か関数1回で遊べます。数字パッド、メモ、元に戻す、ヒント、確かめる、時計があり、文言は英語、日本語、フランス語に対応します。
+  **パズルの盤だけを置きたいページ**向けです。SVG の文字列として描け、要素か関数1回で遊べます。数字パッド、メモ、元に戻す、ヒント、確かめる、時計があり、文言は英語、日本語、フランス語に対応します。
 
 ## Roadmap / 今後の予定
 
 Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/kazu/issues):
 
-まだないものです。どれも [issue](https://github.com/johnmorrisdotca/kazu/issues) を歓迎します。
+次のものはまだありません。どれも [issue](https://github.com/johnmorrisdotca/kazu/issues) での提案を歓迎します。
 
 - A daily puzzle: a puzzle of the day for each kind and level, from the date, the way [Tane](https://github.com/johnmorrisdotca/tane) makes daily seeds.
   日替わりのパズル。[Tane](https://github.com/johnmorrisdotca/tane) の日ごとのシードのように、日付から種類と難しさごとに作ります。
@@ -32,7 +32,7 @@ Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/
 
 Left out on purpose: a puzzle with more than one answer, and any account, ranking or storage. A page keeps its own runs: `onChange` hands them over.
 
-解が複数ある問題と、アカウント、順位、保存の機能は、意図して入れていません。途中経過はページ側で保存します。`onChange` が渡します。
+解が複数ある問題と、アカウント、順位、保存の機能は、意図して入れていません。途中経過はページ側で保存します。`onChange` で受け取れます。
 
 ## The name / 名前の由来
 
@@ -42,13 +42,13 @@ Left out on purpose: a puzzle with more than one answer, and any account, rankin
 number is what you write in each cell. ([Wiktionary: 数](https://en.wiktionary.org/wiki/数), which gives かず as
 "number; amount" and かぞえる as "to count".)
 
-*Kazu*（数）は日本語で number を意味する「かず」です。「数を数える」のように使います。もう一つの読み「すう」は数学で使い、「数える」は対になる動詞です。*ka-zu* の2拍で発音します。このパッケージのパズルでは、各マスに書くのが数です。（[Wiktionary: 数](https://en.wiktionary.org/wiki/数) では、かずは "number; amount"、かぞえるは "to count" です。）
+*Kazu*（数）は「かず」と読み、数や量を表す日常の言葉です。「数を数える」のように使います。もう一つの読み「すう」は数学で使い、対になる動詞は「数える」です。*ka-zu* の2拍で発音します。このパッケージのパズルでは、各マスに書くのが数です。（[Wiktionary: 数](https://en.wiktionary.org/wiki/数) では、かずは "number; amount"、かぞえるは "to count" です。）
 
 ## Development / 開発
 
 Biome checks the code and Vitest runs the unit tests with a V8 coverage floor. Playwright exercises the demo in Chromium and WebKit, compares desktop screenshots and runs axe in both themes. Use an official Node 22 or 24 build to reproduce CI's gzip bundle measurements.
 
-Biome がコードを検査し、Vitest がV8 のカバレッジ下限を適用して単体テストを実行します。Playwright は Chromium と WebKit でデモを動かし、デスクトップのスクリーンショットを比べ、両方のテーマで axe を実行します。CI の gzip の測定を再現するには、公式の Node 22 か 24 を使ってください。
+Biome がコードを検査し、Vitest が V8 のカバレッジ下限を適用して単体テストを実行します。Playwright は Chromium と WebKit でデモを動かし、デスクトップのスクリーンショットを比べ、両方のテーマで axe を実行します。CI の gzip の測定を再現するには、公式の Node 22 か 24 を使ってください。
 
 ```sh
 pnpm install

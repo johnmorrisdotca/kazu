@@ -21,12 +21,12 @@ The [API reference](https://johnmorrisdotca.github.io/kazu/api.html) lists every
 | `solveKazu`, `countKazuSolutions`, `kazuGuessDepth` | the one answer, how many answers (up to a limit and a budget; null when it cannot say), and how many guesses a person needs<br>解、解の数（上限と計算量の範囲内。分からないときは null）、人に必要な仮定の回数です |
 | `checkKazu(kind, size, givens, answer)`, `isKazuGivens` | whether a finished grid is right, in O(cells), and whether givens are a well-formed puzzle<br>埋めた盤が正しいかを O(cells) で調べ、問題の形式が正しいかも調べます |
 | `hintKazu(kind, size, givens, entries)` | the next cell a person could fill in, and why<br>次に埋められるマスと理由です |
-| `conflictsOf(givens, values)` | the cells that break a rule right now, from the rules alone<br>今ルールに反しているマスです |
+| `conflictsOf(givens, values)` | the cells that break a rule right now, from the rules alone<br>ルールだけをもとに、今ルールに反しているマスを調べます |
 | `readGivens(kind, size, code)` | what a puzzle was printed with: cells, regions, cages, marks or clues; null for a code that is not a puzzle<br>印刷されたマス、領域、囲み、記号、ヒントを読みます。問題でないコードは null です |
 | `encodeCells`, `decodeCells`, `symbolOf`, `valueOfSymbol`, `stepEntry`, `kazuHash` | a grid as a string, one character a cell<br>盤を1マス1文字の文字列にします |
 | `encodeJigsaw`, `encodeKiller`, `encodeMoreOrLess`, `encodeTowers` and their `decode…` | each kind's givens code<br>種類ごとの問題コードです |
 | `encodeRun`, `decodeRun`, `encodeNotes`, `decodeNotes`, `encodeSteps`, `decodeSteps` | a puzzle half done, its pencil marks and its steps<br>途中経過、メモ、手順です |
-| `newKazuGame`, `enterNumber`, `toggleNote`, `clearCell`, `undoKazu`, `restartKazu`, `isSolved`, `kazuProgress`, `answerOf`, `valuesOf`, `numberCounts`, `gameConflicts` | a game in play as pure functions; each returns a new game<br>対局中の状態を扱う純粋関数で、新しい状態を返します |
+| `newKazuGame`, `enterNumber`, `toggleNote`, `clearCell`, `undoKazu`, `restartKazu`, `isSolved`, `kazuProgress`, `answerOf`, `valuesOf`, `numberCounts`, `gameConflicts` | a game in play as pure functions; each returns a new game<br>プレイ中の状態を扱う純粋関数で、新しい状態を返します |
 | `boxedLayout`, `regionsAreSound`, `cageOutline`, `lineFrom`, `towersSeen`, `cluesOf` | the groups a puzzle is made of, a cage's outline, and what a clue sees<br>問題を構成するグループ、囲みの輪郭、ヒントから見えるものです |
 | `seededRandom(seed)`, `freshKazuSeed`, `isKazuSeed` | the mulberry32 stream every puzzle is made from, and seeds<br>すべての問題のもとになる mulberry32 の乱数列とシードです |
 | `KAZU_KINDS`, `KAZU_LEVELS`, `KAZU_SPECS`, `KAZU_KIND_OF_SITE_KIND` | the six keys, the three levels, what each offers, and the names itsutsu.com's code used<br>6つのキー、3段階、それぞれの内容、itsutsu.com のコードで使っていた名前です |
@@ -40,7 +40,7 @@ Every function is pure: it returns new values and never changes what it was give
 
 | Import / インポート | What it holds / 内容 |
 | --- | --- |
-| `@johnmorrisdotca/kazu` | The generator, the solver, the check, the hint, the codes, and the game in play as pure functions, for the six number puzzles<br>6種類の数字パズルの生成器、ソルバー、確認、ヒント、コード、対局の純粋関数です |
+| `@johnmorrisdotca/kazu` | The generator, the solver, the check, the hint, the codes, and the game in play as pure functions, for the six number puzzles<br>6種類の数字パズルの生成器、ソルバー、確認、ヒント、コード、プレイを進める純粋関数です |
 | `@johnmorrisdotca/kazu/draw` | `drawKazu` and the rest of the drawing as SVG text, the words and the names<br>`drawKazu` などの SVG 描画、文言、名前です |
 | `@johnmorrisdotca/kazu/play` | `mountKazu`: a puzzle played in any element<br>任意の要素でパズルを遊ぶ `mountKazu` です |
 | `@johnmorrisdotca/kazu/element` | The `KazuBoard` class behind `<kazu-board>`<br>`<kazu-board>` の `KazuBoard` クラスです |
@@ -52,11 +52,11 @@ Every function is pure: it returns new values and never changes what it was give
 | Call / 呼び出し | What it does / できること |
 | --- | --- |
 | `generateKazu(kind, size, level, seed)` | A puzzle with exactly one answer, the same everywhere<br>解が1つの問題を作ります。どこでも同じ結果です |
-| `checkKazu(kind, size, givens, answer)` | `{ ok: true }` or `{ ok: false, reason, code, values }`, in O(cells)<br>O(cells) で結果を返します |
+| `checkKazu(kind, size, givens, answer)` | `{ ok: true }` or `{ ok: false, reason, code, values }`, in O(cells)<br>O(cells) で `{ ok: true }` か `{ ok: false, reason, code, values }` を返します |
 | `hintKazu(kind, size, givens, entries)` | The next cell, its value and the rule that says so<br>次のマス、値、根拠のルールです |
 | `drawKazu(kind, size, givens, options)` | The puzzle as SVG text<br>問題を SVG の文字列にします |
 | `mountKazu(element, options)` | The puzzle, played<br>問題を遊べるようにします |
-| `generate<Puzzle>`, `check<Puzzle>`, `solve<Puzzle>` | The same three for each of the other puzzles<br>ほかのパズルの同じ3つの関数です |
+| `generate<Puzzle>`, `check<Puzzle>`, `solve<Puzzle>` | The same three for each of the other puzzles<br>ほかのパズルそれぞれの、同じ3種類の関数です |
 
 [Find puzzles by mechanic](PUZZLES.md#find-puzzles-by-mechanic) with `findKazuPuzzles` and `TAGS`.
 
@@ -93,7 +93,7 @@ Nothing here is branded. The drawing and the playable board are coloured by cust
 | `--kz-wrong` | a cell Check flagged<br>確認で印が付いたマス | `#f4b8ad` | `#6e2f26` |
 | `--kz-bad` | the number in a cell that breaks a rule<br>ルールに反するマスの数字 | `#b5452c` | `#ff8a6b` |
 | `--kz-good` | a solved puzzle's wash<br>解けた盤の色 | `#2f7a4f` | `#6fcf97` |
-| `--kz-font` | the numbers' type<br>数字の書体 | the system's own | the same |
+| `--kz-font` | the numbers' type<br>数字の書体 | the system's own<br>システムの書体 | the same<br>同じ |
 
 **The playable board** (`mountKazu` and `<kazu-board>`) wears the drawing's properties, and six of its own on `.kazu-play`:
 
@@ -124,14 +124,14 @@ All of these are held by tests, and the ones with a name are exported.
 
 | Limit / 項目 | Value / 値 | Where / 場所 |
 | --- | --- | --- |
-| Puzzles<br>パズル | the six keys of `KAZU_KINDS`<br>`KAZU_KINDS` の6つのキー | the table under [The puzzles](MAKING.md#the-puzzles--パズルの種類) |
+| Puzzles<br>パズル | the six keys of `KAZU_KINDS`<br>`KAZU_KINDS` の6つのキー | the table under [The puzzles](MAKING.md#the-puzzles--パズルの種類)<br>[パズルの種類](MAKING.md#the-puzzles--パズルの種類)の表 |
 | Levels<br>難しさ | `easy`, `medium`, `hard` | `KAZU_LEVELS` |
 | Sizes<br>大きさ | each puzzle's own, 4×4 to 25×25<br>パズルごとに 4×4 から 25×25 | `KAZU_SPECS[kind].sizes` |
 | A seed<br>シード | a whole number from 1 to 2,147,483,647<br>1から2,147,483,647の整数 | `KAZU_SEED_MOST`, `isKazuSeed` |
 | Symbols in a grid<br>盤の記号 | `1` to `9`, then `A` to `G` for the 16×16 and on to `P` for the 25×25<br>`1` から `9`、16×16 は `G` まで、25×25 は `P` まで | `symbolOf`, `valueOfSymbol` |
-| The longest givens code<br>最長の問題コード | Sudoku 625 characters, Jigsaw 162, Diagonal 81, Killer Sudoku 286, Futoshiki 133, Skyscrapers 77<br>上の文字数を超える入力は拒否できます | `KAZU_SPECS[kind].mostCells`, for a route that must refuse anything larger |
-| Answers counted<br>数える解の数 | two, so that "many" costs no more than "two"<br>2つまでなので、「多数」でも「2つ」と同じ手間です | the `limit` argument of `countKazuSolutions` |
-| The solver's work<br>ソルバーの計算量 | 2,000,000 steps, then it says it cannot say (`null`)<br>200万ステップで打ち切り、分からない（`null`）とします | the `budget` argument of `solveKazu` |
+| The longest givens code<br>最長の問題コード | Sudoku 625 characters, Jigsaw 162, Diagonal 81, Killer Sudoku 286, Futoshiki 133, Skyscrapers 77<br>ナンプレ625、変形ナンプレ162、対角ナンプレ81、サムナンプレ286、不等式133、摩天楼77文字です。これより長い入力は拒否できます | `KAZU_SPECS[kind].mostCells`, for a route that must refuse anything larger |
+| Answers counted<br>数える解の数 | two, so that "many" costs no more than "two"<br>2つまでなので、「多数」でも「2つ」と同じ手間です | the `limit` argument of `countKazuSolutions`<br>`countKazuSolutions` の引数 `limit` |
+| The solver's work<br>ソルバーの計算量 | 2,000,000 steps, then it says it cannot say (`null`)<br>200万ステップで打ち切り、分からない（`null`）とします | the `budget` argument of `solveKazu`<br>`solveKazu` の引数 `budget` |
 | A step log<br>手順の記録 | the newest 400 steps<br>新しい400手まで | `KAZU_STEPS_KEPT` |
 
 A generator never runs on a server unless you ask it to. The check never searches: it is linear in the size of the grid.

@@ -53,12 +53,12 @@ Next.js などのサーバーで描画するフレームワークでは、クラ
 
 These recipes are written to the tag's documented attributes and events; they are not built from the packed tarball by this repository's tests, which play the tag in a bare page in Chromium and WebKit.
 
-これらの例は、説明されているタグの属性とイベントに沿って書いたものです。このリポジトリーのテストは、配布パッケージからこれらを組み立ててはいません。テストでは Chromium と WebKit の素のページでタグを動かします。
+これらの例は、ドキュメントに書かれたタグの属性とイベントに沿って書いたものです。このリポジトリーには、配布パッケージを使ってこれらの例をビルドするテストはありません。テストでは Chromium と WebKit の素のページでタグを動かします。
 
 ### What a developer gets / 開発者向けの特長
 
 - **Typed results**, with a doc comment on every export. Every function is pure and returns new values.
-  すべてのエクスポートに説明コメントがある**型付きの結果**です。どの関数も純粋で、新しい値を返します。
+  **結果には型があります。** すべてのエクスポートに説明コメントがあります。どの関数も純粋で、新しい値を返します。
 - **No dependencies.** ES modules, an entry per concern, and `sideEffects` set so that only the define entry has an effect.
   **依存関係はありません。** ES モジュールで、用途ごとのエントリーがあり、`sideEffects` により副作用があるのは define エントリーだけです。
 - **Where it runs.** See [Browser support](ACCESS.md#browser-support--対応ブラウザー).
@@ -70,7 +70,7 @@ These recipes are written to the tag's documented attributes and events; they ar
 
 A level is what the solver needed, not how many numbers are printed. Easy yields to singles alone, medium needs one guess, hard whatever it takes, and `kazuGuessDepth` says how many.
 
-難しさは、印刷された数字の数ではなく、ソルバーに何が必要だったかで決まります。やさしい問題は1つに決まるマスを追うだけで解け、ふつうは仮定が1回必要で、難しい問題はそれ以上です。回数は `kazuGuessDepth` で分かります。
+難しさは、印刷された数字の数ではなく、ソルバーに何が必要だったかで決まります。やさしい問題は1つに決まるマスを追うだけで解け、ふつうは仮定が1回必要で、難しい問題は必要なだけ何回でも仮定します。回数は `kazuGuessDepth` で分かります。
 
 ```ts
 import { generateKazu, kazuGuessDepth } from "@johnmorrisdotca/kazu";
@@ -139,7 +139,7 @@ Akari: 35 squares lit by 12 bulbs
 
 `mountKazu` plays a puzzle in any element. Callbacks hand the run, the pencil marks and the clock to a page that keeps a game half done, and the answer to one that checks it.
 
-`mountKazu` は任意の要素でパズルを動かします。コールバックで、途中のページには進み具合、メモ、時計を、確認するページには答えを渡します。
+`mountKazu` は任意の要素でパズルを動かします。コールバックを使うと、途中経過を保存するページには進み具合、メモ、経過時間を、答えを確かめるページには解答を渡せます。
 
 ```ts no-run
 import { generateKazu } from "@johnmorrisdotca/kazu";
