@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-23
+
+### Fixed
+
+- Buttons, tabs and other controls are no longer selected as text when they are pressed or dragged.
+
 ## [2.4.0] - 2026-12-22
 
 - Browse all 18 puzzle kinds by mechanic in English, Japanese and French with `findKazuPuzzles`, `TAGS` and `kazuPuzzleFacets`, or use **Find puzzles** in the demo.
