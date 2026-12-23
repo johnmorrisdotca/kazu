@@ -20,4 +20,5 @@ export const REGIONS_PLAY_STYLE = `
 .regions-controls button,.regions-controls select{font:inherit;min-height:2.75rem;padding:.45rem .8rem;border:1px solid var(--kz-grid,#cfc6b2);border-radius:.55rem;background:var(--kz-paper,#fbf8f1);color:inherit}
 .regions-number-label{display:flex;align-items:center;gap:.45rem}
 @media(max-width:700px){.regions-controls{gap:.35rem}.regions-controls button{flex:1 1 28%}}
+:where(.regions-play) :where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 `;

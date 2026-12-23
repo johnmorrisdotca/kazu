@@ -15,4 +15,5 @@ export const NURIKABE_PLAY_STYLE = `
 .kn-cell:focus-visible{outline:3px solid var(--accent,#b5452c);outline-offset:-4px}
 .kn-tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .kn-tools button{font:inherit;border:1px solid var(--ks-rule,#ddd6c6);border-radius:999px;min-height:44px;padding:0 14px;background:var(--ks-surface,#fbf8f1);color:inherit;cursor:pointer}
-.kn-tools button:disabled{opacity:.45}.kn-status{min-height:1.5em}.kn-help{font-size:14px;opacity:.8}`;
+.kn-tools button:disabled{opacity:.45}.kn-status{min-height:1.5em}.kn-help{font-size:14px;opacity:.8}
+:where(.kn-root) :where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}`;

@@ -18,4 +18,5 @@ export const YAJILIN_PLAY_STYLE = `
 .kazu-yajilin button { font:inherit; padding:.45rem .8rem; }
 .kazu-yajilin .ky-status { min-height:1.5em; text-align:center; }
 .kazu-yajilin .ky-modes [aria-pressed="true"] { outline:2px solid var(--kz-frame,#a98954); }
+:where(.kazu-yajilin) :where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 `;
