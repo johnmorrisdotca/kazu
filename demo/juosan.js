@@ -81,6 +81,12 @@ function play(puzzle, progress) {
   active = puzzle;
   handle?.destroy();
   handle = mountJuosan(get("board"), { board: puzzle, progress, ...appearance(), onChange: remember });
+  document.documentElement.dataset.chosen = JSON.stringify({
+    puzzle: "juosan",
+    grid: `${puzzle.width}x${puzzle.height}`,
+    level: "easy",
+    seed: Number(get("seed").value),
+  });
   get("summary").textContent =
     `${puzzle.width} × ${puzzle.height} · ${puzzle.width * puzzle.height} ${words[language].summary}`;
   remember(handle.game());
@@ -117,7 +123,7 @@ const pageLanguage = familyLanguage({
   id: "kazu",
   words: {
     en: {
-      pitch: words.en.intro,
+      pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
       name: "Kazu 数 · Juosan",
       nameLink: "About the name",
       pageBack: words.en.back,
@@ -125,7 +131,7 @@ const pageLanguage = familyLanguage({
       foot: words.en.foot,
     },
     ja: {
-      pitch: words.ja.intro,
+      pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
       name: "Kazu 数 · じゅうさん",
       nameLink: "名前について",
       pageBack: words.ja.back,

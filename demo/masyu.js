@@ -45,7 +45,7 @@ const pageLanguage = familyLanguage({
   id: "kazu",
   words: {
     en: {
-      pitch: words.en.pitch,
+      pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
       name: "Kazu (数) is Japanese for number. Masyu is a loop puzzle.",
       nameLink: "About the name",
       pageBack: words.en.pageBack,
@@ -53,7 +53,7 @@ const pageLanguage = familyLanguage({
       foot: words.en.foot,
     },
     ja: {
-      pitch: words.ja.pitch,
+      pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
       name: "Kazu（数）は数字のこと。ましゅは輪のパズルです。",
       nameLink: "名前について",
       pageBack: words.ja.pageBack,
@@ -93,6 +93,7 @@ function start(reset = true) {
       ...appearance(),
       onChange: (game) => localStorage.setItem(key, JSON.stringify({ seed, progress: encodeMasyu(game) })),
     });
+    document.documentElement.dataset.chosen = JSON.stringify({ puzzle: "masyu", grid: 5, seed });
     get("notice").textContent = "";
     get("seed-note").textContent = `${words[language].seed} ${seed}`;
   } catch (error) {

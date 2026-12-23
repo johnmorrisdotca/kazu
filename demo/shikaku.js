@@ -178,6 +178,12 @@ function play(board, progress) {
       remember(game);
     },
   });
+  document.documentElement.dataset.chosen = JSON.stringify({
+    puzzle: "shikaku",
+    grid: board.width,
+    level: get("level").value,
+    seed: Number(get("seed").value),
+  });
   if (shikakuFinished(handle.game())) stopped = started;
   get("summary").textContent = `${board.width} × ${board.height} · ${board.clues.filter(Boolean).length}`;
   remember(handle.game());
@@ -266,8 +272,7 @@ const pageLanguage = familyLanguage({
   id: "kazu",
   words: {
     en: {
-      pitch:
-        "Shikaku: divide the grid into rectangles, each holding one number equal to its area. Every generated puzzle has one proved answer.",
+      pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
       name: "Kazu (数) is Japanese for “number”. Shikaku is its rectangle puzzle.",
       nameLink: "About the name",
       pageBack: "Number puzzles",
@@ -276,7 +281,7 @@ const pageLanguage = familyLanguage({
       foot: "Shikaku, a number puzzle played with rectangles.",
     },
     ja: {
-      pitch: "四角に切れ。盤を長方形に分け、各長方形に、その面積と同じ数字を一つ入れます。作った問題の答えは一つだけ。",
+      pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
       name: "Kazu（数）は数字のこと。四角に切れは長方形を作るパズルです。",
       nameLink: "名前について",
       pageBack: "数字のパズル",

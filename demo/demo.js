@@ -21,8 +21,7 @@ const WORDS = {
   en: {
     pageDocs: "Docs",
     pageApi: "API",
-    pitch:
-      "Six number puzzles on one square grid: Sudoku, Jigsaw, Diagonal and Killer Sudoku, Futoshiki and Skyscrapers. Every puzzle has exactly one answer. Tap a cell, then a number; turn Pencil on to make notes; ask for a Hint to be told which cell to fill next, and why.",
+    pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
     name: "Kazu (数) is Japanese for “number”, the everyday word, as in 数を数える, to count numbers.",
     nameLink: "About the name",
     puzzle: "Puzzle",
@@ -58,8 +57,7 @@ const WORDS = {
   ja: {
     pageDocs: "ドキュメント",
     pageApi: "API（英語）",
-    pitch:
-      "一つの正方形の盤で遊ぶ、六つの数字パズルです：ナンプレ、変形ナンプレ、対角ナンプレ、サムナンプレ、不等式、摩天楼。どの問題も、答えはちょうど一つです。マスをタップして数字を選びます。メモをオンにすると下書きができ、ヒントでは次に入れるマスと、その理由がわかります。",
+    pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
     name: "「数」（かず）は、数字やかずを表す、ふだんのことばです。「数を数える」のように使います。",
     nameLink: "名前について（英語）",
     puzzle: "パズル",
@@ -281,6 +279,7 @@ function remember() {
   const query = new URLSearchParams(location.search);
   for (const [name, value] of Object.entries({ kind, size, level, seed })) query.set(name, String(value));
   history.replaceState(history.state, "", `${location.pathname}?${query.toString()}${location.hash}`);
+  document.documentElement.dataset.chosen = JSON.stringify({ puzzle: kind, grid: size, level, seed });
   keep();
 }
 

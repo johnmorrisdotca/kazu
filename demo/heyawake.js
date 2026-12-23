@@ -107,6 +107,12 @@ function play(board, progress) {
       remember(game);
     },
   });
+  document.documentElement.dataset.chosen = JSON.stringify({
+    puzzle: "heyawake",
+    grid: board.width,
+    level: get("level").value,
+    seed: Number(get("seed").value),
+  });
   get("summary").textContent = `${board.width} × ${board.height} · ${board.rooms.length}`;
   remember(handle.game());
 }
@@ -165,8 +171,7 @@ const pageLanguage = familyLanguage({
   id: "kazu",
   words: {
     en: {
-      pitch:
-        "Heyawake: mark black cells in numbered rooms. Blacks cannot touch; whites stay connected and straight white runs span at most two rooms.",
+      pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
       name: "Kazu (数) is Japanese for number. Heyawake is a room-and-cell logic puzzle.",
       nameLink: "About the name",
       pageBack: "Number puzzles",
@@ -175,8 +180,7 @@ const pageLanguage = familyLanguage({
       foot: "Heyawake, a puzzle of rooms and connected white cells.",
     },
     ja: {
-      pitch:
-        "へやわけ。部屋の黒マス数を手がかりに、黒マスを塗ります。黒マスは辺でつながらず、白マスは一続きで、白い直線は二部屋までです。",
+      pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
       name: "Kazu（数）は数字のこと。へやわけは部屋とマスを使う推理パズルです。",
       nameLink: "名前について",
       pageBack: "数字のパズル",

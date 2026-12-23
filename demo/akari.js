@@ -145,6 +145,12 @@ function play(board, progress) {
       remember(game);
     },
   });
+  document.documentElement.dataset.chosen = JSON.stringify({
+    puzzle: "akari",
+    grid: board.width,
+    level: get("level").value,
+    seed: Number(get("seed").value),
+  });
   get("summary").textContent =
     `${board.width} × ${board.height} · ${board.cells.filter((cell) => cell === null).length}`;
   remember(handle.game());
@@ -212,7 +218,7 @@ const pageLanguage = familyLanguage({
   id: "kazu",
   words: {
     en: {
-      pitch: "Akari: light every white square without letting bulbs see one another.",
+      pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
       name: "Kazu (数) is Japanese for ‘number’. Akari is a light-placement puzzle.",
       nameLink: "About the name",
       pageBack: "Number puzzles",
@@ -221,7 +227,7 @@ const pageLanguage = familyLanguage({
       foot: "Akari, a puzzle about placing lights.",
     },
     ja: {
-      pitch: "美術館。電球同士が見えないように、白マスすべてを照らします。",
+      pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
       name: "Kazu（数）は数字のこと。美術館は電球を置くパズルです。",
       nameLink: "名前について",
       pageBack: "数字のパズル",

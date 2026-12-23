@@ -8,6 +8,7 @@ let handle;
 const strings = {
   en: {
     title: "Cross Sums",
+    rules: "Fill each run with distinct digits that add to its clue.",
     seed: "Seed",
     material: "Board material",
     pieces: "Digits",
@@ -23,8 +24,7 @@ const strings = {
     slate: "Slate",
     ink: "Ink",
     tiles: "Tiles",
-    pitch:
-      "Cross Sums: fill each run with distinct digits that add to its clue. Every generated puzzle has one proved answer.",
+    pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
     name: "Kazu (数) is Japanese for number. Cross Sums is a crossword of sums.",
     nameLink: "About the name",
     pageBack: "Number puzzles",
@@ -34,6 +34,7 @@ const strings = {
   },
   ja: {
     title: "カックロ",
+    rules: "各列の数字を重複させず、ヒントの合計に合わせます。",
     seed: "シード",
     material: "盤の素材",
     pieces: "数字",
@@ -49,7 +50,7 @@ const strings = {
     slate: "石板",
     ink: "インク",
     tiles: "タイル",
-    pitch: "カックロ。各列の数字を重複させず、ヒントの合計に合わせます。作った問題の答えは一つだけ。",
+    pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
     name: "Kazu（数）は数字のこと。カックロは数字のクロスワードです。",
     nameLink: "名前について",
     pageBack: "数字のパズル",
@@ -70,6 +71,7 @@ function translate() {
     ["new", "new"],
     ["share", "share"],
     ["unique", "unique"],
+    ["rules", "rules"],
   ])
     get(id).textContent = strings[language][key];
   ["material", "pieces"].forEach((id) => {
@@ -96,6 +98,12 @@ function save(game) {
 function play(puzzle, progress) {
   handle?.destroy();
   handle = mountCrossSums(get("board"), { board: puzzle, progress, ...appearance(), onChange: save, onFinish: save });
+  document.documentElement.dataset.chosen = JSON.stringify({
+    puzzle: "cross-sums",
+    grid: puzzle.width,
+    level: get("level").value,
+    seed: Number(get("seed").value),
+  });
   get("summary").textContent = `${puzzle.width} × ${puzzle.height} · ${strings[language].summary}`;
   save(handle.game());
 }

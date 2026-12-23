@@ -53,6 +53,7 @@ const mount = () => {
       onChange: (game) =>
         localStorage.setItem(key, JSON.stringify({ seed, size, level, progress: encodeHitori(game) })),
     });
+    document.documentElement.dataset.chosen = JSON.stringify({ puzzle: "hitori", grid: size, level, seed });
     get("notice").textContent = `${language === "ja" ? "シード" : "Seed"} ${seed}`;
   } catch (error) {
     get("notice").textContent = error.message;
@@ -63,7 +64,7 @@ const pageLanguage = familyLanguage({
   id: "kazu",
   words: {
     en: {
-      pitch: "Hitori: shade the duplicates and keep the remaining numbers connected.",
+      pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
       name: "Kazu (数) is Japanese for number. Hitori is a number logic puzzle.",
       nameLink: "About the name",
       pageBack: "Number puzzles",
@@ -72,7 +73,7 @@ const pageLanguage = familyLanguage({
       foot: "Hitori, a number puzzle of black and white cells.",
     },
     ja: {
-      pitch: "ひとりにしてくれ。重複する数字を黒くし、白マスをつなげます。",
+      pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
       name: "Kazu（数）は数字のこと。ひとりにしてくれは数字のパズルです。",
       nameLink: "名前について",
       pageBack: "数字のパズル",
