@@ -17,4 +17,5 @@ export const MASYU_PLAY_STYLE = `
 .kazu-masyu .km-tools { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin:.8rem 0; }
 .kazu-masyu button { font:inherit; padding:.45rem .8rem; }
 .kazu-masyu .km-status { min-height:1.5em; text-align:center; }
+:where(.kazu-masyu) :where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 `;
