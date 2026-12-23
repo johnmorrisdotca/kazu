@@ -101,6 +101,31 @@ const family = familyLanguage({
 });
 language = family.lang;
 
+const RULES = {
+  en: {
+    title: "Rules",
+    items: [
+      "Fill every cell with a number.",
+      "Each orthogonally connected region of one number has exactly that many cells.",
+      "Regions with the same area cannot touch along an edge.",
+    ],
+    before: "Also known as Fillomino: ",
+    link: "Nikoli's rules",
+    after: ". These puzzles are generated here; no published puzzle grids are used.",
+  },
+  ja: {
+    title: "ルール",
+    items: [
+      "すべてのマスに数字を入れます。",
+      "同じ数字がたてやよこにつながった部分は、マスの数がその数字と同じになります。",
+      "同じ大きさの部分どうしは、辺で隣り合ってはいけません。",
+    ],
+    before: "「フィロミノ」とも呼ばれます。",
+    link: "ニコリのルール（英語）",
+    after: "。問題はこのページで作っています。市販の問題は使っていません。",
+  },
+};
+
 function translate() {
   document.documentElement.lang = language;
   const words = language === "ja" ? japanese : names;
@@ -115,6 +140,15 @@ function translate() {
     });
   });
   byId("title").textContent = language === "ja" ? "フィロミノ" : "Regions";
+  const rules = RULES[language === "ja" ? "ja" : "en"];
+  byId("rules-title").textContent = rules.title;
+  [...byId("rules-list").children].forEach((item, index) => {
+    item.textContent = rules.items[index];
+  });
+  const origin = byId("rules-origin");
+  origin.firstChild.textContent = rules.before;
+  origin.firstElementChild.textContent = rules.link;
+  origin.lastChild.textContent = rules.after;
   player?.set({ language });
 }
 

@@ -27,6 +27,15 @@ const words = {
     levels: ["More clues", "Mixed", "Fewer clues"],
     materials: ["Ivory", "Wood", "Slate"],
     piecesList: ["Ink", "Tiles"],
+    rulesTitle: "Rules",
+    rules: [
+      "Numbered rooms contain that many black cells; unnumbered rooms have no count.",
+      "Black cells do not touch horizontally or vertically.",
+      "All white cells form one orthogonally connected group.",
+      "A straight uninterrupted white run may span at most two rooms.",
+    ],
+    rulesLink: "Nikoli's Heyawake rules",
+    generated: ". These puzzles are generated here; no published puzzle grids are used.",
   },
   ja: {
     title: "へやわけ",
@@ -46,6 +55,15 @@ const words = {
     levels: ["多め", "混合", "少なめ"],
     materials: ["象牙色", "木", "石板"],
     piecesList: ["インク", "タイル"],
+    rulesTitle: "ルール",
+    rules: [
+      "数字のある部屋では、その数だけ黒マスを塗ります。数字のない部屋は、いくつでもかまいません。",
+      "黒マスは、たてやよこに隣り合ってはいけません。",
+      "白マスは、すべてひとつながりにします。",
+      "一直線に続く白マスは、3つ以上の部屋にまたがってはいけません。",
+    ],
+    rulesLink: "ニコリの「へやわけ」のルール（英語）",
+    generated: "。問題はこのページで作っています。市販の問題は使っていません。",
   },
 };
 
@@ -64,8 +82,14 @@ function translate() {
     new: w.newPuzzle,
     share: w.share,
     unique: w.unique,
+    "rules-title": w.rulesTitle,
   }))
     get(id).textContent = text;
+  [...get("rules-list").children].forEach((item, index) => {
+    item.textContent = w.rules[index];
+  });
+  get("rules-origin").firstElementChild.textContent = w.rulesLink;
+  get("rules-origin").lastChild.textContent = w.generated;
   ["level", "material", "pieces"].forEach((id, group) => {
     [...get(id).options].forEach((option, index) => {
       option.textContent = (group === 0 ? w.levels : group === 1 ? w.materials : w.piecesList)[index];

@@ -27,7 +27,7 @@ familyLanguage({
   onChange: (language) => {
     document.querySelector("#rules").textContent = {
       en: "Shade the sea around numbered islands. Each island has the numbered area; sea cells connect and never form a 2×2 square.",
-      ja: "数字の面積を持つ島の周りを海として塗ります。海はつながり、2×2の塗りつぶしを作りません。",
+      ja: "数字のマスがある島を残して、ほかのマスを海として塗ります。島のマス数は、その数字と同じです。海はひとつながりにし、2×2のかたまりは作れません。",
     }[language === "ja" ? "ja" : "en"];
     player?.set({ language });
   },

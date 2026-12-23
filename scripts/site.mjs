@@ -45,14 +45,18 @@ const headerOf = (what, whatJa) => ({
     what,
     description: `${what}: a number puzzle to play in your browser, with exactly one answer.`,
   },
-  ja: { name: "数 Kazu", what: whatJa, description: `${whatJa}を、ブラウザーで遊べます。答えは一つだけです。` },
+  ja: {
+    name: "数 Kazu",
+    what: whatJa,
+    description: `「${whatJa}」：ブラウザーで遊べる数字パズル。どの問題も答えは一つだけです。`,
+  },
 });
 const names = Object.fromEntries(findKazuPuzzles("").map((puzzle) => [puzzle.id, puzzle]));
 const credits = () =>
   pageCreditsHtml(
     {
       en: ["Every puzzle is made by the package itself (MIT); no published puzzle grids are used."],
-      ja: ["どの問題もこのパッケージ（MIT）が作ります。出版された問題は使っていません。"],
+      ja: ["どの問題もこのパッケージ（MIT）が作ります。市販の問題は使っていません。"],
     },
     { href: "https://github.com/johnmorrisdotca/kazu/blob/main/LICENSE" },
   );
