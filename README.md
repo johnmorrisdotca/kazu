@@ -502,7 +502,7 @@ Seeds, solving, checking, short strings and hints are in [Making, solving and ch
 | [Vite and webpack / Vite と webpack](docs/guides/bundlers.md) ([日本語](docs/guides/ja/bundlers.md)) | Install it and show a puzzle in a bundled project<br>インストールして、バンドラーを使うプロジェクトでパズルを表示します |
 | [Embed in an iframe / iframe で埋め込む](docs/guides/embed-in-an-iframe.md) ([日本語](docs/guides/ja/embed-in-an-iframe.md)) | A puzzle, with no code of your own<br>コードを書かずに、パズルを置きます |
 | [React, Vue, Svelte and Angular / React、Vue、Svelte、Angular](docs/guides/frameworks.md) ([日本語](docs/guides/ja/frameworks.md)) | The element in each framework<br>各フレームワークで要素を使います |
-| [TypeScript and Node / TypeScript と Node](docs/guides/typescript-and-node.md) ([日本語](docs/guides/ja/typescript-and-node.md)) | The types, and the rules on a server<br>型定義と、サーバーでのルールの使い方です |
+| [TypeScript and Node / TypeScript と Node](docs/guides/typescript-and-node.md) ([日本語](docs/guides/ja/typescript-and-node.md)) | The types, and the rules on a server<br>型定義と、サーバーでのルールの使い方 |
 | [The other puzzles](docs/PUZZLES.md) | Shikaku, Hitori, Loop and the rest<br>四角に切れ、ひとりにしてくれ、スリザーリンクなど |
 | [Playing](docs/PLAYING.md) · [Drawing](docs/DRAWING.md) · [Embedding](docs/embeds.md) | The player, the SVG and embeds<br>プレイヤー、SVG、埋め込み |
 | [Levels](docs/LEVELS.md) · [Architecture](docs/ARCHITECTURE.md) | Level tables and the source tree<br>難しさの表とソースの構成 |

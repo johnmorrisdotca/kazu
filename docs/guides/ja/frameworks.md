@@ -149,4 +149,4 @@ void bootstrapApplication(PuzzleComponent, { providers: [provideZonelessChangeDe
 
 ## Next.js, Nuxt, SvelteKit
 
-このパッケージは、ページがない場所で読み込んでも何も触らないので、これらのコンポーネントはサーバーでもレンダリングできます。Next.js の App Router では、コンポーネントのファイルの先頭に `"use client"` を書きます。
+このパッケージは、DOM のない環境で読み込んでも何も操作しないので、これらのコンポーネントはサーバーでもレンダリングできます。Next.js の App Router では、コンポーネントのファイルの先頭に `"use client"` を書きます。

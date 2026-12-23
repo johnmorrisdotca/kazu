@@ -30,7 +30,7 @@ npm install @johnmorrisdotca/kazu
 </html>
 ```
 
-スクリプトです。Vite は設定なしでこのエントリをビルドします。
+スクリプトです。Vite は設定なしでこのファイルをビルドします。
 
 ```ts no-check
 import "@johnmorrisdotca/kazu/element/define";
@@ -50,7 +50,7 @@ document.querySelector("#kazu")!.append(board);
 
 ## webpack
 
-エントリです。DOM で要素を作るので、HTML は要りません。
+エントリーファイルです。DOM で要素を作るので、HTML は要りません。
 
 ```js no-check
 import "@johnmorrisdotca/kazu/element/define";

@@ -8,7 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
-- The demo has a page header and credits, and a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe, for every one of the eighteen puzzles. The embed page draws the twelve puzzles with a player of their own as well as the number grids, and has a credit line. デモに、ページの説明とクレジット、「自分のページに入れる」パネルを加えました。パネルでは、18 種類すべてのパズルについて、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べます。埋め込みページは、数字の盤に加えて、専用の操作画面がある 12 種類のパズルも表示し、クレジットも載せます。
+- The demo has a page header and credits, and a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe, for every one of the eighteen puzzles. The embed page draws the twelve puzzles with a player of their own as well as the number grids, and has a credit line. デモに、ページの見出しとクレジット、「自分のページに入れる」パネルを加えました。パネルでは、18 種類すべてのパズルについて、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べます。埋め込みページは、数字の盤に加えて、専用の操作画面がある 12 種類のパズルも表示し、クレジットも載せます。
 - Guides for a plain page, bundlers, frameworks, an iframe and TypeScript, whose examples are built and run from the packed package. 通常のページ、バンドラー、フレームワーク、iframe、TypeScript のガイドを加えました。例は、npm で配るのと同じ形にまとめたパッケージを使って、ビルドして実行しています。
 
 ## [2.4.1] - 2026-12-23
