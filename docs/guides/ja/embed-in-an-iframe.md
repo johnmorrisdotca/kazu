@@ -33,7 +33,7 @@ description: 自分のスクリプトを動かせないページにも、埋め�
 | キー | 値 | 指定しない場合 |
 | --- | --- | --- |
 | `kind` | 数字の盤（`number-place`、`jigsaw`、`diagonal`、`sum-cages`、`more-or-less`、`towers`）か、ほかのパズル（`akari`、`cross-sums`、`heyawake`、`hitori`、`juosan`、`loop`、`masyu`、`nurikabe`、`regions`、`ripple`、`shikaku`、`yajilin`） | `number-place` |
-| `grid` | 1辺のマス数。じゅうさんは `3x2` か `2x3` | パズルごとの標準の大きさ |
+| `grid` | 1辺のマス数。縦横さんは `3x2` か `2x3` | パズルごとの標準の大きさ |
 | `level` | `easy`、`medium`、`hard`。一部のパズルは `extra-hard` も | `medium` |
 | `seed` | 1以上の整数 | 数字の盤は自動で選びます。ほかのパズルは `2026` |
 | `width` | ピクセル（200〜2000） | フレームの幅 |

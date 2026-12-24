@@ -7,11 +7,11 @@ Masyu, Yajilin, Shikaku, Juosan, Akari, Loop, Ripple Effect, Cross Sums, Regions
 - **[Masyu](#masyu--pearls-and-a-single-loop)** — Pearls on a grid and one closed loop through every one of them: a white pearl on a straight section, a black pearl at a turn.
   **ましゅ。** 盤の玉すべてを通る輪を1つ作ります。白玉は直線の途中、黒玉は曲がり角で通ります。
 - **[Yajilin](#yajilin--arrows-shaded-cells-and-a-loop)** — Arrow counts, black cells that never touch, and one loop through every other empty cell.
-  **やじりん。** 矢印の数に合わせて、黒マスが隣り合わないように塗り、残りの空きマスをすべて通る輪を作ります。
+  **ヤジリン。** 矢印の数に合わせて、黒マスが隣り合わないように塗り、残りの空きマスをすべて通る輪を作ります。
 - **[Shikaku](#shikaku--rectangles-in-kazu)** — Divide the board into rectangles; square, wide, tall and custom boards from 2 to 16 on a side, at four levels, with named packs of proved challenges.
   **四角に切れ。** 盤を長方形に分けます。正方形、横長、縦長、自由な大きさ（1辺2から16）を4段階で遊べ、証明済みの問題集もあります。
 - **[Juosan](#juosan--horizontal-and-vertical-marks)** — Each cell takes a horizontal or a vertical mark, and a territory clue is the difference between the two counts.
-  **じゅうさん。** 各マスに横線か縦線を引きます。領域の数字は2つの本数の差です。
+  **縦横さん。** 各マスに横線か縦線を引きます。領域の数字は2つの本数の差です。
 - **[Akari](#akari--light-the-grid)** — Place bulbs in white squares until every white square is lit, no two bulbs see each other, and every numbered black square touches that many.
   **美術館。** 電球どうしが照らし合わず、数字のある黒マスにはその数の電球が接するようにして、すべての白マスを照らします。
 - **[Loop](#loop)** — One closed loop along the edges of a grid of numbers, each number saying how many of its square's edges the loop uses: its own edge model, checker, solver and generator.
@@ -21,9 +21,9 @@ Masyu, Yajilin, Shikaku, Juosan, Akari, Loop, Ripple Effect, Cross Sums, Regions
 - **[Cross Sums](#cross-sums--crossword-sums-in-kazu)** — Digits 1 to 9 in white cells so that every across and down run adds to its clue without repeating a digit (Kakuro).
   **カックロ。** 白マスに1から9を入れ、縦と横の列が数字を重ねずにヒントの合計になるようにします。
 - **[Regions](#regions--connected-regions-with-exact-areas)** — Each cell holds a number; every connected group of one number must be exactly that many cells, and two groups of the same area never touch.
-  **フィロミノ。** つながった同じ数字はちょうどその数だけのマスになり、同じ大きさの領域は接しません。
+  **フィルオミノ。** つながった同じ数字はちょうどその数だけのマスになり、同じ大きさの領域は接しません。
 - **[Levels of the grid puzzles](#levels-of-the-grid-puzzles)** — Shikaku, Akari, Loop, Hitori, Regions and Cross Sums make boards at `easy`, `medium`, `hard` and `extra-hard`, each with exactly one answer.
-  **マス目のパズルの難しさ。** 四角に切れ、美術館、スリザーリンク、ひとりにしてくれ、フィロミノ、カックロは `easy`、`medium`、`hard`、`extra-hard` の問題を作り、解はどれも1つです。
+  **マス目のパズルの難しさ。** 四角に切れ、美術館、スリザーリンク、ひとりにしてくれ、フィルオミノ、カックロは `easy`、`medium`、`hard`、`extra-hard` の問題を作り、解はどれも1つです。
 - **[Heyawake](#heyawake--rooms-and-white-paths)** — Black cells that never touch in rooms with counts, white cells that stay connected, and no straight white run across more than two rooms.
   **へやわけ。** 数のある部屋で隣り合わない黒マスを置き、白マスはつなげ、白の直線は3部屋以上にまたがらないようにします。
 - **[Hitori](#hitori)** — Shade squares so that no number repeats in a row or column among the unshaded, shaded squares never touch, and the rest stays in one piece.

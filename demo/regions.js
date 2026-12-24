@@ -121,7 +121,7 @@ const RULES = {
       "同じ大きさの領域どうしは、辺で接してはいけません。",
     ],
     before: "",
-    link: "ニコリの「フィロミノ」のルール（英語）",
+    link: "ニコリの「フィルオミノ」のルール（英語）",
     after: "。問題はこのページで作っています。ほかで公開された問題は使っていません。",
   },
 };
@@ -139,7 +139,7 @@ function translate() {
       option.textContent = words[offset + index];
     });
   });
-  byId("title").textContent = language === "ja" ? "フィロミノ" : "Regions";
+  byId("title").textContent = language === "ja" ? "フィルオミノ" : "Regions";
   const rules = RULES[language === "ja" ? "ja" : "en"];
   byId("rules-title").textContent = rules.title;
   [...byId("rules-list").children].forEach((item, index) => {

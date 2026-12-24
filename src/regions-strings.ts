@@ -36,7 +36,7 @@ export const REGIONS_STRINGS = {
     restored: "Progress restored.",
   },
   ja: {
-    title: "フィロミノ",
+    title: "フィルオミノ",
     help: "すべてのマスに数字を入れます。同じ数字が上下左右につながった領域のマス数は、その数字と同じです。同じ大きさの領域は辺で接しません。矢印キーで移動し、数字を入力します。消去で入力を消します。",
     undo: "戻す",
     hint: "ヒント",

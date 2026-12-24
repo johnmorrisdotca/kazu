@@ -31,3 +31,14 @@ for (const game of GAMES)
     expect(lines.some((line) => JAPANESE.test(line))).toBe(true);
     expect(lines.filter((line) => /[A-Za-z]+(?:[ ,]+[A-Za-z]+){3}/.test(line) && !JAPANESE.test(line))).toEqual([]);
   });
+
+test("the front page names every grid puzzle in the reader's language", async ({ page }) => {
+  await serve(page);
+  const links = page.locator("#grid-puzzles a");
+  await page.goto("/?lang=ja");
+  await expect(links).toHaveCount(GAMES.length);
+  await expect(links.first()).toHaveText("四角に切れ");
+  for (const name of await links.allInnerTexts()) expect(name).toMatch(JAPANESE);
+  await page.goto("/?lang=en");
+  await expect(links.first()).toHaveText("Shikaku");
+});

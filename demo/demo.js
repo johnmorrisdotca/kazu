@@ -12,6 +12,7 @@ import {
   isKazuSeed,
   KAZU_KINDS,
   KAZU_LEVELS,
+  KAZU_PUZZLE_KINDS,
   KAZU_SPECS,
 } from "./dist/index.js";
 import { mountKazu } from "./dist/play-entry.js";
@@ -24,6 +25,7 @@ const WORDS = {
     pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
     name: "Kazu (数) is Japanese for “number”, the everyday word, as in 数を数える, to count numbers.",
     nameLink: "About the name",
+    gridPuzzles: "More grid puzzles",
     puzzle: "Puzzle",
     size: "Size",
     level: "Level",
@@ -59,7 +61,8 @@ const WORDS = {
     pageApi: "API（英語）",
     pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
     name: "「数」（かず）は、数字やかずを表す、ふだんのことばです。「数を数える」のように使います。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
+    gridPuzzles: "ほかのマス目のパズル",
     puzzle: "パズル",
     size: "大きさ",
     level: "むずかしさ",
@@ -260,9 +263,19 @@ function rules() {
     `${info.origin[lang]} ${say("alsoKnown", info.alsoKnownAs)}`.trim();
 }
 
+function renderGridPuzzles() {
+  const links = document.getElementById("grid-puzzles");
+  links.setAttribute("aria-label", say("gridPuzzles"));
+  for (const { id, ...puzzle } of KAZU_PUZZLE_KINDS) {
+    const link = links.querySelector(`a[href="${id}.html"]`);
+    if (link) link.textContent = puzzle[language.lang];
+  }
+}
+
 function render() {
   language.say();
   settings();
+  renderGridPuzzles();
   rules();
   renderPuzzleMatches();
 }

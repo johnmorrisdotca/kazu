@@ -14,7 +14,8 @@ All notable changes to this project are written here. The format follows
 ### Fixed
 
 - The demo's Akari page shows its rules again; the names of two board materials stood in their place. デモの「美術館」のページで、ルールが正しく表示されるようにしました。
-- The demo's Heyawake and Regions pages show their rules in Japanese too. デモの「へやわけ」と「フィロミノ」のページで、ルールを日本語でも表示するようにしました。
+- The demo's Heyawake and Regions pages show their rules in Japanese too. デモの「へやわけ」と「フィルオミノ」のページで、ルールを日本語でも表示するようにしました。
+- Three puzzles have the Japanese names their publisher uses: 縦横さん (Juosan), ヤジリン (Yajilin) and フィルオミノ (Regions). A search for the earlier spellings still finds Yajilin and Regions, and the demo's row of grid puzzles is in Japanese on the Japanese page. 三つのパズルの日本語名を、ニコリの表記「縦横さん」「ヤジリン」「フィルオミノ」に直しました。「やじりん」「フィロミノ」でも、これまでどおり検索できます。日本語のページでは、マス目のパズルへのリンクも日本語の名前で表示します。
 
 ## [2.4.1] - 2026-12-23
 
