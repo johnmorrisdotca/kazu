@@ -26,7 +26,7 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
     name: "「数」は英語のnumberに当たる日本語です。",
     nameLink: "名前について",

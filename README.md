@@ -688,8 +688,8 @@ Kazu は、同じサイトのために作られた 49 個のパッケージの�
 
 **Geography & data / 地理とデータ**
 
-- [Address Plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス), [demo](https://johnmorrisdotca.github.io/address-plus/): postal addresses of seven countries.
-  7か国の住所。
+- [Address Plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス), [demo](https://johnmorrisdotca.github.io/address-plus/): address parsing and formatting.
+  住所の解析と整形。
 - [Chizu](https://github.com/johnmorrisdotca/chizu) (地図), [demo](https://johnmorrisdotca.github.io/chizu/): maps of the world and its regions.
   世界と各地域の地図。
 - [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱), [demo](https://johnmorrisdotca.github.io/hako-devices/): computer, phone and console drawings.
@@ -765,9 +765,9 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the che
 
 ## Changes / 変更履歴
 
-See [CHANGELOG.md](./CHANGELOG.md). The latest release, 2.4.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged.
+See [CHANGELOG.md](./CHANGELOG.md).
 
-[CHANGELOG.md](./CHANGELOG.md) をご覧ください。最新の 2.4.1 では、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
 ## Licence / ライセンス
 

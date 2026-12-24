@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/kazu",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "description": "Kazu 数 — Sudoku and grid number puzzles: Sudoku and its variants, Futoshiki, Skyscrapers, Cross Sums, Loop, Nurikabe and more. Typed engines, checked seeded puzzles, SVG boards and bilingual players. Zero runtime dependencies.",
   "keywords": [
     "akari",
@@ -307,7 +307,7 @@
     "@angular/platform-browser": "^22.2.4",
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^1.14.3",
+    "@johnmorrisdotca/kazoku-ui": "^1.17.1",
     "@playwright/test": "^1.63.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@types/react": "^19.3.0",
