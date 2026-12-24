@@ -61,6 +61,18 @@ mkdirSync(installed, { recursive: true });
 execFileSync("tar", ["-xzf", tarball, "-C", installed, "--strip-components=1"]);
 cpSync(at("examples"), join(usage, "examples"), { recursive: true });
 const examples = (name) => join(usage, "examples", name);
+// Angular's decorators need this to be built, for the example and for the panel's code in its place.
+writeFileSync(
+  join(examples("angular"), "tsconfig.json"),
+  JSON.stringify({
+    compilerOptions: {
+      target: "ES2022",
+      module: "esnext",
+      experimentalDecorators: true,
+      useDefineForClassFields: false,
+    },
+  }),
+);
 
 // 2. A page that is a folder of built files, served to the browser without a port.
 const TYPES = {
@@ -91,6 +103,9 @@ const opened = async (run) => {
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   try {
     await run(page, errors);
+  } catch (error) {
+    // What the page said explains most failures to draw.
+    throw errors.length > 0 ? new Error(`${error.message}\n${errors.join("\n")}`) : error;
   } finally {
     await context.close();
   }
@@ -172,7 +187,7 @@ await step("typescript", async () => {
 
 await step("cdn-jsdelivr", () =>
   opened(async (page) => {
-    await cdn(page, "https://cdn.jsdelivr.net", "/npm/@johnmorrisdotca/kazu@1/");
+    await cdn(page, "https://cdn.jsdelivr.net", "/npm/@johnmorrisdotca/kazu@2/");
     await showPage(page, "cdn-jsdelivr.html");
     await seesBoard(page);
   }),
@@ -180,7 +195,7 @@ await step("cdn-jsdelivr", () =>
 
 await step("cdn-unpkg", () =>
   opened(async (page) => {
-    await cdn(page, "https://unpkg.com", "/@johnmorrisdotca/kazu@1/");
+    await cdn(page, "https://unpkg.com", "/@johnmorrisdotca/kazu@2/");
     await showPage(page, "cdn-unpkg.html");
     await seesBoard(page);
   }),
@@ -284,17 +299,6 @@ await step("webpack", async () => {
 await step("angular", async () => {
   const dir = examples("angular");
   const out = join(usage, "out", "angular");
-  writeFileSync(
-    join(dir, "tsconfig.json"),
-    JSON.stringify({
-      compilerOptions: {
-        target: "ES2022",
-        module: "esnext",
-        experimentalDecorators: true,
-        useDefineForClassFields: false,
-      },
-    }),
-  );
   await esbuild({
     entryPoints: [join(dir, "main.ts")],
     outdir: out,
