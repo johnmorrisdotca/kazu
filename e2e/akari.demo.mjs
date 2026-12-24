@@ -32,3 +32,14 @@ test("Akari bulbs, undo, hints, language, materials and restore", async ({ page 
   ).not.toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+for (const [lang, title, words] of [
+  ["en", "Rules", "Place bulbs in white squares."],
+  ["ja", "ルール", "白マスに電球を置きます。"],
+])
+  test(`the page shows its rules (${lang})`, async ({ page }) => {
+    await serve(page);
+    await page.goto(`/akari.html?lang=${lang}`);
+    await expect(page.locator("#rules-title")).toHaveText(title);
+    await expect(page.locator("#rules")).toContainText(words);
+  });

@@ -73,8 +73,6 @@ function translate() {
     "share",
     "unique",
     "origin",
-    "rules-title",
-    "rules",
   ];
   ids.forEach((id, index) => {
     const element = get(id);
@@ -85,6 +83,8 @@ function translate() {
       option.textContent = words[language][12 + group * 3 + index];
     });
   });
+  get("rules-title").textContent = words[language][19];
+  get("rules").textContent = words[language][20];
   get("title").textContent = language === "ja" ? "美術館 · Akari" : "Akari · 美術館";
   get("level-label").textContent = get("level-label").dataset[language];
   for (const option of get("level").options) option.textContent = option.dataset[language];

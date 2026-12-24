@@ -13,6 +13,7 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
+- The demo's Akari page shows its rules again; the names of two board materials stood in their place. デモの「美術館」のページで、ルールが正しく表示されるようにしました。
 - The demo's Heyawake and Regions pages show their rules in Japanese too. デモの「へやわけ」と「フィロミノ」のページで、ルールを日本語でも表示するようにしました。
 
 ## [2.4.1] - 2026-12-23
