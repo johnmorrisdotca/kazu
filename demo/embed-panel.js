@@ -26,7 +26,7 @@ const WORDS = {
     level: "むずかしさ",
     seed: "シード",
     levels: { easy: "やさしい", medium: "ふつう", hard: "むずかしい", "extra-hard": "とてもむずかしい" },
-    oneLevel: "1段階のみ",
+    oneLevel: "1つだけ",
     boards: "数字の盤",
     players: "ほかのパズル",
     credit: "Kazu は MIT ライセンスのオープンソースです。",

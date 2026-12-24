@@ -8,7 +8,7 @@ let handle;
 const strings = {
   en: {
     title: "Cross Sums",
-    rules: "Fill each run with distinct digits that add to its clue.",
+    rules: "Fill each run with distinct digits from 1 to 9 that add to its clue.",
     seed: "Seed",
     material: "Board material",
     pieces: "Digits",
@@ -34,7 +34,8 @@ const strings = {
   },
   ja: {
     title: "カックロ",
-    rules: "たてとよこに並ぶ白マスに、合計がヒントの数になるように数字を入れます。同じ並びで同じ数字は使えません。",
+    rules:
+      "白マスに1～9の数字を入れます。たて・よこに続くひと並びの合計が、ヒントの数字と同じになるようにします。同じ並びで同じ数字は使えません。",
     seed: "シード",
     material: "盤の素材",
     pieces: "数字",

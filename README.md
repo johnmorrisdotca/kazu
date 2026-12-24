@@ -498,7 +498,7 @@ Seeds, solving, checking, short strings and hints are in [Making, solving and ch
 | [Reference / リファレンス](docs/REFERENCE.md) | API, theming and limits<br>API、テーマ、上限 |
 | [Access and languages / 対応状況](docs/ACCESS.md) | Accessibility, browsers and languages<br>アクセシビリティ、ブラウザー、言語 |
 | [The project / プロジェクト](docs/PROJECT.md) | Roadmap, the name and development<br>今後の予定、名前、開発 |
-| [Plain HTML and CDNs / 通常の HTML と CDN](docs/guides/html-and-cdn.md) ([日本語](docs/guides/ja/html-and-cdn.md)) | One script tag from jsDelivr or unpkg<br>jsDelivr か unpkg の script タグ1つで使います |
+| [Plain HTML and CDNs / HTML と CDN](docs/guides/html-and-cdn.md) ([日本語](docs/guides/ja/html-and-cdn.md)) | One script tag from jsDelivr or unpkg<br>jsDelivr か unpkg の script タグ1つで使います |
 | [Vite and webpack / Vite と webpack](docs/guides/bundlers.md) ([日本語](docs/guides/ja/bundlers.md)) | Install it and show a puzzle in a bundled project<br>インストールして、バンドラーを使うプロジェクトでパズルを表示します |
 | [Embed in an iframe / iframe で埋め込む](docs/guides/embed-in-an-iframe.md) ([日本語](docs/guides/ja/embed-in-an-iframe.md)) | A puzzle, with no code of your own<br>コードを書かずに、パズルを置きます |
 | [React, Vue, Svelte and Angular / React、Vue、Svelte、Angular](docs/guides/frameworks.md) ([日本語](docs/guides/ja/frameworks.md)) | The element in each framework<br>各フレームワークで要素を使います |

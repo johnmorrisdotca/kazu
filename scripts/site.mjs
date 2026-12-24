@@ -48,7 +48,7 @@ const headerOf = (what, whatJa) => ({
   ja: {
     name: "数 Kazu",
     what: whatJa,
-    description: `「${whatJa}」：ブラウザーで遊べる数字パズル。どの問題も答えは一つだけです。`,
+    description: `${whatJa}。ブラウザーで遊べて、どの問題も答えは一つだけです。`,
   },
 });
 const names = Object.fromEntries(findKazuPuzzles("").map((puzzle) => [puzzle.id, puzzle]));
@@ -56,7 +56,7 @@ const credits = () =>
   pageCreditsHtml(
     {
       en: ["Every puzzle is made by the package itself (MIT); no published puzzle grids are used."],
-      ja: ["どの問題もこのパッケージ（MIT）が作ります。市販の問題は使っていません。"],
+      ja: ["どの問題もこのパッケージ（MITライセンス）で作っています。ほかで公開された問題は使っていません。"],
     },
     { href: "https://github.com/johnmorrisdotca/kazu/blob/main/LICENSE" },
   );
@@ -117,7 +117,7 @@ writeFileSync(
     uses: uses.map((line) => `<li><code>${escapeHtml(line)}</code></li>`).join("\n          "),
     footer: familyFooter({ id }),
     script: panelScripts,
-    "frame-header": pageHeaderHtml(headerOf("Sudoku and grid number puzzles", "ナンプレと数字のパズル")),
+    "frame-header": pageHeaderHtml(headerOf("Sudoku and grid number puzzles", "ナンプレなどの数字パズル")),
     "frame-credits": credits(),
   }),
 );
@@ -139,7 +139,7 @@ writeFileSync(
       },
       ja: {
         name: "数 Kazu",
-        what: "API リファレンス",
+        what: "APIリファレンス",
         description: "Kazu パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
       },
     }),
@@ -212,7 +212,7 @@ const builderParts = {
     },
     ja: {
       name: "数 Kazu",
-      what: "埋め込みの作成",
+      what: "埋め込みコードの作成",
       description: "数字のパズルを選んで、表示を確認し、埋め込みコードをコピーできます。",
     },
   }),

@@ -2,7 +2,7 @@ import { encodeNurikabe, generateNurikabe } from "./dist/nurikabe-entry.js";
 import { mountNurikabe } from "./dist/nurikabe-play-entry.js";
 
 let player;
-familyLanguage({
+const page = familyLanguage({
   id: "kazu",
   words: {
     en: {
@@ -24,14 +24,33 @@ familyLanguage({
       foot: "ぬりかべ。島とつながる海のパズルです。",
     },
   },
-  onChange: (language) => {
-    document.querySelector("#rules").textContent = {
-      en: "Shade the sea around numbered islands. Each island has the numbered area; sea cells connect and never form a 2×2 square.",
-      ja: "数字のマスがある島を残して、ほかのマスを海として塗ります。島のマス数は、その数字と同じです。海はひとつながりにし、2×2のかたまりは作れません。",
-    }[language === "ja" ? "ja" : "en"];
-    player?.set({ language });
+  onChange: (next) => {
+    translate(next);
+    player?.set({ language: next });
   },
 });
+const WORDS = {
+  en: {
+    rules:
+      "Shade the sea around the numbered cells, which stay white. Each white island holds exactly one number and has that many cells; the sea connects up, down and across and never forms a 2×2 square.",
+    seed: "Seed",
+    new: "New puzzle",
+  },
+  ja: {
+    rules:
+      "数字のあるマスは白いまま残し、ほかのマスを黒く塗って「海」を作ります。残った白マスのかたまりが「島」です。どの島にも数字が1つだけ入り、島のマス数はその数字と同じです。海はたてよこにひとつながりにし、2×2の黒い四角を作ってはいけません。",
+    seed: "シード",
+    new: "新しい問題",
+  },
+};
+function translate(language) {
+  const words = WORDS[language === "ja" ? "ja" : "en"];
+  document.querySelector("#rules").textContent = words.rules;
+  document.querySelector("#seed-label").textContent = words.seed;
+  document.querySelector("#new").textContent = words.new;
+  const notice = document.querySelector("#notice");
+  notice.textContent = notice.textContent.replace(/^(Seed|シード)/, words.seed);
+}
 const mount = () => {
   try {
     const seed = Number(document.querySelector("#seed").value);
@@ -48,11 +67,13 @@ const mount = () => {
       onChange: (game) => localStorage.setItem(key, JSON.stringify({ seed, progress: encodeNurikabe(game) })),
     });
     document.documentElement.dataset.chosen = JSON.stringify({ puzzle: "nurikabe", grid: 5, seed });
-    document.querySelector("#notice").textContent = `Seed ${seed}`;
+    document.querySelector("#notice").textContent =
+      `${WORDS[document.documentElement.lang === "ja" ? "ja" : "en"].seed} ${seed}`;
   } catch (error) {
     document.querySelector("#notice").textContent = error.message;
   }
 };
+translate(page.lang);
 document.querySelector("#new").onclick = mount;
 mount();
 

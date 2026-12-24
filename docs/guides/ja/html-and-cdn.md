@@ -1,11 +1,11 @@
 ---
-title: 通常の HTML と CDN
+title: HTML と CDN
 section: how-to
 order: 13
-description: jsDelivr か unpkg の script タグ1つで、通常のページにパズルを置きます。
+description: jsDelivr か unpkg の script タグ1つで、ビルドなしのページにパズルを置きます。
 ---
 
-ページにビルドは要りません。CDN のモジュールスクリプト1つで `<kazu-board>` 要素が登録され、属性で指定したパズルを作って表示します。
+ページにビルドは要りません。CDN のモジュールスクリプト1つで `<kazu-board>` 要素が登録され、その要素が属性で指定したパズルを作って表示します。
 
 ## jsDelivr
 
