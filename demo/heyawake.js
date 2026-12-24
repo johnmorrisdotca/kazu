@@ -27,6 +27,15 @@ const words = {
     levels: ["More clues", "Mixed", "Fewer clues"],
     materials: ["Ivory", "Wood", "Slate"],
     piecesList: ["Ink", "Tiles"],
+    rulesTitle: "Rules",
+    rules: [
+      "Numbered rooms contain that many black cells; unnumbered rooms have no count.",
+      "Black cells do not touch horizontally or vertically.",
+      "All white cells form one orthogonally connected group.",
+      "A straight uninterrupted white run may span at most two rooms.",
+    ],
+    rulesLink: "Nikoli's Heyawake rules",
+    generated: ". These puzzles are generated here; no published puzzle grids are used.",
   },
   ja: {
     title: "へやわけ",
@@ -46,6 +55,15 @@ const words = {
     levels: ["多め", "混合", "少なめ"],
     materials: ["象牙色", "木", "石板"],
     piecesList: ["インク", "タイル"],
+    rulesTitle: "ルール",
+    rules: [
+      "数字のある部屋では、その数だけ黒マスを塗ります。数字のない部屋は、いくつでもかまいません。",
+      "黒マスは、たてやよこに隣り合ってはいけません。",
+      "白マスは、すべてたてよこにひとつながりになるようにします。",
+      "一直線に続く白マスは、3つ以上の部屋にまたがってはいけません。",
+    ],
+    rulesLink: "ニコリの「へやわけ」のルール（英語）",
+    generated: "。問題はこのページで作っています。ほかで公開された問題は使っていません。",
   },
 };
 
@@ -64,8 +82,14 @@ function translate() {
     new: w.newPuzzle,
     share: w.share,
     unique: w.unique,
+    "rules-title": w.rulesTitle,
   }))
     get(id).textContent = text;
+  [...get("rules-list").children].forEach((item, index) => {
+    item.textContent = w.rules[index];
+  });
+  get("rules-origin").firstElementChild.textContent = w.rulesLink;
+  get("rules-origin").lastChild.textContent = w.generated;
   ["level", "material", "pieces"].forEach((id, group) => {
     [...get(id).options].forEach((option, index) => {
       option.textContent = (group === 0 ? w.levels : group === 1 ? w.materials : w.piecesList)[index];
@@ -106,6 +130,12 @@ function play(board, progress) {
       stopped = Date.now();
       remember(game);
     },
+  });
+  document.documentElement.dataset.chosen = JSON.stringify({
+    puzzle: "heyawake",
+    grid: board.width,
+    level: get("level").value,
+    seed: Number(get("seed").value),
   });
   get("summary").textContent = `${board.width} × ${board.height} · ${board.rooms.length}`;
   remember(handle.game());
@@ -165,8 +195,7 @@ const pageLanguage = familyLanguage({
   id: "kazu",
   words: {
     en: {
-      pitch:
-        "Heyawake: mark black cells in numbered rooms. Blacks cannot touch; whites stay connected and straight white runs span at most two rooms.",
+      pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
       name: "Kazu (数) is Japanese for number. Heyawake is a room-and-cell logic puzzle.",
       nameLink: "About the name",
       pageBack: "Number puzzles",
@@ -175,8 +204,7 @@ const pageLanguage = familyLanguage({
       foot: "Heyawake, a puzzle of rooms and connected white cells.",
     },
     ja: {
-      pitch:
-        "へやわけ。部屋の黒マス数を手がかりに、黒マスを塗ります。黒マスは辺でつながらず、白マスは一続きで、白い直線は二部屋までです。",
+      pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
       name: "Kazu（数）は数字のこと。へやわけは部屋とマスを使う推理パズルです。",
       nameLink: "名前について",
       pageBack: "数字のパズル",

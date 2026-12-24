@@ -113,6 +113,12 @@ function start() {
         }
       },
     });
+    document.documentElement.dataset.chosen = JSON.stringify({
+      puzzle: "loop",
+      grid: width,
+      level: settings.level,
+      seed,
+    });
     get("summary").textContent = `${width} × ${height}`;
     get("notice").textContent = text[language].made;
   } catch {
@@ -149,7 +155,7 @@ const family = familyLanguage({
   id: "kazu",
   words: {
     en: {
-      pitch: "Loop: connect dots into one loop, following the numbers around the cells.",
+      pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
       name: "Kazu number puzzles",
       nameLink: "About the name",
       pageBack: "Number puzzles",
@@ -158,7 +164,7 @@ const family = familyLanguage({
       foot: "A loop puzzle played on a grid of dots.",
     },
     ja: {
-      pitch: "スリザーリンク。数字を手がかりに点を線で結び、一本の輪を作ります。",
+      pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
       name: "Kazu 数字のパズル",
       nameLink: "名前について",
       pageBack: "数字のパズル",

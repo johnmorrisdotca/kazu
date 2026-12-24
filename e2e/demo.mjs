@@ -78,6 +78,20 @@ export async function noSidewaysScroll(page) {
   expect(scroll).toBeLessThanOrEqual(client);
 }
 
+/** Choose the page's language with the button that stands beside Menu. */
+export async function speak(page, lang) {
+  await page.locator("header kazoku-language-picker button.opener").click();
+  await page.locator(`kazoku-language-picker button[data-v="${lang}"]`).click();
+  await page.keyboard.press("Escape");
+}
+
+/** Turn the help lines on or off, from Menu. */
+export async function helpSwitch(page) {
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-menu.fam-menu [data-help-switch]").click();
+  await page.keyboard.press("Escape");
+}
+
 /** Tap, as a finger would where the page is touched and as a mouse where it is not. */
 export async function tap(page, selector, testInfo) {
   const target = typeof selector === "string" ? page.locator(selector).first() : selector;

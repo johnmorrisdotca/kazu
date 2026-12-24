@@ -112,9 +112,9 @@ Nothing here is branded. The drawing and the playable board are coloured by cust
 kazu-board, .kazu, .kazu-play { --kz-select: #ffd23f; --kz-entry: #0b5cad; --kzp-accent: #8a1c1c; }
 ```
 
-The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, [`demo/family.css`](../demo/family.css), which is the same file byte for byte in every sibling's demo, and a test holds it to its hash. The parts of the drawing carry classes (`kz-given`, `kz-entry`, `kz-note`, `kz-cage-sum`, `kz-clue`, `kz-mark`, `kz-conflict`, `kz-hit`) for anything a property cannot reach.
+The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, from `@johnmorrisdotca/kazoku-ui`, which every sibling's demo shares. The parts of the drawing carry classes (`kz-given`, `kz-entry`, `kz-note`, `kz-cage-sum`, `kz-clue`, `kz-mark`, `kz-conflict`, `kz-hit`) for anything a property cannot reach.
 
-デモのページが実例です。緑のフェルトと布の柄は関連パッケージ共通のスタイルシート [`demo/family.css`](../demo/family.css) で、どのデモでも1バイトも違わず、テストがハッシュで確かめます。描画の部品には、プロパティで変えられない部分のためのクラス（`kz-given`、`kz-entry`、`kz-note`、`kz-cage-sum`、`kz-clue`、`kz-mark`、`kz-conflict`、`kz-hit`）があります。
+デモのページが実例です。緑のフェルトと布の柄は関連パッケージ共通のスタイルシート（`@johnmorrisdotca/kazoku-ui` にあります）で、どのデモも同じものを使います。描画の部品には、プロパティで変えられない部分のためのクラス（`kz-given`、`kz-entry`、`kz-note`、`kz-cage-sum`、`kz-clue`、`kz-mark`、`kz-conflict`、`kz-hit`）があります。
 
 ## Limits / 上限
 

@@ -74,8 +74,7 @@ const family = familyLanguage({
   id: "kazu",
   words: {
     en: {
-      pitch:
-        "Regions: each connected region has as many cells as its number. Every generated puzzle has one proved answer.",
+      pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
       name: "Kazu (数) is Japanese for number.",
       nameLink: "About the name",
       pageBack: "Number puzzles",
@@ -84,7 +83,7 @@ const family = familyLanguage({
       foot: "Fill every region with its exact area.",
     },
     ja: {
-      pitch: "フィロミノ。同じ数字がつながった領域のマス数を、その数字に合わせます。作った問題は答えが一つだけ。",
+      pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
       name: "Kazu（数）は数字のことです。",
       nameLink: "名前について",
       pageBack: "数字のパズル",
@@ -102,6 +101,31 @@ const family = familyLanguage({
 });
 language = family.lang;
 
+const RULES = {
+  en: {
+    title: "Rules",
+    items: [
+      "Fill every cell with a number.",
+      "Each orthogonally connected region of one number has exactly that many cells.",
+      "Regions with the same area cannot touch along an edge.",
+    ],
+    before: "Also known as Fillomino: ",
+    link: "Nikoli's rules",
+    after: ". These puzzles are generated here; no published puzzle grids are used.",
+  },
+  ja: {
+    title: "ルール",
+    items: [
+      "すべてのマスに数字を入れます。",
+      "同じ数字がたてやよこにつながった領域は、マスの数がその数字と同じになるようにします。",
+      "同じ大きさの領域どうしは、辺で接してはいけません。",
+    ],
+    before: "",
+    link: "ニコリの「フィロミノ」のルール（英語）",
+    after: "。問題はこのページで作っています。ほかで公開された問題は使っていません。",
+  },
+};
+
 function translate() {
   document.documentElement.lang = language;
   const words = language === "ja" ? japanese : names;
@@ -116,6 +140,15 @@ function translate() {
     });
   });
   byId("title").textContent = language === "ja" ? "フィロミノ" : "Regions";
+  const rules = RULES[language === "ja" ? "ja" : "en"];
+  byId("rules-title").textContent = rules.title;
+  [...byId("rules-list").children].forEach((item, index) => {
+    item.textContent = rules.items[index];
+  });
+  const origin = byId("rules-origin");
+  origin.firstChild.textContent = rules.before;
+  origin.firstElementChild.textContent = rules.link;
+  origin.lastChild.textContent = rules.after;
   player?.set({ language });
 }
 
@@ -153,6 +186,12 @@ function start(board, progress) {
       stoppedAt = Date.now();
       remember(game);
     },
+  });
+  document.documentElement.dataset.chosen = JSON.stringify({
+    puzzle: "regions",
+    grid: board.width,
+    level: byId("level").value,
+    seed: Number(byId("seed").value),
   });
   const game = player.game();
   if (regionsFinished(game)) stoppedAt = started;

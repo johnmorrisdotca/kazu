@@ -6,6 +6,16 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The demo has a page header and credits, and a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe, for every one of the eighteen puzzles. The embed page draws the twelve puzzles with a player of their own as well as the number grids, and has a credit line. デモに、ページのヘッダーとクレジット、「自分のページに入れる」パネルを加えました。パネルでは、18 種類すべてのパズルについて、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べます。埋め込みページは、数字の盤に加えて、専用の操作画面がある 12 種類のパズルも表示し、クレジットも載せます。
+- Guides for a plain page, bundlers, frameworks, an iframe and TypeScript, whose examples are built and run from the packed package. ビルドしないページ、バンドラー、フレームワーク、iframe、TypeScript のガイドを加えました。例は、npm で配るのと同じ形にまとめたパッケージを使って、ビルドして実行しています。
+
+### Fixed
+
+- The demo's Akari page shows its rules again; the names of two board materials stood in their place. デモの「美術館」のページで、ルールが正しく表示されるようにしました。
+- The demo's Heyawake and Regions pages show their rules in Japanese too. デモの「へやわけ」と「フィロミノ」のページで、ルールを日本語でも表示するようにしました。
+
 ## [2.4.1] - 2026-12-23
 
 ### Fixed

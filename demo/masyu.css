@@ -40,10 +40,3 @@
   color: var(--muted);
   font-size: 0.85rem;
 }
-
-/* Keep navigation width stable across languages. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
-}

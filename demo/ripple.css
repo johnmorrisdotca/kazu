@@ -14,10 +14,3 @@
 .rp-notes {
   font-size: clamp(6px, 1.35vw, 10px);
 }
-
-/* Keep navigation width stable across languages. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
-}

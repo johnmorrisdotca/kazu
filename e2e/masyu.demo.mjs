@@ -7,7 +7,7 @@ test("Masyu draws a loop edge, saves it, and restores progress", async ({ page }
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
   await page.goto("/masyu.html?seed=3");
-  const cells = page.locator(".km-cell");
+  const cells = page.locator("#board .km-cell");
   await expect(cells).toHaveCount(25);
   await cells.nth(0).click();
   await cells.nth(1).click();
@@ -21,7 +21,7 @@ test("Masyu draws a loop edge, saves it, and restores progress", async ({ page }
     .toBe(1);
 
   await page.reload();
-  await expect(page.locator(".kazu-masyu svg line")).toHaveCount(1);
+  await expect(page.locator("#board .kazu-masyu svg line")).toHaveCount(1);
   await expect
     .poll(async () =>
       page.evaluate(() => {
@@ -37,11 +37,11 @@ test("Masyu can join neighbouring cells from the keyboard", async ({ page }, tes
   test.skip(testInfo.project.use.hasTouch === true, "keyboard input");
   await serve(page);
   await page.goto("/masyu.html?seed=4");
-  const first = page.locator('.km-cell[data-cell="0"]');
+  const first = page.locator('#board .km-cell[data-cell="0"]');
   await first.focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");
-  await expect(page.locator(".kazu-masyu svg line")).toHaveCount(1);
+  await expect(page.locator("#board .kazu-masyu svg line")).toHaveCount(1);
 });

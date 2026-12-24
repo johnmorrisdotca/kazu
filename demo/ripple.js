@@ -91,6 +91,11 @@ function play(board, progress) {
       if (game.values.every(Boolean)) stopped = Date.now();
     },
   });
+  document.documentElement.dataset.chosen = JSON.stringify({
+    puzzle: "ripple",
+    grid: 9,
+    seed: Number(get("seed").value),
+  });
   get("summary").textContent = `${board.width} × ${board.height} · ${words[language].small}`;
   try {
     localStorage.setItem(
@@ -147,7 +152,7 @@ const pageLanguage = familyLanguage({
   id: "kazu",
   words: {
     en: {
-      pitch: "Ripple Effect: fill rooms with consecutive numbers and leave enough space between repeats.",
+      pitch: "Sudoku and grid number puzzles, each with exactly one answer.",
       name: "Kazu number puzzles",
       nameLink: "About the name",
       pageBack: "Number puzzles",
@@ -156,7 +161,7 @@ const pageLanguage = familyLanguage({
       foot: "A room-and-spacing puzzle played with numbers.",
     },
     ja: {
-      pitch: "波及効果。部屋に数字を入れ、同じ数字の間隔を空けます。",
+      pitch: "ナンプレなどの数字パズル。どの問題も答えは一つだけです。",
       name: "Kazu 数字のパズル",
       nameLink: "名前について",
       pageBack: "数字のパズル",
