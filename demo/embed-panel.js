@@ -65,7 +65,8 @@ function whenSeen(box, draw) {
   const watch = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
     watch.disconnect();
-    draw();
+    // The panel measured an empty box: it measures again once the puzzle is in it.
+    void Promise.resolve(draw()).then(() => requestAnimationFrame(() => panel.update()));
   });
   watch.observe(box);
   return box;
@@ -75,13 +76,11 @@ function whenSeen(box, draw) {
 function preview() {
   const at = now();
   const box = document.createElement("div");
-  // As tall as the picture is likely to be, so that drawing it moves little on the page.
-  box.style.cssText = `width: ${at.size}px; min-height: ${at.size}px`;
+  // As tall as the picture is likely to be, so that drawing it moves little on the page. From the top, so that what
+  // is taller than that runs downwards, where the panel measures it.
+  box.style.cssText = `width: ${at.size}px; min-height: ${at.size}px; align-self: start`;
   return whenSeen(box, () => {
-    if (!BOARDS[at.puzzle]) {
-      void mountPuzzle(box, at);
-      return;
-    }
+    if (!BOARDS[at.puzzle]) return mountPuzzle(box, at);
     const board = document.createElement("kazu-board");
     for (const [name, value] of Object.entries(boardAttributes(at)))
       if (name !== "width") board.setAttribute(name, value);
