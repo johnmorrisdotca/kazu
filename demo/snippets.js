@@ -120,7 +120,7 @@ export function embedAddress(choices, base = SITE) {
 }
 
 /** The frame the embed page needs for a puzzle of this width: the board, and the controls and words under it. */
-export const frameHeight = ({ puzzle, size }) => size + (BOARDS[puzzle] ? 460 : 300);
+export const frameHeight = ({ puzzle, size }) => (BOARDS[puzzle] ? size + 460 : Math.max(size + 360, 760));
 
 const attributes = (choices) =>
   Object.entries(boardAttributes(choices))
@@ -265,7 +265,7 @@ ${imports(choices, inPackage(choices))
 </script>
 
 <div bind:this={host} style="max-width: ${choices.size}px"></div>`,
-  angular: (choices) => `import { afterNextRender, Component, type ElementRef, viewChild } from "@angular/core";
+  angular: (choices) => `import { afterNextRender, Component, type ElementRef, ViewChild } from "@angular/core";
 ${imports(choices, inPackage(choices))}
 
 @Component({
@@ -274,10 +274,10 @@ ${imports(choices, inPackage(choices))}
   template: \`<div #host style="max-width: ${choices.size}px"></div>\`,
 })
 export class PuzzleComponent {
-  host = viewChild.required<ElementRef<HTMLDivElement>>("host");
+  @ViewChild("host") host!: ElementRef<HTMLDivElement>;
   constructor() {
     afterNextRender(() => {
-      ${played(choices).board("this.host().nativeElement")};
+      ${played(choices).board("this.host.nativeElement")};
     });
   }
 }`,

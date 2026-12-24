@@ -42,5 +42,5 @@ An iframe of the embed page needs no code of your own. It shows one puzzle, read
 
 ## Notes
 
-- Give the iframe a `title` and a size. A number grid's frame is its width plus 460 pixels, and another puzzle's is its width plus 300, which leaves room for the buttons and the credit line.
+- Give the iframe a `title` and a size. A number grid's frame is its width plus 460 pixels, and another puzzle's is its width plus 360, and at least 760, which leaves room for the buttons and the credit line.
 - The number grids read more keys: see [Native embeds](native-embeds.md).

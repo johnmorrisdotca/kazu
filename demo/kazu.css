@@ -1,7 +1,7 @@
 /* Kazu's own look, after family.css: the settings, the board on its table, and the rules under it. */
 :root {
-  --intro-room: 14rem;
-  --intro-room-wide: 7rem;
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
 }
 .setup {
   margin-top: 10px;
@@ -14,7 +14,6 @@
   font-weight: 500;
   font-size: 0.72rem;
   color: inherit;
-  opacity: 0.7;
 }
 .status {
   margin: 10px 0 0;

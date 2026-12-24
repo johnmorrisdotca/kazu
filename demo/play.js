@@ -9,5 +9,10 @@ export async function mountPuzzle(host, at) {
   const [rules, play] = await Promise.all(files.map((file) => import(file)));
   // The written arguments, with the quotes of a written level taken off.
   const given = call(at).map((value) => (typeof value === "string" ? value.replaceAll('"', "") : value));
+  // The players read their own ink and paper, which are dark on light unless a page sets them: set them from the page's.
+  for (const family of ["ka", "ks", "kz", "sl"]) {
+    host.style.setProperty(`--${family}-ink`, "var(--ink, CanvasText)");
+    host.style.setProperty(`--${family}-surface`, "var(--surface, Canvas)");
+  }
   return play[`mount${name}`](host, { board: rules[`generate${name}`](...given), language: at.lang });
 }

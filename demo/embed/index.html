@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Kazu · number puzzle</title>
-<style>html,body,main{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}main{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}kazu-board{background:var(--kzp-surface)}#puzzle{width:100%;min-height:0;overflow:auto}</style></head><body><main><h1 id="embed-title">Number puzzle</h1><!--frame:credits--></main><script type="module" src="../page-frame.js"></script><script type="module">
+<style>html,body,main{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}main{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}kazu-board{background:var(--kzp-surface)}#puzzle{width:100%;min-height:0;overflow:auto}kazoku-page-credits{background:Canvas}</style></head><body><main><h1 id="embed-title">Number puzzle</h1><!--frame:credits--></main><script type="module" src="../page-frame.js"></script><script type="module">
 import "../dist/element-define.js";
 import { embedDay } from "../dist/embed-day.js";
 import { checkKazu, decodeCells, decodeNotes, decodeRun, isKazuSize, KAZU_KINDS, KAZU_LEVELS, KAZU_SPECS, readGivens } from "../dist/index.js";
@@ -41,7 +41,7 @@ if(Object.hasOwn(PLAYERS,puzzle)){
   const width=Number(query.get("width"));
   const seed=Number(query.get("seed"));
   if(width>=200&&width<=2000)host.style.maxWidth=`${width}px`;
-  if(["light","dark"].includes(query.get("theme")))document.documentElement.dataset.theme=query.get("theme");
+  if(["light","dark"].includes(query.get("theme")))document.documentElement.dataset.theme=document.documentElement.style.colorScheme=query.get("theme");
   document.getElementById("embed-title").after(host);
   await mountPuzzle(host,fitted({puzzle,grid:query.get("grid"),level:query.get("level"),seed:isKazuSeed(seed)?seed:USUAL.seed,lang:["ja","fr"].includes(query.get("lang"))?query.get("lang"):"en"}));
 }else document.getElementById("embed-title").after(board);

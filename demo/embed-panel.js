@@ -60,20 +60,33 @@ function row(box, values, chosen, label, choose) {
   );
 }
 
+/** Draw into the box when it first comes into view: a puzzle costs time to make, and the panel is far down the page. */
+function whenSeen(box, draw) {
+  const watch = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    watch.disconnect();
+    draw();
+  });
+  watch.observe(box);
+  return box;
+}
+
 /** The picture the code makes: the board itself, or the puzzle's own player once its two modules have arrived. */
 function preview() {
   const at = now();
-  if (BOARDS[at.puzzle]) {
+  const box = document.createElement("div");
+  // As tall as the picture is likely to be, so that drawing it moves little on the page.
+  box.style.cssText = `width: ${at.size}px; min-height: ${at.size}px`;
+  return whenSeen(box, () => {
+    if (!BOARDS[at.puzzle]) {
+      void mountPuzzle(box, at);
+      return;
+    }
     const board = document.createElement("kazu-board");
     for (const [name, value] of Object.entries(boardAttributes(at)))
       if (name !== "width") board.setAttribute(name, value);
-    board.style.cssText = `width: ${at.size}px`;
-    return board;
-  }
-  const box = document.createElement("div");
-  box.style.cssText = `width: ${at.size}px`;
-  void mountPuzzle(box, at);
-  return box;
+    box.append(board);
+  });
 }
 
 function refresh() {
@@ -138,7 +151,10 @@ function follow() {
   // The page that holds many puzzles names the chosen one in its header line.
   if (document.getElementById("kinds") && header) {
     const { en, ja } = names[choices.puzzle];
-    header.texts = { en: { name: "Kazu 数", what: en }, ja: { name: "数 Kazu", what: ja } };
+    header.texts = {
+      en: { name: "Kazu 数", what: en, description: header.getAttribute("description") },
+      ja: { name: "数 Kazu", what: ja, description: header.getAttribute("description-ja") },
+    };
   }
   refresh();
 }
