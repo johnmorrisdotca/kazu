@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { serve } from "./demo.mjs";
+import { serve, speak } from "./demo.mjs";
 
 test("the shared number-puzzle builder covers options, adjusts incompatible grids and writes host formats", async ({
   page,
@@ -22,7 +22,7 @@ test("the shared number-puzzle builder covers options, adjusts incompatible grid
   await page.locator('#opt-kind [data-value="towers"]').click();
   await expect(page.locator("#opt-grid")).toHaveValue("5");
   await expect(page.locator("#bld-stage kazu-board svg")).toHaveAttribute("data-kind", "towers");
-  await page.locator('[data-lang="ja"]').click();
+  await speak(page, "ja");
   await expect(page.locator("#bld-maker-says")).toContainText("パズル");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);

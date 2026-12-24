@@ -7,10 +7,10 @@ test("Yajilin shades a playable cell, saves it, and restores the mark", async ({
   page.on("pageerror", (error) => errors.push(String(error)));
   await serve(page);
   await page.goto("/yajilin.html?seed=17");
-  const cells = page.locator(".ky-cell");
+  const cells = page.locator("#board .ky-cell");
   await expect(cells).toHaveCount(25);
-  await page.getByRole("button", { name: "Shade", exact: true }).click();
-  const openCell = page.locator('.ky-cell:not([data-clue="true"])').first();
+  await page.locator("#board").getByRole("button", { name: "Shade", exact: true }).click();
+  const openCell = page.locator('#board .ky-cell:not([data-clue="true"])').first();
   await openCell.click();
   await expect
     .poll(async () =>
@@ -22,7 +22,7 @@ test("Yajilin shades a playable cell, saves it, and restores the mark", async ({
     .toBe(1);
 
   await page.reload();
-  await expect(page.locator('.ky-cell[aria-label$=", shaded"]')).toHaveCount(1);
+  await expect(page.locator('#board .ky-cell[aria-label$=", shaded"]')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 
@@ -30,10 +30,10 @@ test("Yajilin joins neighbouring cells from the keyboard", async ({ page }, test
   test.skip(testInfo.project.use.hasTouch === true, "keyboard input");
   await serve(page);
   await page.goto("/yajilin.html?seed=4");
-  await page.locator('.ky-cell[data-cell="0"]').focus();
+  await page.locator('#board .ky-cell[data-cell="0"]').focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");
-  await expect(page.locator(".kazu-yajilin svg line")).toHaveCount(1);
+  await expect(page.locator("#board .kazu-yajilin svg line")).toHaveCount(1);
 });

@@ -35,10 +35,12 @@ const PLAYERS = [
 test("the page says what it is, names the chosen puzzle and has a credit line", async ({ page }) => {
   const errors = await open(page, "/?lang=en&seed=42");
   const header = page.locator("kazoku-page-header");
-  await expect(header).toContainText("Sudoku and grid number puzzles, each with exactly one answer.");
-  await expect(header.locator("h1")).toContainText("Number Place");
+  await expect(page.locator("header .intro")).toContainText(
+    "Sudoku and grid number puzzles, each with exactly one answer.",
+  );
+  await expect(header).toContainText("Kazu 数: Sudoku");
   await page.getByTestId("kinds").locator('[data-value="towers"]').click();
-  await expect(header.locator("h1")).toContainText("Towers");
+  await expect(header).toContainText("Skyscrapers");
   await expect(page.locator("kazoku-page-credits")).toContainText("no published puzzle grids are used");
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
@@ -53,6 +55,8 @@ test("Put it in your page: the choices reach the code, the picture and the embed
   await expect(panel.locator("kazu-board svg.kazu")).toBeVisible();
   await page.getByTestId("kinds").locator('[data-value="towers"]').click();
   await expect(code).toContainText('kind="towers"');
+  // The picture is drawn when it comes into view, and choosing a puzzle above took the page back up.
+  await panel.locator('[part="preview"]').scrollIntoViewIfNeeded();
   await expect(panel.locator('kazu-board svg.kazu[data-kind="towers"]')).toBeVisible();
   await panel.getByRole("tab", { name: "iframe" }).click();
   await expect(code).toContainText("embed/?kind=towers");
@@ -70,7 +74,8 @@ test("Put it in your page works for each of the twelve puzzles with a player", a
   for (const puzzle of PLAYERS) {
     await panel.locator(`[part="item"][data-id="${puzzle}"]`).click();
     await expect(code, puzzle).toContainText(`${puzzle}-play-entry.js`);
-    await expect(panel.locator('[part="preview"] svg').first(), puzzle).toBeVisible();
+    await panel.locator('[part="preview"]').scrollIntoViewIfNeeded();
+    await expect(panel.locator('[part="preview"] button').first(), puzzle).toBeVisible();
   }
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
@@ -81,7 +86,7 @@ test("a puzzle's own page starts the panel with that puzzle", async ({ page }) =
   const panel = panelOf(page);
   await panel.scrollIntoViewIfNeeded();
   await expect(panel.locator('[part="code"]')).toContainText("mountShikaku");
-  await expect(page.locator("kazoku-page-header h1")).toContainText("Shikaku");
+  await expect(page.locator("kazoku-page-header")).toContainText("Shikaku");
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
@@ -91,7 +96,7 @@ async function fits(page, address, size, height) {
   await page.setViewportSize({ width: size, height });
   await page.goto(address);
   await expect(page.locator("kazoku-page-credits")).toBeVisible();
-  await expect(page.locator("main svg").first()).toBeVisible();
+  await expect(page.locator("#puzzle button, kazu-board svg.kazu").first()).toBeVisible();
   await settled(page);
   return page.evaluate(() => {
     const inner = document.querySelector("#puzzle") ?? document.querySelector("kazu-board");

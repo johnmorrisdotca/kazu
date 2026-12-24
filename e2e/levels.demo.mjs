@@ -1,15 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-import { serve } from "./demo.mjs";
+import { serve, speak } from "./demo.mjs";
 
 /** The six grid pages, each asked for a bigger board at a harder level, which must draw with the right number of squares. */
 const PAGES = [
-  { page: "shikaku", size: "10", cells: ".ks-cell", count: 100 },
-  { page: "akari", size: "10", cells: ".ka-cell", count: 100 },
-  { page: "loop", size: "10", cells: ".sl-edge", count: 220 },
-  { page: "hitori", size: "9", cells: ".kh-cell", count: 81 },
-  { page: "cross-sums", size: "8", cells: ".kk-cell", count: 64 },
-  { page: "regions", size: "10", cells: ".regions-cell", count: 100 },
+  { page: "shikaku", size: "10", cells: "#board .ks-cell", count: 100 },
+  { page: "akari", size: "10", cells: "#board .ka-cell", count: 100 },
+  { page: "loop", size: "10", cells: "#board .sl-edge", count: 220 },
+  { page: "hitori", size: "9", cells: "#board .kh-cell", count: 81 },
+  { page: "cross-sums", size: "8", cells: "#board .kk-cell", count: 64 },
+  { page: "regions", size: "10", cells: "#board .regions-cell", count: 100 },
 ];
 
 for (const { page: name, size, cells, count } of PAGES) {
@@ -33,9 +33,9 @@ for (const { page: name, size, cells, count } of PAGES) {
     await page.locator("#new").click();
     await expect(page.locator(cells)).toHaveCount(count, { timeout: 20_000 });
     await expect(page.locator("#notice")).not.toContainText(/could not|unable|not produce|作れません/i);
-    await page.getByRole("button", { name: "日本語", exact: true }).click();
+    await speak(page, "ja");
     await expect(page.locator("#level option[value=extra-hard]")).toHaveText("とてもむずかしい");
-    await page.locator("button[data-lang=en]").click();
+    await speak(page, "en");
     await expect(page.locator("#level option[value=extra-hard]")).toHaveText("Extra hard");
     expect(errors).toEqual([]);
   });
