@@ -765,9 +765,9 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the che
 
 ## Changes / 変更履歴
 
-See [CHANGELOG.md](./CHANGELOG.md). The latest release, 2.4.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged.
+See [CHANGELOG.md](./CHANGELOG.md).
 
-[CHANGELOG.md](./CHANGELOG.md) をご覧ください。最新の 2.4.1 では、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
 ## Licence / ライセンス
 

@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [2.4.2] - 2026-12-24
+
 ### Added
 
 - The demo has a page header and credits, and a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe, for every one of the eighteen puzzles. The embed page draws the twelve puzzles with a player of their own as well as the number grids, and has a credit line. デモに、ページのヘッダーとクレジット、「自分のページに入れる」パネルを加えました。パネルでは、18 種類すべてのパズルについて、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べます。埋め込みページは、数字の盤に加えて、専用の操作画面がある 12 種類のパズルも表示し、クレジットも載せます。
