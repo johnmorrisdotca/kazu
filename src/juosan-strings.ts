@@ -28,7 +28,7 @@ export const JUOSAN_STRINGS = {
     hintWhy: "This mark follows the printed territory clue and line rules.",
   },
   ja: {
-    title: "じゅうさん",
+    title: "縦横さん",
     ready: "各マスに横線か縦線を入れます。",
     won: "できました。",
     assisted: "ヒントを使ってできました。",

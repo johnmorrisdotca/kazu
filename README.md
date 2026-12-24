@@ -6,7 +6,7 @@
 Sudoku (4×4 to a 25×25 Colossus), Jigsaw, Diagonal and Killer Sudoku, Futoshiki, Skyscrapers, Shikaku, Hitori, Nurikabe, Akari, Juosan, Loop, Masyu, Yajilin, Ripple Effect, Cross Sums, Regions and Heyawake. Dedicated typed engines, independently checked puzzles, SVG drawing, saved progress, and English and Japanese players for touch, mouse and keyboard. No runtime dependencies.</p>
 
 <p align="center"><strong>JavaScript と TypeScript で使える、マス目を使う数字パズルと論理パズルです。</strong><br>
-ナンプレ（4×4 から 25×25 のコロッサスまで）、変形ナンプレ、対角ナンプレ、サムナンプレ、不等式、摩天楼、四角に切れ、ひとりにしてくれ、ぬりかべ、美術館、じゅうさん、スリザーリンク、ましゅ、やじりん、波及効果、カックロ、フィロミノ、へやわけ。パズルごとの型付きエンジン、独立に確かめた問題、SVG の描画、進み具合の保存に加え、タッチ、マウス、キーボードで遊べる英語と日本語のプレイヤーがあります。実行時の依存関係はありません。</p>
+ナンプレ（4×4 から 25×25 のコロッサスまで）、変形ナンプレ、対角ナンプレ、サムナンプレ、不等式、摩天楼、四角に切れ、ひとりにしてくれ、ぬりかべ、美術館、縦横さん、スリザーリンク、ましゅ、ヤジリン、波及効果、カックロ、フィルオミノ、へやわけ。パズルごとの型付きエンジン、独立に確かめた問題、SVG の描画、進み具合の保存に加え、タッチ、マウス、キーボードで遊べる英語と日本語のプレイヤーがあります。実行時の依存関係はありません。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/kazu/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/kazu/actions/workflows/ci.yml/badge.svg"></a>
@@ -85,9 +85,9 @@ Puzzle sites, puzzle makers and pages that just want a grid: [who it is for](doc
 ## Features / 特長
 
 - **Six number puzzles, three levels.** Sudoku (4×4, 6×6, 9×9, a 16×16 Giant and a 25×25 Colossus), Jigsaw, Diagonal and Killer Sudoku, Futoshiki and Skyscrapers, each at `easy`, `medium` and `hard`, named by kebab-case keys. Shikaku and Juosan use dedicated rectangle and territory models.
-  **6種類の数字パズル、3段階の難しさ。** ナンプレ、変形ナンプレ、対角ナンプレ、サムナンプレ、不等式、摩天楼を、それぞれ `easy`、`medium`、`hard` で作れます。四角に切れには長方形の、じゅうさんには領域の専用モデルがあります。
+  **6種類の数字パズル、3段階の難しさ。** ナンプレ、変形ナンプレ、対角ナンプレ、サムナンプレ、不等式、摩天楼を、それぞれ `easy`、`medium`、`hard` で作れます。四角に切れには長方形の、縦横さんには領域の専用モデルがあります。
 - **Four levels on the grid puzzles.** Shikaku, Akari, Loop, Hitori, Regions and Cross Sums each make `easy`, `medium`, `hard` and `extra-hard` boards, at three or more sizes each, every one with exactly one answer and rated by what a person must do to solve it: [Levels of the grid puzzles](docs/PUZZLES.md#levels-of-the-grid-puzzles).
-  **マス目のパズルは4段階。** 四角に切れ、美術館、スリザーリンク、ひとりにしてくれ、フィロミノ、カックロは、3つ以上の大きさで4段階の問題を作ります。どれも解は1つで、人が解くのに必要な手順で難しさを決めます。詳しくは[マス目のパズルの難しさ](docs/PUZZLES.md#levels-of-the-grid-puzzles)をご覧ください。
+  **マス目のパズルは4段階。** 四角に切れ、美術館、スリザーリンク、ひとりにしてくれ、フィルオミノ、カックロは、3つ以上の大きさで4段階の問題を作ります。どれも解は1つで、人が解くのに必要な手順で難しさを決めます。詳しくは[マス目のパズルの難しさ](docs/PUZZLES.md#levels-of-the-grid-puzzles)をご覧ください。
 - **Exactly one answer.** A generator makes puzzles from a seed, and a solver that counts answers confirms there is one. The same kind, size, level and seed make the same puzzle in every browser and every Node, for ever.
   **解は必ず1つ。** 生成器はシードから問題を作り、解を数えるソルバーが1つであることを確かめます。種類、大きさ、難しさ、シードが同じなら、どのブラウザーや Node でもずっと同じ問題です。
 - **A check a server can trust.** `checkKazu` reads a finished grid in O(cells), with no search, and says the first thing wrong in words.
@@ -209,7 +209,7 @@ Each picture is the real puzzle, drawn and played by the package and taken from 
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kazu/main/docs/images/juosan-desk-light.webp" alt="A 3×2 Juosan board on a desk: two territories, each with the number 3 in its corner, empty cells to fill with a horizontal or vertical mark, and the buttons under it" width="300">
 </picture>
 <br><em><strong>Juosan.</strong> Each cell takes a horizontal or a vertical mark, and a territory clue is the difference between the counts.</em>
-<br><em><strong>じゅうさん。</strong> 各マスに横線か縦線を引きます。領域の数字は2つの本数の差です。</em>
+<br><em><strong>縦横さん。</strong> 各マスに横線か縦線を引きます。領域の数字は2つの本数の差です。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -235,7 +235,7 @@ Each picture is the real puzzle, drawn and played by the package and taken from 
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kazu/main/docs/images/yajilin-desk-light.webp" alt="A 5×5 Yajilin board on a desk: arrows with counts in some cells, a Line and Shade choice above the grid, and the buttons Undo, Hint, Check and Restart under it" width="300">
 </picture>
 <br><em><strong>Yajilin.</strong> Arrow counts, black cells that never touch, and one loop through every other empty cell.</em>
-<br><em><strong>やじりん。</strong> 矢印の数に合わせて、黒マスが隣り合わないように塗り、残りの空きマスをすべて通る輪を作ります。</em>
+<br><em><strong>ヤジリン。</strong> 矢印の数に合わせて、黒マスが隣り合わないように塗り、残りの空きマスをすべて通る輪を作ります。</em>
 </td>
 </tr>
 <tr>
@@ -263,7 +263,7 @@ Each picture is the real puzzle, drawn and played by the package and taken from 
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kazu/main/docs/images/regions-desk-light.webp" alt="A 6×6 Regions board on a desk: a grid with faint numbers 1 to 6 in some cells and a row of number buttons under it with the line Keep filling the empty cells" width="300">
 </picture>
 <br><em><strong>Regions.</strong> Each connected group of one number is exactly that many cells, and equal groups never touch.</em>
-<br><em><strong>フィロミノ。</strong> つながった同じ数字は、ちょうどその数だけのマスになります。同じ大きさの領域は接しません。</em>
+<br><em><strong>フィルオミノ。</strong> つながった同じ数字は、ちょうどその数だけのマスになります。同じ大きさの領域は接しません。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>

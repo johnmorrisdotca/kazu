@@ -24,7 +24,7 @@ export const YAJILIN_STRINGS = {
     cell: "cell",
   },
   ja: {
-    title: "やじりん",
+    title: "ヤジリン",
     help: "矢印の先にある黒マスの数を合わせます。黒マスは辺で隣り合えません。残りの空きマスを一つの輪にします。",
     line: "線",
     shade: "黒マス",

@@ -74,9 +74,11 @@ const kindTags = {
 
 const gridAliases: Partial<Record<keyof typeof gridNames, readonly string[]>> = {
   akari: ["Light Up"],
+  juosan: ["じゅうおうさん"],
   loop: ["Slitherlink"],
+  yajilin: ["やじりん"],
   "cross-sums": ["Kakuro"],
-  regions: ["Fillomino"],
+  regions: ["Fillomino", "フィロミノ"],
 };
 
 const tagsById = new Map<string, KazuTag>(TAGS.map((tag) => [tag.id, tag]));

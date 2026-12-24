@@ -95,7 +95,10 @@ describe("finding puzzle kinds", () => {
     expect(ids(findKazuPuzzles("Sudoku"))[0]).toBe("number-place");
     expect(ids(findKazuPuzzles("Slitherlink"))).toEqual(["loop"]);
     expect(ids(findKazuPuzzles("sudoku sum-cages"))).toEqual(["sum-cages"]);
-    expect(ids(findKazuPuzzles("やじりん single loop"))).toEqual(["yajilin"]);
+    expect(ids(findKazuPuzzles("ヤジリン single loop"))).toEqual(["yajilin"]);
+    expect(ids(findKazuPuzzles("やじりん"))).toEqual(["yajilin"]);
+    expect(ids(findKazuPuzzles("縦横さん"))).toEqual(["juosan"]);
+    expect(ids(findKazuPuzzles("フィルオミノ"))).toEqual(["regions"]);
   });
 
   it("combines a text query with any of the requested tags", () => {
