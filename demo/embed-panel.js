@@ -37,7 +37,6 @@ const panel = document.getElementById("embed-panel");
 const seed = document.getElementById("embed-seed");
 const grids = document.getElementById("embed-grid");
 const levels = document.getElementById("embed-level");
-const header = document.querySelector("kazoku-page-header");
 const names = Object.fromEntries(findKazuPuzzles("").map((puzzle) => [puzzle.id, puzzle]));
 const lang = () => (document.documentElement.lang === "ja" ? "ja" : "en");
 let choices = { ...USUAL };
@@ -147,14 +146,6 @@ function follow() {
   const page = JSON.parse(said);
   choices = fitted({ ...USUAL, ...page });
   seed.value = String(choices.seed);
-  // The page that holds many puzzles names the chosen one in its header line.
-  if (document.getElementById("kinds") && header) {
-    const { en, ja } = names[choices.puzzle];
-    header.texts = {
-      en: { name: "Kazu 数", what: en, description: header.getAttribute("description") },
-      ja: { name: "数 Kazu", what: ja, description: header.getAttribute("description-ja") },
-    };
-  }
   refresh();
 }
 

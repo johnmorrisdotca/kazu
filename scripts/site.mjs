@@ -12,6 +12,7 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
@@ -52,14 +53,15 @@ const headerOf = (what, whatJa) => ({
   },
 });
 const names = Object.fromEntries(findKazuPuzzles("").map((puzzle) => [puzzle.id, puzzle]));
-const credits = () =>
-  pageCreditsHtml(
-    {
-      en: ["Every puzzle is made by the package itself (MIT); no published puzzle grids are used."],
-      ja: ["どの問題もこのパッケージ（MITライセンス）で作っています。ほかで公開された問題は使っていません。"],
-    },
-    { href: "https://github.com/johnmorrisdotca/kazu/blob/main/LICENSE" },
-  );
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const cards = process.env.FAMILY_CARDS;
+const footer = familyFooter({
+  id,
+  credits: credits.en,
+  creditsJa: credits.ja,
+  creditsHref: "https://github.com/johnmorrisdotca/kazu/blob/main/LICENSE",
+  cards,
+});
 // The panel is written once, in the first page; the twelve puzzle pages carry the same section.
 const panel = /<section class="more" aria-labelledby="embed-title">[\s\S]*?<\/section>/.exec(
   readFileSync("demo/index.html", "utf8"),
@@ -73,8 +75,8 @@ const panelScripts = `${scripts}
 // A page is its file in demo/, with each <!-- family:key -->, <!--family-key--> and <!--frame:key--> replaced by the text given for it.
 const filled = (file, parts) =>
   readFileSync(`demo/${file}`, "utf8")
-    .replace(/<!--(?: ?family:|family-)([A-Za-z]+) ?-->/g, (_match, key) => parts[key])
-    .replace(/<!--frame:([a-z]+)-->/g, (_match, key) => parts[`frame-${key}`]);
+    .replace(/<!--(?: ?family:|family-)([A-Za-z]+) ?-->/g, (match, key) => parts[key] ?? match)
+    .replace(/<!--frame:([a-z]+)-->/g, (_match, key) => parts[`frame-${key}`] ?? "");
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
@@ -83,9 +85,8 @@ writeFileSync(
   "site/family.css",
   `${readFileSync(familyCssPath(), "utf8").trimEnd()}
 
-:root { --muted: #646860; }
-:where(aside, .masyu-intro, .yajilin-intro) :is(button, input, select) { background-color: var(--surface); }
-kazoku-page-header { margin-bottom: 12px; }
+:where(aside, .masyu-intro, .yajilin-intro) :is(input, select) { background-color: var(--surface); }
+.fam-site { overflow: clip; }
 .embed-options { display: grid; gap: 8px; }
 .embed-options .fam-row { gap: 8px 14px; }
 .embed-options fieldset { min-inline-size: 0; margin: 0; }
@@ -95,31 +96,32 @@ kazoku-page-header { margin-bottom: 12px; }
 cpSync("dist", "site/dist", { recursive: true });
 writeFileSync(
   "site/index.html",
-  filled("index.html", {
-    head: familyHead({
-      id,
-      title: "Kazu 数 — Sudoku and grid number puzzles",
-      description:
-        "Play six number puzzles in your browser: Sudoku (4×4 to a 25×25 Colossus), Jigsaw, Diagonal and Killer Sudoku, Futoshiki and Skyscrapers. Pencil marks, hints that say why, undo and a clock. Free and open source, in English and Japanese.",
-      ogTitle: "Kazu 数 — Sudoku and grid number puzzles",
-      ogDescription: "Sudoku, Killer Sudoku, Futoshiki, Skyscrapers and more. Every puzzle has exactly one answer.",
+  withFamilyTabs(
+    filled("index.html", {
+      head: familyHead({
+        id,
+        title: "Kazu 数 — Sudoku and grid number puzzles",
+        description:
+          "Play six number puzzles in your browser: Sudoku (4×4 to a 25×25 Colossus), Jigsaw, Diagonal and Killer Sudoku, Futoshiki and Skyscrapers. Pencil marks, hints that say why, undo and a clock. Free and open source, in English and Japanese.",
+        ogTitle: "Kazu 数 — Sudoku and grid number puzzles",
+        ogDescription: "Sudoku, Killer Sudoku, Futoshiki, Skyscrapers and more. Every puzzle has exactly one answer.",
+      }),
+      thumbnail: thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
+      icon: ICON,
+      header: familyHeader({
+        id,
+        links: [
+          { href: "docs/index.html", say: "pageDocs" },
+          { href: "api.html", say: "pageApi" },
+        ],
+      }),
+      unreviewed: familyUnreviewed({ id }),
+      uses: uses.map((line) => `<li><code>${escapeHtml(line)}</code></li>`).join("\n          "),
+      footer,
+      script: panelScripts,
     }),
-    thumbnail: thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
-    icon: ICON,
-    header: familyHeader({
-      id,
-      links: [
-        { href: "docs/index.html", say: "pageDocs" },
-        { href: "api.html", say: "pageApi" },
-      ],
-    }),
-    unreviewed: familyUnreviewed({ id }),
-    uses: uses.map((line) => `<li><code>${escapeHtml(line)}</code></li>`).join("\n          "),
-    footer: familyFooter({ id }),
-    script: panelScripts,
-    "frame-header": pageHeaderHtml(headerOf("Sudoku and grid number puzzles", "ナンプレなどの数字パズル")),
-    "frame-credits": credits(),
-  }),
+    { id, api: "api.html", cards },
+  ),
 );
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
@@ -143,7 +145,7 @@ writeFileSync(
         description: "Kazu パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
       },
     }),
-    credits: credits(),
+    footer,
   }),
 );
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
@@ -173,12 +175,11 @@ for (const game of [
           { href: "api.html", say: "pageApi" },
         ],
       }),
-      footer: familyFooter({ id }),
+      footer,
       unreviewed: familyUnreviewed({ id }),
       script: panelScripts,
       panel,
       "frame-header": pageHeaderHtml(headerOf(names[game].en, names[game].ja)),
-      "frame-credits": credits(),
     }),
   );
 }
@@ -202,7 +203,7 @@ const builderParts = {
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: scripts,
   "frame-header": pageHeaderHtml({
     en: {
@@ -216,7 +217,6 @@ const builderParts = {
       description: "数字のパズルを選んで、表示を確認し、埋め込みコードをコピーできます。",
     },
   }),
-  "frame-credits": credits(),
 };
 writeFileSync("site/builder.html", filled("builder.html", builderParts));
 writeFileSync(

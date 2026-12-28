@@ -3,7 +3,10 @@
 // on a settings panel, kept on this device between visits, and spoken in the language the header's chooser picks.
 // The page itself only chooses a puzzle and hands the settings on.
 
+import { AKARI_STRINGS } from "./dist/akari-strings.js";
+import { CROSS_SUMS_STRINGS } from "./dist/cross-sums-strings.js";
 import { KAZU_NAMES, KAZU_SIZE_NAMES } from "./dist/draw-entry.js";
+import { HITORI_STRINGS } from "./dist/hitori-strings.js";
 import {
   findKazuPuzzles,
   freshKazuSeed,
@@ -15,7 +18,32 @@ import {
   KAZU_PUZZLE_KINDS,
   KAZU_SPECS,
 } from "./dist/index.js";
+import { JUOSAN_STRINGS } from "./dist/juosan-strings.js";
+import { LOOP_STRINGS } from "./dist/loop-strings.js";
+import { MASYU_STRINGS } from "./dist/masyu-strings.js";
+import { NURIKABE_STRINGS } from "./dist/nurikabe-strings.js";
 import { mountKazu } from "./dist/play-entry.js";
+import { REGIONS_STRINGS } from "./dist/regions-strings.js";
+import { RIPPLE_STRINGS } from "./dist/ripple-strings.js";
+import { SHIKAKU_STRINGS } from "./dist/shikaku-strings.js";
+import { KAZU_STRINGS } from "./dist/strings.js";
+import { YAJILIN_STRINGS } from "./dist/yajilin-strings.js";
+import { heyawakeWords } from "./heyawake-words.js";
+
+const puzzles = Object.fromEntries(KAZU_PUZZLE_KINDS.map((puzzle) => [puzzle.id, puzzle]));
+const players = {
+  akari: AKARI_STRINGS,
+  "cross-sums": CROSS_SUMS_STRINGS,
+  hitori: HITORI_STRINGS,
+  juosan: JUOSAN_STRINGS,
+  loop: LOOP_STRINGS,
+  masyu: MASYU_STRINGS,
+  nurikabe: NURIKABE_STRINGS,
+  regions: REGIONS_STRINGS,
+  ripple: RIPPLE_STRINGS,
+  shikaku: SHIKAKU_STRINGS,
+  yajilin: YAJILIN_STRINGS,
+};
 
 // The page's own words, in the two languages it speaks. Set as text, never as HTML.
 const WORDS = {
@@ -42,11 +70,20 @@ const WORDS = {
     peers: "Highlight",
     on: "On",
     off: "Off",
+    juosan: [
+      "Put a horizontal or vertical mark in each cell.",
+      "Each clue gives the difference between the two counts in its region.",
+      "Never stack three horizontal marks in a column or put three vertical marks side by side in a row.",
+    ],
+    regions: "Choose a cell, select a number and press Enter.",
+    line: "Tap two neighbouring cells to draw a line between them.",
+    yajilin: "Use Shade to mark a cell and Line to join two neighbouring cells.",
+    heyawake: "Tap a cell to cycle through black, white and blank.",
     rulesTitle: (name) => `How ${name} is played`,
     alsoKnown: (names) => (names.length === 0 ? "" : `Also known as ${names.join(", ")}.`),
     moreTitle: "Using it",
     moreText:
-      "The board above is the package itself: the generator, the rules, the hint and the drawing. Each line below is all it takes.",
+      "The package makes each puzzle, checks the rules, gives hints and draws the board. Each line below is all it takes.",
     tagTitle: "As a tag",
     tagText:
       "The same board in one element, with no framework: a Killer Sudoku made from a seed, asked to point at the hint instead of filling it in.",
@@ -79,11 +116,21 @@ const WORDS = {
     peers: "ハイライト",
     on: "あり",
     off: "なし",
+    juosan: [
+      "各マスに横線か縦線を入れます。",
+      "陣地の数字は、横線と縦線の本数の差です。",
+      "横線を縦に、縦線を横に、3本以上続けて並べてはいけません。",
+    ],
+    crossSums: "矢印キーでマスを選び、数字キーか画面の数字を押して入力します。Pキーでメモのオンとオフを切り替えます。",
+    regions: "マスを選び、数字を選んで「入力」を押します。",
+    line: "隣り合うマスを順に押すと、その間に線が引けます。",
+    yajilin: "「黒マス」でマスを黒くし、「線」で隣り合うマスをつなぎます。",
+    heyawake: "マスを押すたびに、黒、白、空欄の順に切り替わります。",
     rulesTitle: (name) => `${name}の遊び方`,
     alsoKnown: (names) => (names.length === 0 ? "" : `別名：${names.join("、")}。`),
     moreTitle: "使い方",
     moreText:
-      "上の盤面は、このパッケージそのもの（問題の作成、ルール、ヒント、描画）で動いています。下の各行がそれぞれ必要なコードのすべてです。",
+      "このパッケージが問題を作り、ルールに合っているかを確かめ、ヒントを出して盤面を描きます。下の各行がそれぞれ必要なコードのすべてです。",
     tagTitle: "タグとして",
     tagText:
       "同じ盤面を、フレームワークなしの一つの要素で。シードから作ったサムナンプレで、ヒントは数字を入れず、指すだけにしています。",
@@ -150,6 +197,7 @@ const keep = () => write({ kind, sizes, level, seed, size, play, progress });
 const puzzleKey = () => `${kind}/${size}/${level}/${seed}`;
 
 const host = document.getElementById("board");
+let ruleKind = kind;
 const puzzleQuery = document.getElementById("puzzle-query");
 
 function renderPuzzleMatches() {
@@ -158,6 +206,7 @@ function renderPuzzleMatches() {
   document.getElementById("puzzle-matches").replaceChildren(
     ...matches.map(({ id, ...puzzle }) => {
       const link = document.createElement("a");
+      link.className = "fam-chip";
       link.href = KAZU_KINDS.includes(id) ? `?kind=${id}` : `${id}.html`;
       link.textContent = puzzle[language.lang];
       const item = document.createElement("li");
@@ -165,6 +214,10 @@ function renderPuzzleMatches() {
       return item;
     }),
   );
+}
+
+function chip(button) {
+  button.className = "fam-chip";
 }
 
 function seg(parent, items, chosen, choose, labelOf, extra) {
@@ -195,12 +248,14 @@ function label(main, sub) {
 
 function settings() {
   const lang = language.lang;
+  document.getElementById("puzzle-title").textContent = KAZU_NAMES[kind][lang];
   seg(
     document.getElementById("kinds"),
     KAZU_KINDS,
     kind,
     (value) => choose({ kind: value }),
     (value) => label(KAZU_NAMES[value][lang]),
+    chip,
   );
   seg(
     document.getElementById("sizes"),
@@ -247,20 +302,57 @@ function settings() {
   document.getElementById("seed").textContent = say("seed", seed);
 }
 
+function ruleLines(id, lang) {
+  const tap = KAZU_STRINGS[lang].tap;
+  if (KAZU_NAMES[id]) return [...KAZU_NAMES[id].rules[lang], tap];
+  if (id === "heyawake") return [...heyawakeWords[lang].rules, say("heyawake")];
+
+  const lines = players[id][lang].help.split(/(?<=\.) |(?<=。)/);
+  if (id === "juosan") return [...say("juosan"), ...lines];
+  if (id === "cross-sums" && lang === "ja") lines.splice(2, 1, ...say("crossSums").split(/(?<=。)/));
+  if (id === "regions") lines.splice(3, 0, say("regions"));
+  if (id === "masyu") lines.push(say("line"));
+  if (id === "yajilin") lines.push(say("yajilin"));
+  if (id === "ripple") lines.push(tap);
+  return lines;
+}
+
 function rules() {
   const lang = language.lang;
-  const info = KAZU_NAMES[kind];
-  document.getElementById("rules-title").textContent = say("rulesTitle", info[lang]);
-  document.getElementById("rules-tagline").textContent = info.tagline[lang];
+  const info = KAZU_NAMES[ruleKind];
+  const puzzle = puzzles[ruleKind];
+  document.getElementById("rules-title").textContent = say("rulesTitle", puzzle[lang]);
+  document.getElementById("rules-tagline").textContent = info?.tagline[lang] ?? "";
   document.getElementById("rules-list").replaceChildren(
-    ...info.rules[lang].map((line) => {
+    ...ruleLines(ruleKind, lang).map((line) => {
       const item = document.createElement("li");
       item.textContent = line;
       return item;
     }),
   );
-  document.getElementById("rules-origin").textContent =
-    `${info.origin[lang]} ${say("alsoKnown", info.alsoKnownAs)}`.trim();
+  document.getElementById("rules-origin").textContent = info
+    ? `${info.origin[lang]} ${say("alsoKnown", info.alsoKnownAs)}`.trim()
+    : "";
+}
+
+function renderRulePicker() {
+  const picker = document.getElementById("rule-kinds");
+  picker.setAttribute("aria-label", say("puzzle"));
+  seg(
+    picker,
+    Object.keys(puzzles),
+    ruleKind,
+    (id) => {
+      ruleKind = id;
+      for (const button of picker.children) {
+        button.setAttribute("aria-pressed", String(button.dataset.value === ruleKind));
+      }
+      rules();
+    },
+    (id) => puzzles[id][language.lang],
+    chip,
+  );
+  rules();
 }
 
 function renderGridPuzzles() {
@@ -276,7 +368,7 @@ function render() {
   language.say();
   settings();
   renderGridPuzzles();
-  rules();
+  renderRulePicker();
   renderPuzzleMatches();
 }
 
@@ -337,6 +429,7 @@ function choose(next) {
   if (next.kind !== undefined) {
     sizes[kind] = size;
     kind = next.kind;
+    ruleKind = kind;
     size = KAZU_SPECS[kind].sizes.includes(sizes[kind]) ? sizes[kind] : KAZU_SPECS[kind].defaultSize;
   }
   if (next.size !== undefined) {

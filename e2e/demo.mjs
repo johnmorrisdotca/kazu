@@ -31,6 +31,10 @@ export async function serve(page) {
       contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
     });
   });
+  // Use the local thumbnail for the family's lazy images during offline tests.
+  await page.route("https://johnmorrisdotca.github.io/kazoku-ui/cards/**", (route) =>
+    route.fulfill({ path: join(site, "thumbnail.png") }),
+  );
 }
 
 /** Collect anything the page complains of. */

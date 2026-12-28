@@ -23,8 +23,9 @@ const emptyCells = (m) => m.printed.flatMap((value, index) => (value === 0 ? [in
 
 test("the puzzle finder opens standalone and number puzzle kinds by mechanic", async ({ page }) => {
   const errors = await open(page, "?lang=en");
-  await page.getByText("Find puzzles", { exact: true }).click();
+  await expect(page.getByText("Find puzzles", { exact: true })).toBeVisible();
   const query = page.getByLabel("Name or mechanic");
+  await expect(query).toBeVisible();
   const results = page.locator("#puzzle-matches");
   const links = results.getByRole("link");
   await query.fill("single loop");

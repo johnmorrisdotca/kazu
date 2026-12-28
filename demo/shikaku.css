@@ -1,8 +1,4 @@
 /* Shikaku's own layout, after the unchanged family.css. */
-:root {
-  --intro-room: 8rem;
-  --intro-room-wide: 5rem;
-}
 .layout {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -31,14 +27,8 @@
   width: 100%;
   justify-content: flex-start;
 }
-.text-button {
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  min-height: 44px;
-  padding: 0 12px;
-  background: var(--surface);
+#share {
   margin-top: 12px;
-  font-size: 0.85rem;
 }
 #notice,
 #unique {
