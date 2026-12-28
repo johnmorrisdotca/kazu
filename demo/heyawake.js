@@ -1,5 +1,6 @@
 import { decodeHeyawake, encodeHeyawake, generateHeyawake } from "./dist/heyawake-entry.js";
 import { mountHeyawake } from "./dist/heyawake-play-entry.js";
+import { heyawakeWords as words } from "./heyawake-words.js";
 
 const get = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -8,65 +9,6 @@ let language = params.get("lang") === "ja" ? "ja" : "en";
 let activeSettings = null;
 let started = Date.now();
 let stopped = null;
-const words = {
-  en: {
-    title: "Heyawake",
-    field: "Your puzzle",
-    width: "Width",
-    height: "Height",
-    level: "Clue mix",
-    material: "Board material",
-    pieces: "Marks",
-    seed: "Seed",
-    newPuzzle: "New puzzle →",
-    share: "Share puzzle",
-    unique: "Generated puzzles are returned only after a unique answer is proved.",
-    progress: "Making a puzzle…",
-    copied: "Puzzle link copied.",
-    failed: "Could not prove this puzzle unique. Try another seed or a smaller board.",
-    levels: ["More clues", "Mixed", "Fewer clues"],
-    materials: ["Ivory", "Wood", "Slate"],
-    piecesList: ["Ink", "Tiles"],
-    rulesTitle: "Rules",
-    rules: [
-      "Numbered rooms contain that many black cells; unnumbered rooms have no count.",
-      "Black cells do not touch horizontally or vertically.",
-      "All white cells form one orthogonally connected group.",
-      "A straight uninterrupted white run may span at most two rooms.",
-    ],
-    rulesLink: "Nikoli's Heyawake rules",
-    generated: ". These puzzles are generated here; no published puzzle grids are used.",
-  },
-  ja: {
-    title: "へやわけ",
-    field: "あなたの問題",
-    width: "幅",
-    height: "高さ",
-    level: "ヒントの数",
-    material: "盤の素材",
-    pieces: "印",
-    seed: "シード",
-    newPuzzle: "新しい問題 →",
-    share: "問題を共有",
-    unique: "答えが一つだと確かめた問題だけを表示します。",
-    progress: "問題を作っています…",
-    copied: "リンクをコピーしました。",
-    failed: "答えが一つだと確かめられませんでした。別のシードか小さい盤を試してください。",
-    levels: ["多め", "混合", "少なめ"],
-    materials: ["象牙色", "木", "石板"],
-    piecesList: ["インク", "タイル"],
-    rulesTitle: "ルール",
-    rules: [
-      "数字のある部屋では、その数だけ黒マスを塗ります。数字のない部屋は、いくつでもかまいません。",
-      "黒マスは、たてやよこに隣り合ってはいけません。",
-      "白マスは、すべてたてよこにひとつながりになるようにします。",
-      "一直線に続く白マスは、3つ以上の部屋にまたがってはいけません。",
-    ],
-    rulesLink: "ニコリの「へやわけ」のルール（英語）",
-    generated: "。問題はこのページで作っています。ほかで公開された問題は使っていません。",
-  },
-};
-
 function translate() {
   const w = words[language];
   document.documentElement.lang = language;

@@ -4,6 +4,14 @@ import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
+async function pageLink(page, name) {
+  const desktop = page.locator("header nav > a");
+  if (await desktop.first().isVisible()) return desktop.filter({ hasText: name });
+  const menu = page.locator("header kazoku-menu.fam-menu");
+  await menu.locator("button.opener").click();
+  return menu.getByRole("link", { name, exact: true });
+}
+
 async function serve(page) {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -37,17 +45,20 @@ for (const path of [
   test(`Docs follows the selected language on ${path}`, async ({ page }) => {
     const errors = await serve(page);
     await page.goto(`${path}?lang=ja&seed=42`);
-    const docs = page.locator('[data-say="pageDocs"]');
+    const docs = await pageLink(page, "ドキュメント");
+    await expect(docs).toBeVisible();
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
+    await page.keyboard.press("Escape");
     await page.locator("header kazoku-language-picker button.opener").click();
     await page.locator('kazoku-language-picker button[data-v="en"]').click();
     await page.keyboard.press("Escape");
-    await expect(docs).toHaveAttribute("href", "docs/index.html");
+    await expect(await pageLink(page, "Docs")).toHaveAttribute("href", "docs/index.html");
+    await page.keyboard.press("Escape");
     await page.locator("header kazoku-language-picker button.opener").click();
     await page.locator('kazoku-language-picker button[data-v="ja"]').click();
     await page.keyboard.press("Escape");
-    await docs.click();
+    await (await pageLink(page, "ドキュメント")).click();
     await expect(page).toHaveURL("/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     expect(errors).toEqual([]);
@@ -56,15 +67,15 @@ for (const path of [
 test("API anchors lead through a reference and back to the native table", async ({ page }) => {
   const errors = await serve(page);
   await page.goto("/api.html");
-  await expect(page.locator("h1")).toHaveText("Kazu API: every export");
+  await expect(page.locator("main h1")).toHaveText("Kazu API: every export");
   expect(await page.locator("article[id]").count()).toBeGreaterThan(500);
   await page.locator("#main-generateKazu h3 a").click();
-  await expect(page.locator("h1")).toContainText("generateKazu");
+  await expect(page.locator("main h1")).toContainText("generateKazu");
   await expect(page.locator("main")).toContainText("kind");
   await page.locator("header .lang-opener").click();
   await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-  await page.getByRole("link", { name: "デモ", exact: true }).click();
+  await (await pageLink(page, "デモ")).click();
   await expect(page.locator("#board svg")).toBeVisible();
   expect(errors).toEqual([]);
 });

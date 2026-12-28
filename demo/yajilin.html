@@ -13,10 +13,10 @@
       <section class="yajilin-intro">
         <p id="intro"></p>
         <form id="setup">
-          <label><span id="seed-label">Seed</span><input id="seed" type="number" min="1" max="2147483647" value="1"></label>
-          <label><span id="material-label">Board</span><select id="material"><option value="ivory">Ivory</option><option value="wood">Wood</option><option value="slate">Slate</option></select></label>
-          <label><span id="pieces-label">Clues</span><select id="pieces"><option value="plain">Plain</option><option value="tiles">Tiles</option></select></label>
-          <button class="fam-button" type="submit" id="new">New puzzle</button>
+          <label class="fam-row"><span id="seed-label">Seed</span><input class="fam-field" id="seed" type="number" min="1" max="2147483647" value="1"></label>
+          <label class="fam-row"><span id="material-label">Board</span><select class="fam-field" id="material"><option value="ivory">Ivory</option><option value="wood">Wood</option><option value="slate">Slate</option></select></label>
+          <label class="fam-row"><span id="pieces-label">Clues</span><select class="fam-field" id="pieces"><option value="plain">Plain</option><option value="tiles">Tiles</option></select></label>
+          <button data-primary="true" class="fam-button" type="submit" id="new">New puzzle</button>
         </form>
         <p id="notice" role="status"></p>
       </section>

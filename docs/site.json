@@ -4,6 +4,10 @@
     "en": "Generate checked Sudoku and logic puzzles, read native rules and hints, and draw or embed playable boards.",
     "ja": "検証済みの数独や論理パズルを作り、標準の規則とヒントを読み、盤を描いたり埋め込んだりできます。"
   },
+  "credits": {
+    "en": "Every puzzle is made by the package itself (MIT); no published puzzle grids are used.",
+    "ja": "どの問題もこのパッケージ（MITライセンス）で作っています。ほかで公開された問題は使っていません。"
+  },
   "name": {
     "en": "Kazu is the Japanese word 数 for number.",
     "ja": "「数」は数字を表す言葉です。"

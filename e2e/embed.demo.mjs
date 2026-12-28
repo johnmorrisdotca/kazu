@@ -34,26 +34,29 @@ const PLAYERS = [
 
 test("the page says what it is, names the chosen puzzle and has a credit line", async ({ page }) => {
   const errors = await open(page, "/?lang=en&seed=42");
-  const header = page.locator("kazoku-page-header");
-  await expect(page.locator("header .intro")).toContainText(
-    "Sudoku and grid number puzzles, each with exactly one answer.",
-  );
-  await expect(header).toContainText("Kazu 数: Sudoku");
+  const header = page.locator("header .intro");
+  await expect(header.locator("h1")).toHaveText("Kazu 数");
+  await expect(header.locator(".slogan")).toHaveText("Sudoku and its number-puzzle cousins.");
+  await expect(header).toContainText("Sudoku and grid number puzzles, each with exactly one answer.");
+  await expect(page.locator("#puzzle-title")).toHaveText("Sudoku");
   await page.getByTestId("kinds").locator('[data-value="towers"]').click();
-  await expect(header).toContainText("Skyscrapers");
-  await expect(page.locator("kazoku-page-credits")).toContainText("no published puzzle grids are used");
+  await expect(page.locator("#puzzle-title")).toHaveText("Skyscrapers");
+  await expect(page.locator("footer.fam-foot")).toContainText("no published puzzle grids are used");
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
 
 test("Put it in your page: the choices reach the code, the picture and the embed page", async ({ page }) => {
   const errors = await open(page, "/?lang=en&seed=42");
+  await page.locator("[data-family-tabs] #tab-use").click();
   const panel = panelOf(page);
   await panel.scrollIntoViewIfNeeded();
   const code = panel.locator('[part="code"]');
   await expect(code).toContainText('kind="number-place"');
   await expect(panel.locator("kazu-board svg.kazu")).toBeVisible();
+  await page.locator("[data-family-tabs] #tab-play").click();
   await page.getByTestId("kinds").locator('[data-value="towers"]').click();
+  await page.locator("[data-family-tabs] #tab-use").click();
   await expect(code).toContainText('kind="towers"');
   // The picture is drawn when it comes into view, and choosing a puzzle above took the page back up.
   await panel.locator('[part="preview"]').scrollIntoViewIfNeeded();
@@ -68,6 +71,7 @@ test("Put it in your page: the choices reach the code, the picture and the embed
 test("Put it in your page works for each of the twelve puzzles with a player", async ({ page }) => {
   test.setTimeout(180_000);
   const errors = await open(page, "/?lang=en&seed=42");
+  await page.locator("[data-family-tabs] #tab-use").click();
   const panel = panelOf(page);
   await panel.scrollIntoViewIfNeeded();
   const code = panel.locator('[part="code"]');
@@ -86,7 +90,9 @@ test("a puzzle's own page starts the panel with that puzzle", async ({ page }) =
   const panel = panelOf(page);
   await panel.scrollIntoViewIfNeeded();
   await expect(panel.locator('[part="code"]')).toContainText("mountShikaku");
+  await expect(page.locator("header h1")).toHaveText("Kazu 数");
   await expect(page.locator("kazoku-page-header")).toContainText("Shikaku");
+  await expect(page.locator("footer.fam-foot")).toContainText("no published puzzle grids are used");
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });

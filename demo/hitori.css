@@ -4,6 +4,9 @@
   gap: 24px;
   align-items: start;
 }
+aside .fam-row {
+  margin-bottom: 8px;
+}
 .panel {
   padding: 20px;
   border-radius: 16px;
@@ -17,6 +20,10 @@
 }
 .panel .kh-root {
   max-width: 560px;
+}
+.panel .kh-status,
+.panel .kh-help {
+  color: var(--felt-ink);
 }
 @media (max-width: 720px) {
   .layout {
