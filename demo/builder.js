@@ -184,6 +184,7 @@ function problem(settings) {
 }
 const panel = document.getElementById("bld-embed");
 const copy = panel.shadowRoot.querySelector('[part="copy"]');
+const open = panel.shadowRoot.querySelector('[part="open"]');
 const builder = familyEmbedBuilder({
   id: "kazu",
   packageName: "@johnmorrisdotca/kazu",
@@ -208,10 +209,16 @@ const builder = familyEmbedBuilder({
       height: (settings) => heights[key(settings)] ?? { small: 780, medium: 940, large: 1100 }[settings.size] ?? 940,
     },
   },
-  code: ({ maker, format, settings }) => {
-    if (problem(settings) !== null) return null;
-    if ((format === "iframe" || format === "url") && settings.lang === undefined)
-      return builder.codeFor(maker, format, options, { ...settings, lang: page.lang });
+  code: ({ maker, format, list, settings, embedAddress }) => {
+    // The shared builder sets Open before it generates the selected tab.
+    if (problem(settings) !== null) {
+      panel.openHref = "";
+      return null;
+    }
+    const frameSettings = settings.lang === undefined ? { ...settings, lang: page.lang } : settings;
+    panel.openHref = embedAddress(list, frameSettings, maker);
+    if ((format === "iframe" || format === "url") && frameSettings !== settings)
+      return builder.codeFor(maker, format, list, frameSettings);
     return undefined;
   },
 });
@@ -246,9 +253,10 @@ mounted = builder.mount({
     };
   },
 });
-// A click can finish a pending edit after the browser has already pressed Copy.
+// A click can finish a pending edit after the browser has already pressed Copy or Open.
 panel.addEventListener("click", (event) => {
   if (copy.disabled && event.composedPath().includes(copy)) event.stopPropagation();
+  if (open.hidden && event.composedPath().includes(open)) event.preventDefault();
 }, true);
 globalThis.document.getElementById("bld-groups").addEventListener("click", (event) => {
   if (!event.target.closest("#opt-kind button")) return;

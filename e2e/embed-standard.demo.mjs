@@ -11,19 +11,19 @@ test("the shared number-puzzle builder covers options, adjusts incompatible grid
   await expect(page.locator("#bld-stage kazu-board svg")).toBeVisible();
   const panel = page.getByTestId("bld-embed");
   const tabs = panel.getByRole("tab");
-  const formats = [
-    "Custom element",
-    "iframe",
-    "ES module",
-    "React 19",
-    "Vue",
-    "Svelte",
-    "Angular",
-    "Plain HTML",
-    "iframe URL",
-  ];
+  const formats = {
+    "Custom element": '<script type="module" src=',
+    iframe: "<iframe src=",
+    "ES module": 'document.createElement("kazu-board")',
+    "React 19": "export function Example()",
+    Vue: "<script setup>",
+    Svelte: "<script>\n  import ",
+    Angular: "@Component({",
+    "Plain HTML": '<script type="module" src=',
+    "iframe URL": /^https:\/\/johnmorrisdotca\.github\.io\/kazu\/embed\/\?/,
+  };
   await expect(tabs).toHaveCount(9);
-  await expect(tabs).toHaveText(formats);
+  await expect(tabs).toHaveText(Object.keys(formats));
   await expect(panel.getByRole("button")).toHaveCount(3);
   for (const name of ["Copy code", "Copy a link to this puzzle", "Start again"])
     await expect(panel.getByRole("button", { name, exact: true })).toBeVisible();
@@ -37,11 +37,11 @@ test("the shared number-puzzle builder covers options, adjusts incompatible grid
   await expect(panel.locator('[part="size"]')).toBeHidden();
   await expect(page.locator("#bld-groups [data-option]")).toHaveCount(18);
   await expect(page.locator("#opt-kind button")).toHaveCount(6);
-  for (const name of formats) {
+  for (const [name, snippet] of Object.entries(formats)) {
     const tab = panel.getByRole("tab", { name, exact: true });
     await tab.click();
     await expect(tab).toHaveAttribute("aria-selected", "true");
-    await expect(panel.locator('[part="code"]')).not.toHaveText("");
+    await expect(panel.locator('[part="code"]')).toContainText(snippet);
   }
   await page
     .locator("#bld-groups details")
@@ -71,6 +71,11 @@ test("the shared number-puzzle builder covers options, adjusts incompatible grid
   await expect(panel.locator('[part="copy"]')).toHaveText("コードをコピー");
   await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/index.html");
   await expect(panel.locator('[part="credits"]')).toContainText("ライセンス");
+  await page.locator('#opt-lang [data-value=""]').click();
+  await expect(page.locator('#bld-stage [data-action="hint"]')).toHaveText("ヒント");
+  const address = "embed/?kind=towers&grid=5&seed=1&lang=ja";
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", address);
+  await expect(panel.locator('[part="code"]')).toHaveText(`https://johnmorrisdotca.github.io/kazu/${address}`);
   await panel.getByTestId("bld-reset").click();
   await expect(page.locator("#bld-stage kazu-board svg")).toHaveAttribute("data-kind", "number-place");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -276,15 +281,21 @@ test("Copy uses the latest typed choices before the preview debounce finishes", 
       details.open = true;
     });
   await page.locator('[data-option="seed"] input[type="number"]').fill("7");
-  const copy = page.getByTestId("bld-embed").locator('[part="copy"]');
+  const panel = page.getByTestId("bld-embed");
+  const copy = panel.locator('[part="copy"]');
+  const open = panel.locator('[part="open"]');
   await copy.evaluate((button) => button.click());
   await expect.poll(() => page.evaluate(() => window.copiedText)).toContain('seed="7"');
   const copied = await page.evaluate(() => window.copiedText);
   await page.locator('[data-option="daily"] input').fill("2026-02-30");
   await copy.evaluate((button) => button.click());
   await expect(copy).toBeDisabled();
+  await expect(open).toBeHidden();
+  await expect(open).not.toHaveAttribute("href", /./);
   await expect(page.locator("#bld-note")).toContainText("UTC date");
   expect(await page.evaluate(() => window.copiedText)).toBe(copied);
   await page.locator('[data-option="daily"] input').fill("");
   await expect(copy).toBeEnabled();
+  await expect(open).toBeVisible();
+  await expect(open).toHaveAttribute("href", "embed/?kind=number-place&grid=9&seed=7&lang=en");
 });
