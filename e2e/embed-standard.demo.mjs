@@ -9,9 +9,39 @@ test("the shared number-puzzle builder covers options, adjusts incompatible grid
   await serve(page);
   await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage kazu-board svg")).toBeVisible();
-  for (const format of ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
-    await page.locator(`#bld-formats [data-format="${format}"]`).click();
-    await expect(page.locator("#bld-code")).not.toHaveText("");
+  const panel = page.getByTestId("bld-embed");
+  const tabs = panel.getByRole("tab");
+  const formats = [
+    "Custom element",
+    "iframe",
+    "ES module",
+    "React 19",
+    "Vue",
+    "Svelte",
+    "Angular",
+    "Plain HTML",
+    "iframe URL",
+  ];
+  await expect(tabs).toHaveCount(9);
+  await expect(tabs).toHaveText(formats);
+  await expect(panel.getByRole("button")).toHaveCount(3);
+  for (const name of ["Copy code", "Copy a link to this puzzle", "Start again"])
+    await expect(panel.getByRole("button", { name, exact: true })).toBeVisible();
+  await expect(panel.locator('[part="note"]')).toHaveText(
+    "Only choices that differ from the defaults are included in the code.",
+  );
+  await expect(panel.locator('[part="credits"]')).toContainText("MIT");
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/index.html");
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /^embed\/\?.*seed=1/);
+  await expect(panel.locator('[part="preview"]')).toBeHidden();
+  await expect(panel.locator('[part="size"]')).toBeHidden();
+  await expect(page.locator("#bld-groups [data-option]")).toHaveCount(18);
+  await expect(page.locator("#opt-kind button")).toHaveCount(6);
+  for (const name of formats) {
+    const tab = panel.getByRole("tab", { name, exact: true });
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await expect(panel.locator('[part="code"]')).not.toHaveText("");
   }
   await page
     .locator("#bld-groups details")
@@ -22,8 +52,27 @@ test("the shared number-puzzle builder covers options, adjusts incompatible grid
   await page.locator('#opt-kind [data-value="towers"]').click();
   await expect(page.locator("#opt-grid")).toHaveValue("5");
   await expect(page.locator("#bld-stage kazu-board svg")).toHaveAttribute("data-kind", "towers");
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /kind=towers&grid=5/);
+  await expect(panel.locator('[part="code"]')).toContainText("kind=towers");
   await speak(page, "ja");
   await expect(page.locator("#bld-maker-says")).toContainText("パズル");
+  await expect(tabs).toHaveText([
+    "カスタム要素",
+    "iframe",
+    "ESモジュール",
+    "React 19",
+    "Vue",
+    "Svelte",
+    "Angular",
+    "HTML",
+    "iframe URL",
+  ]);
+  await expect(panel.locator('[part="note"]')).toHaveText("初期値と異なる選択だけがコードに含まれます。");
+  await expect(panel.locator('[part="copy"]')).toHaveText("コードをコピー");
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/index.html");
+  await expect(panel.locator('[part="credits"]')).toContainText("ライセンス");
+  await panel.getByTestId("bld-reset").click();
+  await expect(page.locator("#bld-stage kazu-board svg")).toHaveAttribute("data-kind", "number-place");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -143,8 +192,9 @@ test("copied iframe code fits a narrow article and invalid parameters are ignore
   await serve(page);
   await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage kazu-board svg")).toBeVisible();
-  await page.locator('#bld-formats [data-format="iframe"]').click();
-  const code = (await page.locator("#bld-code").textContent())
+  const panel = page.getByTestId("bld-embed");
+  await panel.getByRole("tab", { name: "iframe", exact: true }).click();
+  const code = (await panel.locator('[part="code"]').textContent())
     .replaceAll("https://johnmorrisdotca.github.io/kazu/", `${baseURL}/`)
     .replace('loading="lazy"', "");
   const article = new URL(baseURL);
@@ -184,8 +234,23 @@ test("a copied setup keeps a cleared starter seed and a disabled control", async
   await page.locator("#opt-clock").click();
   await page.locator('[data-option="seed"] input[type="number"]').fill("");
   await expect(page.locator("#opt-clock")).toHaveAttribute("aria-pressed", "false");
+  const panel = page.getByTestId("bld-embed");
+  await panel.getByRole("tab", { name: "React 19" }).click();
+  await page.evaluate(() => {
+    Object.defineProperty(window.navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async (text) => {
+          window.copiedText = text;
+        },
+      },
+    });
+  });
+  await panel.getByTestId("bld-link").click();
+  await expect.poll(() => page.evaluate(() => window.copiedText)).toBe(page.url());
   await page.reload();
   await expect(page.locator("#bld-stage kazu-board svg")).toBeVisible();
+  await expect(panel.getByRole("tab", { name: "React 19" })).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#opt-clock")).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator('[data-option="seed"] input[type="number"]')).toHaveValue("");
 });
@@ -211,10 +276,15 @@ test("Copy uses the latest typed choices before the preview debounce finishes", 
       details.open = true;
     });
   await page.locator('[data-option="seed"] input[type="number"]').fill("7");
-  await page.locator("#bld-copy").evaluate((button) => button.click());
+  const copy = page.getByTestId("bld-embed").locator('[part="copy"]');
+  await copy.evaluate((button) => button.click());
   await expect.poll(() => page.evaluate(() => window.copiedText)).toContain('seed="7"');
   const copied = await page.evaluate(() => window.copiedText);
   await page.locator('[data-option="daily"] input').fill("2026-02-30");
-  await page.locator("#bld-copy").evaluate((button) => button.click());
+  await copy.evaluate((button) => button.click());
+  await expect(copy).toBeDisabled();
+  await expect(page.locator("#bld-note")).toContainText("UTC date");
   expect(await page.evaluate(() => window.copiedText)).toBe(copied);
+  await page.locator('[data-option="daily"] input').fill("");
+  await expect(copy).toBeEnabled();
 });

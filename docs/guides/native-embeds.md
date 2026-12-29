@@ -18,8 +18,12 @@ console.log(board?.detail().progress);board?.destroy();
 
 `mountKazu` returns `null` for an invalid setup. Family mounts use `{board:puzzle}` and their own option/handle types. Destroy every removed mount. SVG drawing is a separate entry; it returns an image rather than installing interactive controls.
 
-## Choose a builder maker
+## Build a puzzle for your page
 
-The [builder](https://johnmorrisdotca.github.io/kazu/builder.html) provides number-grid and dedicated-family makers, fixed/daily seed choices, native assistance and display settings, and copied element/module/frame/framework code. Display `size` is small/medium/large; puzzle dimensions use the maker's own grid fields. Host-only callbacks and structured board/progress inputs are explained in the builder.
+In the [builder](https://johnmorrisdotca.github.io/kazu/builder.html), choose one of six number puzzles and check the preview. Use Grid for the number of cells on each side and Display size for the width on the page. For the same puzzle each time, set a seed or a date. Daily takes priority over Seed.
+
+Under **The code**, choose Custom element, iframe, ES module, React 19, Vue, Svelte, Angular, Plain HTML or iframe URL. **Copy code** copies the selected tab. **Open the embed page** lets you try the puzzle on its own. **Copy a link to this puzzle** saves your choices and the selected tab in a link to the builder. **Start again** restores the starting choices.
+
+For all eighteen puzzles, use **Put it in your page** in the [demo](https://johnmorrisdotca.github.io/kazu/).
 
 Native events retain the original meaning, bubble and cross shadow roots. Frames forward JSON-safe detail; validate origin and the sending frame. A daily seed is resolved at mount time without a rollover timer. [The complete existing contract](../embeds.md) lists reflected properties, precedence, private host choices and frame validation. Every native demo has a Docs link following its selected language.

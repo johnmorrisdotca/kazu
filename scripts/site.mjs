@@ -235,6 +235,12 @@ await bundle({
   stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
   outfile: "site/page-frame.js",
 });
+await bundle({
+  entryPoints: ["demo/builder.js"],
+  outfile: "site/builder.js",
+  allowOverwrite: true,
+  external: ["./dist/*", "./family-embed-builder.js"],
+});
 // The demo's "Put it in your page": kazoku-ui's embed panel, filled with this package's choices and code.
 await bundle({
   entryPoints: ["demo/embed-panel.js"],

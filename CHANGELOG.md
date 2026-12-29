@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The embed builder puts Copy code, Copy a link to this puzzle and Start again together under the nine code tabs. You can also open the puzzle on its own or read the docs from the panel. / 埋め込みビルダーでは、9つのコードのタブの下に「コードをコピー」「このパズルへのリンクをコピー」「最初からやり直す」をまとめました。パネルからパズルだけを開いたり、ドキュメントを読んだりできます。
+
 ## [2.4.3] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
