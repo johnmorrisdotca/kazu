@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-29
+
 ### Changed
 
 - The embed builder puts Copy code, Copy a link to this puzzle and Start again together under the nine code tabs. You can also open the puzzle on its own or read the docs from the panel. / 埋め込みビルダーでは、9つのコードのタブの下に「コードをコピー」「このパズルへのリンクをコピー」「最初からやり直す」をまとめました。パネルからパズルだけを開いたり、ドキュメントを読んだりできます。
