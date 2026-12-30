@@ -254,10 +254,14 @@ mounted = builder.mount({
   },
 });
 // A click can finish a pending edit after the browser has already pressed Copy or Open.
-panel.addEventListener("click", (event) => {
-  if (copy.disabled && event.composedPath().includes(copy)) event.stopPropagation();
-  if (open.hidden && event.composedPath().includes(open)) event.preventDefault();
-}, true);
+panel.addEventListener(
+  "click",
+  (event) => {
+    if (copy.disabled && event.composedPath().includes(copy)) event.stopPropagation();
+    if (open.hidden && event.composedPath().includes(open)) event.preventDefault();
+  },
+  true,
+);
 globalThis.document.getElementById("bld-groups").addEventListener("click", (event) => {
   if (!event.target.closest("#opt-kind button")) return;
   globalThis.queueMicrotask(() => {
