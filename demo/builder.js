@@ -1,3 +1,4 @@
+import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import { KAZU_EMBED_OPTION_KEYS, KazuBoard } from "./dist/element.js";
 import { embedDay } from "./dist/embed-day.js";
 import { isKazuSize, KAZU_KINDS, KAZU_LEVELS, KAZU_SPECS, VERSION } from "./dist/index.js";
@@ -19,6 +20,7 @@ const words = {
     makerBoard: "A board",
     makerBoardSays: "Six number puzzles, each generated from a seed with one answer.",
     copyLink: "Copy a link to this puzzle",
+    credit: "Kazu is open source under the MIT licence.",
     badDay: "Use a real UTC date written YYYY-MM-DD, today or off.",
     badGrid: "Choose a grid supported by this puzzle kind.",
     badSeed: "Choose a whole-number seed in the displayed range.",
@@ -35,6 +37,7 @@ const words = {
     makerBoard: "盤",
     makerBoardSays: "6種類の数のパズルを、答えが1つになるようにシードから作ります。",
     copyLink: "このパズルへのリンクをコピー",
+    credit: "Kazu は MIT ライセンスのオープンソースです。",
     badDay: "実在する日付をYYYY-MM-DD形式で入力するか、todayまたはoffを指定してください。UTCの日付を使います。",
     badGrid: "この種類のパズルに対応する盤の大きさを選んでください。",
     badSeed: "表示された範囲の整数をシードに指定してください。",
@@ -179,6 +182,9 @@ function problem(settings) {
   }
   return isKazuSize(settings.kind ?? "number-place", Number(settings.grid ?? 9)) ? null : "badGrid";
 }
+const panel = document.getElementById("bld-embed");
+const copy = panel.shadowRoot.querySelector('[part="copy"]');
+const open = panel.shadowRoot.querySelector('[part="open"]');
 const builder = familyEmbedBuilder({
   id: "kazu",
   packageName: "@johnmorrisdotca/kazu",
@@ -186,6 +192,7 @@ const builder = familyEmbedBuilder({
   site: "https://johnmorrisdotca.github.io/kazu/",
   title: "Kazu · number puzzle",
   titleJa: "数のパズルの埋め込み",
+  credits: ({ lang }) => words[lang].credit,
   options,
   leftOut,
   groups: { board: { en: "The puzzle", ja: "パズルの設定" } },
@@ -202,10 +209,16 @@ const builder = familyEmbedBuilder({
       height: (settings) => heights[key(settings)] ?? { small: 780, medium: 940, large: 1100 }[settings.size] ?? 940,
     },
   },
-  code: ({ maker, format, settings }) => {
-    if (problem(settings) !== null) return null;
-    if ((format === "iframe" || format === "url") && settings.lang === undefined)
-      return builder.codeFor(maker, format, options, { ...settings, lang: page.lang });
+  code: ({ maker, format, list, settings, embedAddress }) => {
+    // The shared builder sets Open before it generates the selected tab.
+    if (problem(settings) !== null) {
+      panel.openHref = "";
+      return null;
+    }
+    const frameSettings = settings.lang === undefined ? { ...settings, lang: page.lang } : settings;
+    panel.openHref = embedAddress(list, frameSettings, maker);
+    if ((format === "iframe" || format === "url") && frameSettings !== settings)
+      return builder.codeFor(maker, format, list, frameSettings);
     return undefined;
   },
 });
@@ -215,8 +228,10 @@ mounted = builder.mount({
   language: () => page,
   initial: { board: { kind: "number-place", grid: "9", seed: 1, size: "medium", lang: page.lang } },
   renderPreview: ({ stage, attrs, settings, note, say }) => {
-    if (problem(settings) !== null) {
-      note.textContent = say(problem(settings));
+    const error = problem(settings);
+    copy.disabled = error !== null;
+    if (error !== null) {
+      note.textContent = say(error);
       return undefined;
     }
     const board = globalThis.document.createElement("kazu-board");
@@ -238,6 +253,15 @@ mounted = builder.mount({
     };
   },
 });
+// A click can finish a pending edit after the browser has already pressed Copy or Open.
+panel.addEventListener(
+  "click",
+  (event) => {
+    if (copy.disabled && event.composedPath().includes(copy)) event.stopPropagation();
+    if (open.hidden && event.composedPath().includes(open)) event.preventDefault();
+  },
+  true,
+);
 globalThis.document.getElementById("bld-groups").addEventListener("click", (event) => {
   if (!event.target.closest("#opt-kind button")) return;
   globalThis.queueMicrotask(() => {
@@ -252,4 +276,4 @@ globalThis.document.getElementById("bld-groups").addEventListener("click", (even
 
 import { attachDocsLink } from "./docs-link.js";
 
-attachDocsLink();
+attachDocsLink(panel);
